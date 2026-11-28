@@ -190,6 +190,15 @@ declared in the **Identity** tab of **Settings…**.
    (its door cannot read a file and its record together): publishing to it
    needs 1.6.0-dev.94 or later.
 
+   Each file's stamp goes with it, bound to the file: the room's server keeps
+   the stamp and records that it speaks for that file, and EMStudio reads the
+   file's story back from the server and says in the log that the stamp is
+   bound. When the same bytes are published again, the stamp already bound
+   keeps speaking for them, and the log says so: a stamp is a dated
+   statement, and the server does not replace it. A room on a server before
+   StratiGraph Server 1.6.0-dev.95 keeps the stamp as a file of its own, not
+   bound to the file it speaks for, and the log says so once.
+
 In the mode **Graph's files**, the files that are only on this computer have
 **Upload to the room**, and the files that are only in the room have
 **Keep on the disk too**, which copies them into the folders of the project so
