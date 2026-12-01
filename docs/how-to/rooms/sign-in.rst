@@ -12,12 +12,15 @@ server that keeps the rooms, and your **account** on it is how the node knows
 you. The two are tied by the same ORCID: when the node's account and the author
 of this computer carry the same iD, they are one person.
 
-Both live in one menu: click the chip at the top right of the window (it reads
-**Who signs?** until an author is declared). The menu opens with four numbered
-steps, **Author**, **Node**, **Sign in** and **My space**, each with a tick when
-it is done; a click on a step goes to its section. The label at the left of the
+Both live in one panel: click the chip at the top right of the window (it reads
+**Who signs?** until an author is declared). Beside your name the chip shows
+where you are working: **On this computer** with its sign, the application you
+are linked to (**Blender**), or the room with the faces of who is in it. The
+panel has three tabs, each with a dot in its title, green when it is done and
+hollow when something is still to do: **Me** (the author and your account on
+the node), **Where I work** and **My space**. The label at the left of the
 status bar (:kbd:`⇧⌘L` on the Mac, :kbd:`Ctrl+Shift+L` elsewhere) opens the
-same menu at the section **Where you work**.
+same panel on the tab **Where I work**.
 
 Say who signs
 -------------
@@ -28,16 +31,17 @@ working and saving.
 .. image:: /_static/screens/menus/who.png
    :alt: The chip's menu with the Author section on top and its button Say who signs, then the node and account, where you work, and my space.
 
-#. Open the chip's menu. In the section **Author**, press **Say who signs…**.
+#. Open the chip's panel. In the tab **Me**, section **Author**, press **Say who signs…**.
    The panel **Who you are** opens.
 #. Under **Declare your ORCID iD**, type the iD (``0000-0000-0000-000X``) and,
    if you wish, your name. Press **Declare**. EMStudio checks the shape of the
    iD and its check digit: an iD with one wrong or two swapped digits is
    refused with the reason.
 
-The chip now shows your name, and **Author** has its tick. The identity is
-*declared*: you can work, stamp and save. Publishing as that person needs a
-verification.
+The chip now shows your name, with a dashed ring around the initials: the
+identity is *declared*. You can work, stamp and save; publishing as that person
+needs a verification. Once verified the ring is solid, and green when a node
+has accredited you.
 
 To change the name later, or to keep several people on one field laptop, use
 **Edit in Settings › Identity**: the **Identity** tab of ``Settings…`` lists the
@@ -47,7 +51,7 @@ identities known on this computer, with **Use** and **Forget** for each (see
 Verify the iD with ORCID
 ------------------------
 
-#. In the section **Author** of the chip's menu, press **Verify with ORCID…**.
+#. In the tab **Me** of the chip's panel, press **Verify with ORCID…**.
 #. In the panel **Who you are**, the line **Verify with ORCID** says which way
    the verification will take, once EMStudio has checked that ORCID can be
    reached. Press **Verify with ORCID**.
@@ -123,8 +127,10 @@ node…** opens the same list to add one.
 Sign in to the node
 -------------------
 
-#. In **Node and account**, the line of the node says whether it answers and how
-   you entered it (at first **not entered**).
+#. In the tab **Me**, under **Node and account**, one line says the node,
+   whether it answers and how you entered it (at first **not entered**), with
+   the buttons to enter beside it. **Another node…** below it opens the node
+   selector in place.
 #. Press **Enter with ORCID**: the node signs you in through ORCID and accredits
    you, so that you may publish on it. Where the node has no internet, press
    **Enter with the node's password** instead and give your iD and the password
@@ -151,10 +157,11 @@ Sign in to the node
          with the study you had open still on it. While the node's session is
          alive, EMStudio renews the access by itself.
 
-#. Back in the menu, the node's line reads **accredited** (with ORCID) or
+#. Back in the panel, the node's line reads **accredited** (with ORCID) or
    **entered as declared** (with the node's password), followed by the name the
-   node knows you by. The step **My space** gets its tick, and the section
-   **My space** lists your rooms on the node.
+   node knows you by. The tabs **Me** and **My space** get their green dot, and
+   **My space** lists your rooms on the node. Before you enter, **My space** is
+   a single line that says so, with the button to enter.
 
 If the node knows you by another name than the author of this computer, the
 menu says so in one line: in a room, what you do is signed by the node's
@@ -163,7 +170,7 @@ person.
 Sign out
 --------
 
-**Leave this node**, in **Node and account**, forgets this session's access and
+**Leave this node**, in the tab **Me**, forgets this session's access and
 closes the room you are in; your identity on this computer stays. **Sign in as
 another user** leaves the node and asks for user and password again. **Sign out
 of this identity**, at the foot of the panel **Who you are**, forgets the author
@@ -173,10 +180,18 @@ What you get
 ------------
 
 An author who signs what you do, declared or verified, and a session on a node
-with the access the node gave you. Creating a room, bringing a study into one
-and publishing all need the three steps: when one is missing, the gesture opens
-this menu at the missing step, says what it needs, and goes on by itself once
-the step is done.
+with the access the node gave you. Creating a room and bringing a study into
+one need them: when one is missing, the gesture opens this panel on the tab
+that holds it, says what it needs, and goes on by itself once it is done.
+
+Publishing is not a step of this panel: **Publish…**, at the top right, opens
+its own flow, in three parts: **What** (the study and what is held back as
+study-only), **Who signs, and where** (the node and the room) and **Licence
+and embargo**. When something is missing (nobody signs, the iD is not
+verified, you have not entered the node, no room is chosen) the flow says it in
+its own place with the button that does it, and goes on from where it was once
+it is done; after a sign-in on the node it opens again by itself. **Publish**
+in **My space** opens the same flow.
 
 See also
 --------

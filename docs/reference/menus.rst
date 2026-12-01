@@ -173,14 +173,14 @@ Where you work: the mode, the node, the room
 --------------------------------------------
 
 .. image:: /_static/screens/menus/who.png
-   :alt: The chip's menu open under the identity chip at the top right: the sections Author, Node and account, Where you work, and My space.
+   :alt: The chip's panel open under the identity chip at the top right.
 
 The way you are working (a file of this computer, a live link with another
 application, a room of a node) is not a menu of the bar. It has one place, the
-section **Where you work** of the chip's menu, the chip at the top right of the
-window: click the label at the left of the status bar, or press :kbd:`⇧⌘L`
-(:kbd:`Ctrl+Shift+L`), and the menu opens at that section. Under **Mode** it
-offers three choices,
+tab **Where I work** of the chip's panel, the chip at the top right of the
+window, which also shows the place beside your name: click the label at the
+left of the status bar, or press :kbd:`⇧⌘L` (:kbd:`Ctrl+Shift+L`), and the
+panel opens on that tab. Under **Mode** it offers one choice among three,
 which correspond to the three verbs of this manual (see
 :doc:`/explanation/open-enter-create`):
 
@@ -190,17 +190,17 @@ which correspond to the three verbs of this manual (see
   *Sidecar*;
 - **In a room**: a room you *enter* on a StratiGraph node.
 
-Under **Synchronised apps** the section lists the applications linked to
-EMStudio, with **Find** to look for EM Tools on this computer. Inside a room,
-under **Room**, it names the room and offers **Room settings…**, **Open on the
+Under the choice the tab shows only what the chosen place needs. On this
+computer, **The local service**: which EMStudio service answers, its address,
+its level and the version of s3Dgraphy, or that nobody answers at that address
+(the label at the left of the status bar says it too, in its tooltip). With an
+app, **Synchronised apps**: the applications linked to EMStudio, with **Find**
+to look for EM Tools on this computer. Inside a room, under **Room**, the people
+in the room (present, quiet, and those who left, apart), and **Room settings…**, **Open on the
 node**, **Leave the room**, **Resources of the room…** and **Open this room
 in…**, which opens the same room in the other editor. The node, your account on
-it and your rooms are in the other sections of the same menu, **Node and
-account** and **My space** (see :doc:`/how-to/rooms/sign-in`).
-
-The same section says which EMStudio service answers: its address, its level
-and the version of s3Dgraphy, or that nobody answers at that address. The
-label at the left of the status bar says it too, in its tooltip.
+it and your rooms are in the other tabs of the same panel, **Me** and **My
+space** (see :doc:`/how-to/rooms/sign-in`).
 
 The table at the end of this page, **Mode**, lists the two gestures of a room
 that the menu uses and that stay hidden in the page.

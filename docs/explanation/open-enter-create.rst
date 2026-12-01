@@ -92,14 +92,17 @@ network; it can stay on while you are in a room.
 Where you work
 --------------
 
-The chip at the top right of the window carries the place you are working in,
-in its section **Where you work**. Under **Mode** it offers three choices:
+The chip at the top right of the window shows the place you are working in
+beside your name, with its sign: the computer, the application by its name, or
+the room with the faces of who is in it. Its tab **Where I work** offers the
+three places as one choice:
 
 - **On this computer**: the files of your disk, the verb *open*;
 - **With an app**: the live link with EM Tools in Blender;
 - **In a room**: the last room you were in on your node, the verb *enter*.
 
-The status bar repeats the place: **Room** followed by the name of the room and
+The status bar repeats the place in short, and a click on it opens the same
+tab: **Room** followed by the name of the room and
 of the node, when you are in one. Earlier versions of EMStudio called these
 ways of working *Standalone*, *Sidecar* and *Hub*.
 
