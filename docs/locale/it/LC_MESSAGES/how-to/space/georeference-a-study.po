@@ -417,8 +417,8 @@ msgstr "Quando il territorio è acceso, la barra della scena ha un pulsante suo,
 msgid "**Where the site stands: coordinates, north, scale, height**: the system (EPSG), the latitude and longitude of the site, the angle of the scene's north, the scale, and how the height of the shift is applied (automatic, added to the models, or already in them);"
 msgstr "**Dove sta il sito: coordinate, nord, scala, quota**: il sistema (EPSG), la latitudine e la longitudine del sito, l'angolo del nord della scena, la scala, e come si applica la quota dello shift (automatica, aggiunta ai modelli, o già nei modelli);"
 
-msgid "**The ground under the site**: **Clip the terrain under the site**, with its margin in metres;"
-msgstr "**Il terreno sotto il sito**: **Ritaglia il terreno sotto il sito**, con il suo margine in metri;"
+msgid "**The ground under the site**: **Clip the terrain under the site**, with its margin in metres (1 m unless you change it). The terrain is cut on the models' outline in plan, read once from a tileset's coarsest tiles (on the models' box while it cannot be read), and the pit this leaves around a survey lower than the terrain is closed by an earth-coloured wall and floor: the background never shows between a model and the terrain;"
+msgstr "**Il terreno sotto il sito**: **Ritaglia il terreno sotto il sito**, con il suo margine in metri (1 m se non lo cambi). Il terreno si ritaglia sul contorno in pianta dei modelli, letto una volta dalle tile più grossolane di un tileset (sul riquadro dei modelli finché non si può leggere), e la fossa che resta attorno a un rilievo più basso del terreno si chiude con una parete e un fondo color terra: tra un modello e il terreno non si vede mai lo sfondo;"
 
 msgid "**Layers: basemaps, terrain, your rasters (GeoTIFF)**: each layer shown or hidden, with its opacity and its place in the order (the first is drawn underneath); a GeoTIFF is added by its path;"
 msgstr "**Strati: basi cartografiche, terreno, i tuoi raster (GeoTIFF)**: ogni strato mostrato o nascosto, con la sua opacità e il suo posto nell'ordine (il primo si disegna sotto); una GeoTIFF si aggiunge dal suo percorso;"

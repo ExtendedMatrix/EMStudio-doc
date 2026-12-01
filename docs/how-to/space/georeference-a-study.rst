@@ -184,7 +184,11 @@ no tile is asked until you turn it on.
     north, the scale, and how the height of the shift is applied (automatic,
     added to the models, or already in them);
   - **The ground under the site**: **Clip the terrain under the site**, with
-    its margin in metres;
+    its margin in metres (1 m unless you change it). The terrain is cut on the
+    models' outline in plan, read once from a tileset's coarsest tiles (on the
+    models' box while it cannot be read), and the pit this leaves around a
+    survey lower than the terrain is closed by an earth-coloured wall and
+    floor: the background never shows between a model and the terrain;
   - **Layers: basemaps, terrain, your rasters (GeoTIFF)**: each layer shown or
     hidden, with its opacity and its place in the order (the first is drawn
     underneath); a GeoTIFF is added by its path;
