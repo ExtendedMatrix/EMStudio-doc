@@ -408,18 +408,32 @@ msgstr ""
 "mette il sito sulla Terra secondo la posizione del sito del grafo, il suo"
 " sistema e il suo shift."
 
-msgid ""
-"The territory is also a row of **Visibility ▾**, **Territory**, with its "
-"opacity and, when the globe is there, its **Layers ▸** (basemaps and "
-"terrain). The row and the button are one switch: turning one changes the "
-"other. A **right click on 🌐** opens **Visibility ▾** with the "
-"**Territory** row lit."
-msgstr ""
-"Il territorio è anche una riga di **Visibilità ▾**, **Territorio**, con "
-"la sua opacità e, quando il globo c'è, i suoi **Livelli ▸** (mappe di "
-"base e rilievo). La riga e il pulsante sono un solo interruttore: "
-"azionarne uno cambia l'altro. Il **tasto destro su 🌐** apre **Visibilità "
-"▾** con la riga **Territorio** evidenziata."
+msgid "The territory is also a row of **Visibility ▾**, **Territory**, with its opacity. The row and the button are one switch: turning one changes the other. A **right click on 🌐** opens **Visibility ▾** with the **Territory** row lit."
+msgstr "Il territorio è anche una riga di **Visibilità ▾**, **Territorio**, con la sua opacità. La riga e il pulsante sono un solo interruttore: azionarne uno cambia l'altro. Il **tasto destro su 🌐** apre **Visibilità ▾** con la riga **Territorio** evidenziata."
+
+msgid "When the territory is on, the scene's bar has a button of its own, **🌐 Territory ▾**, beside **Visibility ▾** (in a narrow window only **🌐 ▾**). It opens the territory's panel. The panel has five sections; a click on a title opens or closes its section, and the panel remembers which sections are open, for each study:"
+msgstr "Quando il territorio è acceso, la barra della scena ha un pulsante suo, **🌐 Territorio ▾**, accanto a **Visibilità ▾** (in una finestra stretta solo **🌐 ▾**). Apre il pannello del territorio. Il pannello ha cinque sezioni; un clic su un titolo apre o chiude la sua sezione, e il pannello ricorda quali sezioni sono aperte, per ogni studio:"
+
+msgid "**Where the site stands: coordinates, north, scale, height**: the system (EPSG), the latitude and longitude of the site, the angle of the scene's north, the scale, and how the height of the shift is applied (automatic, added to the models, or already in them);"
+msgstr "**Dove sta il sito: coordinate, nord, scala, quota**: il sistema (EPSG), la latitudine e la longitudine del sito, l'angolo del nord della scena, la scala, e come si applica la quota dello shift (automatica, aggiunta ai modelli, o già nei modelli);"
+
+msgid "**The ground under the site**: **Clip the terrain under the site**, with its margin in metres;"
+msgstr "**Il terreno sotto il sito**: **Ritaglia il terreno sotto il sito**, con il suo margine in metri;"
+
+msgid "**Layers: basemaps, terrain, your rasters (GeoTIFF)**: each layer shown or hidden, with its opacity and its place in the order (the first is drawn underneath); a GeoTIFF is added by its path;"
+msgstr "**Strati: basi cartografiche, terreno, i tuoi raster (GeoTIFF)**: ogni strato mostrato o nascosto, con la sua opacità e il suo posto nell'ordine (il primo si disegna sotto); una GeoTIFF si aggiunge dal suo percorso;"
+
+msgid "**Extract an area, to work without the network**: the tiles around the site are downloaded into the ``geo`` folder of the study;"
+msgstr "**Estrai un'area, per lavorare senza rete**: le tessere attorno al sito si scaricano nella cartella ``geo`` dello studio;"
+
+msgid "**Globe minimum, cache and budget**: what is already on your computer, and how much the globe can ask for."
+msgstr "**Minimo del globo, cache e budget**: che cosa c'è già sul tuo computer, e quanto può chiedere il globo."
+
+msgid "A click outside the panel, or **Esc**, closes it."
+msgstr "Un clic fuori dal pannello, o **Esc**, lo chiude."
+
+msgid "No menu and no panel goes past the edge of the window. When one is taller than the window, it stays under its button and you scroll inside it."
+msgstr "Nessun menu e nessun pannello esce dal bordo della finestra. Quando uno è più alto della finestra, resta sotto il suo pulsante e lo si scorre dentro."
 
 msgid ""
 "The tooltip of 🌐 has two lines: what its click does, then the graph's "

@@ -170,9 +170,32 @@ no tile is asked until you turn it on.
   **Georeferencing…**, with a line that says why: the globe places the site on
   the Earth by the graph's site position, its system and its shift.
 - The territory is also a row of **Visibility ▾**, **Territory**, with its
-  opacity and, when the globe is there, its **Layers ▸** (basemaps and terrain).
-  The row and the button are one switch: turning one changes the other. A
-  **right click on 🌐** opens **Visibility ▾** with the **Territory** row lit.
+  opacity. The row and the button are one switch: turning one changes the
+  other. A **right click on 🌐** opens **Visibility ▾** with the **Territory**
+  row lit.
+- When the territory is on, the scene's bar has a button of its own,
+  **🌐 Territory ▾**, beside **Visibility ▾** (in a narrow window only
+  **🌐 ▾**). It opens the territory's panel. The panel has five sections; a
+  click on a title opens or closes its section, and the panel remembers which
+  sections are open, for each study:
+
+  - **Where the site stands: coordinates, north, scale, height**: the system
+    (EPSG), the latitude and longitude of the site, the angle of the scene's
+    north, the scale, and how the height of the shift is applied (automatic,
+    added to the models, or already in them);
+  - **The ground under the site**: **Clip the terrain under the site**, with
+    its margin in metres;
+  - **Layers: basemaps, terrain, your rasters (GeoTIFF)**: each layer shown or
+    hidden, with its opacity and its place in the order (the first is drawn
+    underneath); a GeoTIFF is added by its path;
+  - **Extract an area, to work without the network**: the tiles around the
+    site are downloaded into the ``geo`` folder of the study;
+  - **Globe minimum, cache and budget**: what is already on your computer, and
+    how much the globe can ask for.
+
+  A click outside the panel, or **Esc**, closes it.
+- No menu and no panel goes past the edge of the window. When one is taller
+  than the window, it stays under its button and you scroll inside it.
 - The tooltip of 🌐 has two lines: what its click does, then the graph's system
   and shift.
 
