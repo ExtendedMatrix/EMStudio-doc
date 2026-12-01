@@ -133,6 +133,32 @@ same bytes, those 3D Survey Collection writes. If the folder is stamped, the
 archive is born stamped as derived from it and appears in the chain of its
 provenance; otherwise the section suggests stamping the folder first.
 
+KTX2 compressed textures
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Beside the button, **KTX2 compressed textures** is ticked by default, with the
+largest side of a texture: **up to 4096 px (coarser tiles 2048)** or **up to
+2048 px**. The pictures of the tiles become KTX2 textures (Basis Universal, with
+their mipmaps): the graphics card keeps them compressed, from 4 to 8 times less
+video memory than the same picture decoded, and nothing is left to decode when
+they arrive. The pictures larger than the side are reduced, the smaller ones keep
+their size; the tree, the geometry and the other files are those of the folder.
+
+With KTX2 the archive is another content and has a name of its own,
+``X_ktx2_4096.3tz`` or ``X_ktx2_2048.3tz`` beside the folder, while ``X.3tz``
+stays the package with the pictures as they are. Its stamp says that the
+textures were converted, to which sides and by which encoder. The conversion
+needs **gltfpack** (``Settings… ▸ Third-party tools``) and takes minutes on a
+large tileset: it runs in the **Queue**, tile by tile. The choice is remembered
+on this computer and is the same for **Prepare the package (.3tz)** in the Space
+and for the packing in the **Assets** view. Untick it to pack the pictures as
+they are.
+
+The Space reads KTX2 textures on the desktop and in every browser, with the
+Basis transcoder that comes with EMStudio (nothing is downloaded from the
+network). Each texture enters the graphics card at the size the scene draws, its
+larger mipmaps left out.
+
 See what the scene holds
 ------------------------
 
