@@ -124,17 +124,35 @@ Viewers
 Big 3D assets
    The limits of EMStudio's own 3D viewer. A whole file or point cloud over the
    **Threshold for a whole file (MB)** or the **Threshold for a whole cloud
-   (points)** does not load by itself: the viewer asks, and proposes the tileset
-   when the model has one. The **Tileset memory ceiling (MB)** defaults to an
-   eighth of this machine's memory; the tiles' textures are reduced to fit it.
-   **Tileset error set automatically** follows this machine's profile; unticked,
-   every tileset refines to the error chosen with the slider, and each tileset's
-   bar can still choose its own. The **Scene memory ceiling (MB)** is set against
-   the estimated weight of each model before it is loaded: what does not fit is
-   not loaded, and the scene proposes the version that fits, or asks. The **Tile
-   cache on disk (MB)** keeps the tiles already seen on this machine, so that a
-   tileset does not come again over the network; 0 turns it off, and **Empty the
-   tile cache** clears it.
+   (points)** does not load by itself: the viewer asks, and proposes the
+   tileset when the model has one. The **Hardware profile** is read from this
+   machine (the desktop app, a browser, a phone or a headset) or chosen here or
+   with the Space's ⚙ chip; a choice by hand stays until **As the machine
+   says** is chosen again. The **Tileset memory ceiling (MB)**, left empty, is
+   this machine's: in the desktop app a quarter of its memory (1–4 GB), in a
+   browser an eighth (256 MB – 2 GB), as the bridge or the browser says it;
+   where nothing says the memory (Safari or Firefox without a bridge) a prudent
+   1 GB, 512 MB on a phone. The tiles' textures are reduced to fit it, and when
+   a view does not fit, the tiles' detail goes down instead of tiles being
+   loaded and dropped in turn: the tileset's line says **detail lowered to fit
+   the memory**. **Tileset error set automatically** follows the hardware
+   profile; unticked, every tileset refines to the error chosen with the
+   slider, and each tileset's bar can still choose its own. The **Scene memory
+   ceiling (MB)** is set against the estimated weight of each model before it
+   is loaded: what does not fit is not loaded, and the scene proposes the
+   version that fits, or asks. The **Tile cache on disk (MB)** keeps the tiles
+   already seen on this machine, so that a tileset does not come again over the
+   network; 0 turns it off, and **Empty the tile cache** clears it.
+
+   **Draw the tilesets in a thread of their own (experimental)**, off by
+   default, moves the tilesets of the Space out of the interface: their tiles
+   are downloaded, decoded and drawn by a worker on a canvas under the Space,
+   so that the graph and the tables stay fluid while a large tileset loads.
+   Clicks, the 3D cursor, the gizmo and the drawing tools keep working on the
+   model as before. It applies to the tilesets opened after the change; where
+   the browser cannot draw outside the page (no ``OffscreenCanvas``), or the
+   thread does not start, the tilesets stay in the interface's thread, and the
+   line under the switch says so.
 
 3D navigation (the Space)
    As in Blender: middle button to orbit, Shift + middle to pan, Ctrl + middle to

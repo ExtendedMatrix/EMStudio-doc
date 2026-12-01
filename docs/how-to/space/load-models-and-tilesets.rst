@@ -250,10 +250,23 @@ from the machine.
 
 A tileset shows a chip in the scene, **Tileset · auto** followed by its levels
 and its memory. A click opens its controls in the **Inspector**, section
-**Tileset**: **Automatic** lets the detail follow the camera, within the memory
-ceiling; **Manual** keeps the level until you ask, with **More detail here** (then
-a click on a zone of the model) and **Less detail**. The memory ceilings and the
-cache of the tiles are in ``Settings… ▸ Viewers``.
+**In the Space**, one quality command: **Automatic** lets the detail follow
+the camera, within the memory
+ceiling; **Manual** keeps the level until you ask, with **More detail here**
+(then a click on a zone of the model) and **Less detail**. When the tiles'
+memory is full, the tileset does not load and drop tiles in turn: its detail
+goes down until the view fits, and comes back with calm when there is room; its
+line in the **Inspector** says **detail lowered to fit the memory** with the
+error before and after. The memory ceilings, the hardware profile and the cache
+of the tiles are in ``Settings… ▸ Viewers``.
+
+The pictures of a tileset are decoded and reduced away from the interface, in
+the background, and sent to the graphics card a little at a time: the graph, the
+menus and the scene keep moving while a tileset loads. Their size at the entry
+(1024, 2048 or 4096 px) is set by the tiles' memory ceiling, and the tileset's
+line in the **Inspector** says it: **textures enter at 2048 px (set by the
+memory ceiling, 1.00 GB)**, then **decoded away from the interface**. A higher
+ceiling in ``Settings… ▸ Viewers`` lets sharper textures in.
 
 What you get
 ------------

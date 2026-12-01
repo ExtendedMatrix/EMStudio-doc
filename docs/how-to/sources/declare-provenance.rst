@@ -125,7 +125,7 @@ What you get
   licence travels with every download.
 
 In the **Inspector**, every node also shows its author, licence and embargo
-under **Own / inherited**, with the node they come from. See
+under **Rights**, each with the node it comes from. See
 :ref:`reference-inspector` for the sections of a resource and for the rules of
 inheritance.
 

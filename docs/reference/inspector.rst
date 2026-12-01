@@ -97,10 +97,12 @@ Open with…
    Blender with EM Tools, a Heriverse scene. A tool that cannot open the node here
    is shown with the reason.
 
-Datings (TPQ / TAQ)
-   The unit's start and end as the s3Dgraphy library computes them through its
-   relations, each with where it comes from: written on the node, the limit of an
-   epoch, or a date on another unit.
+Time
+   Right after the epochs: the node's start and end, each marked as its own or
+   inherited (see *Own and inherited values* below). For a unit, under the line
+   **Datings (TPQ / TAQ)**, its start and end as the s3Dgraphy library computes
+   them through its relations, each with where it comes from: written on the
+   node, the limit of an epoch, or a date on another unit.
 
 Sections of a document, a resource and an acquisition lot
 ---------------------------------------------------------
@@ -109,7 +111,9 @@ A resource shows its files and where their bytes are, with the gestures to
 check an address or replace a file (which makes a revision), and to put the
 resource on the shelf. **Rights of this resource (DTC)** sets the licence and the
 embargo of the bytes: while the embargo runs, the node serves the file only to
-those who work on the study. **Rights of this lot (DTC)** says the same once for
+those who work on the study. Under **As read now (own or inherited)** the same
+section says the author, licence and embargo the resource reads, each with the
+node it comes from. **Rights of this lot (DTC)** says the same once for
 every file of an acquisition lot; a file with rights of its own keeps them.
 **Used by…** says where the resource is in use (the units and chapters that cite
 it) and the steps of the transformation chain that made it or used it, the
@@ -122,16 +126,33 @@ Sections of an object in the Space
 A model, a tileset, a container or a proxy shows the sections of the Space:
 **Kind** (RM, RMDoc or RMSF), **Container** (who published it, which state it
 shows, its light version, what it holds), **Instances in the epochs**,
-**Transform**, **In the Space** (what is drawn of it now: version, weight,
-triangles), **Tileset** (the controls of its detail and memory), **Versions**,
-**Alternative** and **Frame** (the coordinate system and shift of a tileset).
+**Position** (the system it lives in and how its file is written: see
+*Position* below), **Transform**, **In the Space**, **Versions** and
+**Alternative**.
+
+**In the Space** says what is drawn of the object now. For a model: its
+version, weight and triangles. For a tileset: ONE quality command and one
+status line. **Automatic** lets the detail follow the camera, within the memory
+ceiling; **Manual** keeps the level until you ask, with **More detail here**
+(then a click on a zone of the model) and **Less detail**, which are shown in
+**Manual** only. The line reads the levels drawn, the memory used of its
+ceiling and the reduction of the textures, for example **levels 2–5 · memory
+1.73 GB of 3.99 GB · textures 8192 → 2048 px**, then what is under way or
+wrong (**loading…**, tiles not found, **detail lowered to fit the memory**).
+Every detail is in its tooltip. In **Automatic**, **Fine tuning** folds the
+error's own controls: the multiplier of the tileset's errors (**auto (×16)**),
+**error auto** and its cursor, and the whole status; it reads **set by hand**
+when one of them is not automatic.
 
 Own and inherited values
 ------------------------
 
-Every node except an epoch shows **Own / inherited**: its start, end, author,
-licence and embargo. Each value says whether it is the node's own or inherited,
-and from which node. The own value is in plain ink; the inherited one is in
+Own or inherited is said on each value, beside it, not in a section of its own.
+Every node except an epoch shows its start and end in **Time**, after the
+epochs, and its author, licence and embargo in **Rights** (a resource and an
+acquisition lot in their DTC section, under **As read now**); an object of the
+Space shows its georeference in **Position**. Each value says whether it is the
+node's own or inherited, and from which node. The own value is in plain ink; the inherited one is in
 orange, with **from** and the node it comes from (a click goes there), and
 **via** when it passes through a master, a document, a container or a member.
 A value nobody gives reads **not given**.
@@ -269,20 +290,33 @@ unit without a description of its shape shows its own description. The units
 not drawn by choice are named under the table. The list and the scouting are
 computed by the s3Dgraphy library through the bridge.
 
-Georeferencing
---------------
+Position
+--------
 
 Every object with a place in the Space — a model, a tileset, a proxy, a GIS
 sheet, an extractor anchored in 3D — takes the georeference of its graph,
-inherited like the author or the licence. Its row among the own and inherited
-values says so, and its **Georeferencing** section says in which system it
-stands.
+inherited like the author or the licence. Its section **Position** says it on
+top, in the row **System**: the graph's coordinate system and shift, in orange
+with **from the graph** (a click goes to the graph's georeference), or its own
+in plain ink, with its state (**in the graph's system**, **reprojected from
+EPSG:xxxx**, **local, not georeferenced**).
 
 **Make own…** gives the object a system of its own: another coordinate system,
 another shift, or none (local). It starts from the graph's, and nothing moves
 until a value changes. **Back to the graph's** removes it, and the object follows
 every change of the graph again. A proxy and an anchor always follow their graph.
 A GIS sheet stands in the system of its file, which is changed in its GIS panel.
+
+A tileset (and its resource) has, under the system, ONE line on its file: how
+its coordinates are written — **written with the study's shift**, **written in
+EPSG:xxxx minus the shift …**, **written in Earth coordinates (ECEF, the 3D
+Tiles standard)** or **written in local coordinates** — then its heights
+(**orthometric heights**, **ellipsoidal heights**, **heights not declared**)
+and its placement (**placed (residual 0.36 mm)**). A click on the line opens
+the file's fields: the CRS, the shift, a note, its heights, **Use the study's
+shift** and **Remove**, each one step of undo. The line opens by itself only
+when the file is an exception: another system or shift than the study's, a
+placement refused, **heights to check**.
 
 The georeference of the graph itself is edited on the graph's node, under the
 site position, or in the card opened with ``File ▸ Georeferencing…``.

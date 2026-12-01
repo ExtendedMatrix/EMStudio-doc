@@ -98,18 +98,18 @@ graph's.
 
 #. Select the model in the **3D scene** (:kbd:`Alt`-click on the mesh) or in the
    **Outliner**.
-#. In the **Inspector**, among the own and inherited values, the row
-   **Georeferencing** reads **from the graph «Temple»**. Press **Make own…** and
-   confirm with **Make own**. The model starts from the graph's values, so nothing
-   moves yet.
-#. In its **Georeferencing** section, change the **Coordinate system** or the
+#. In the **Inspector**, section **Position**, the row **System** reads **from
+   the graph «Temple»**. Press **Make own…** and confirm with **Make own**. The
+   model starts from the graph's values, so nothing moves yet.
+#. In the same section, change the **Coordinate system** or the
    shift. A line says what the Space now does with the model: **in the graph's
    system**, **in the graph's system, its own shift**, **reprojected from
    EPSG:32635** (for example), or **local, not georeferenced**.
 #. **Back to the graph's** removes the model's own system: from then on the
    model follows every change of the graph again.
 
-A tileset does the same. A proxy and an extractor anchored in 3D always follow
+A tileset does the same: its coordinate system and shift are the fields of its
+file, under the line **The file: …** of **Position**. A proxy and an extractor anchored in 3D always follow
 their graph, and their section says why. A GIS layer stands in the system of its
 own file, which is changed in its GIS panel.
 
@@ -117,7 +117,7 @@ The objects with a system of their own are the exceptions. The card lists only
 them, under **Exceptions**, with their number and the number of all the models,
 a search by name, and **show all** for the full list (each model **as the graph**
 or **its own system…**); a click on a name selects the object and opens its
-**Georeferencing** in the Inspector. In the **Outliner** they carry the mark ⌖,
+**Position** in the Inspector. In the **Outliner** they carry the mark ⌖,
 and the option **Only objects with their own georeference** in the Outliner's
 ☰ menu shows only them.
 
