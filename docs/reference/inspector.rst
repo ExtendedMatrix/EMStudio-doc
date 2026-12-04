@@ -22,8 +22,8 @@ different set, in the order below.
 The head of the node
 --------------------
 
-At the top: the node's type, its name, and for a node that has one its colour.
-A model shows a readable name above its technical one. The description follows,
+At the top, on one row: the node's type, its name, and for a node that has one
+its colour. A model shows a readable name under its technical one. The description follows,
 and under a text that the study can translate, the row of its languages. Then the
 elements that the Extended Matrix datamodel declares for the type, such as the
 genre of a unit or the definition of a concept, each read in the interface's
@@ -41,6 +41,17 @@ name.
 
 With **Show node UUIDs (inspector)** turned on in the Settings, the node's
 identifier appears under its name.
+
+The two arrows **←** and **→** in the Inspector's bar go back and forward
+through the nodes it has shown: a click on a link of the Inspector opens
+another node, and **←** brings back the one you were reading. Their tooltip
+names the node they go to. They move the Inspector only; the **←** of a graph
+window gives back a whole view (its frame, its groups).
+
+No section title carries a «?»: the explanation of a section is the tooltip of
+its title, and the explanation of a line is behind the small **i** beside it
+(hover it, or click it to keep it open). A **!** beside a button that cannot be
+pressed says why.
 
 Editing many nodes at once
 --------------------------
@@ -63,46 +74,54 @@ after choosing where its units go.
 Sections of a stratigraphic unit
 --------------------------------
 
-Epochs
-   The epochs the unit lives in, each with the gestures to move the unit there,
-   extend it there too, or take it away. The epochs of a unit are computed from
-   its continuity: a real unit lives from its birth until a continuity closes it,
-   and lives on, still existing, without one.
-
-Continuity
-   **End in…** and **Survives until…** close or extend the life of the unit in an
-   epoch, with the type of end and the source that says so. The line underneath
-   states the unit's continuity as it stands.
+Time
+   One section for the unit's time. First its **Epochs**: the epochs the unit
+   lives in, each with the gestures to move the unit there, extend it there too,
+   or take it away. The epochs of a unit are computed from its continuity: a
+   real unit lives from its birth until a continuity closes it, and lives on,
+   still existing, without one. Then **Start and end**, each marked as its own
+   or inherited (see *Own and inherited values* below), and right under the end
+   the **Continuity** that bounds it: **End in…** and **Survives until…** close
+   or extend the life of the unit in an epoch, with the type of end and the
+   source that says so. Last, under the line **Datings (TPQ / TAQ)**, its start
+   and end as the s3Dgraphy library computes them through its relations, each
+   with where it comes from: written on the node, the limit of an epoch, or a
+   date on another unit. Under a dating that a reading gives, the reading
+   itself: the extractor, its words, and the document it reads, each a click
+   away.
 
 End of the unit
    For the node that marks the end of a unit: the unit it closes, the type of
    end, the epoch and the rule that places it, and its own dating.
 
 Paradata group
-   The group that gathers the unit's properties, with its number of members and a
-   link that shows it in the drawing. **Compact the properties** gathers the
-   unit's own properties, with their combiners and extractors, into its paradata
-   group and folds it; **Dissolve the group** takes back what it did. Each is one
-   step of undo.
+   Right above the **Paradata**: the group that gathers the unit's properties,
+   with its number of members and a link that shows it in the drawing.
+   **Compact the properties** gathers the unit's own properties, with their
+   combiners and extractors, into its paradata group and folds it; **Dissolve
+   the group** takes back what it did. Each is one step of undo.
 
 Proxy
-   The unit's proxy in the Space: its file, and the command to model it in
-   Blender when EMStudio is linked live with EM Tools. Where the link is missing,
-   the command says why and offers the way to the connection panel.
-   A unit with no proxy yet says so in one quiet line: see
-   :ref:`proxy-not-drawn`.
+   Right under the **Paradata**: the unit's proxy in the Space, its file, and the
+   command to model it in Blender when EMStudio is linked live with EM Tools.
+   Where the link is missing, a **!** beside the command says why (hover it) and
+   **Connections…** leads to the connection panel. A unit with no proxy yet says
+   so in one quiet line: see :ref:`proxy-not-drawn`.
 
 Open with…
    The tools that know this node: the recording sheet of StratiField (in a room),
    Blender with EM Tools, a Heriverse scene. A tool that cannot open the node here
    is shown with the reason.
 
-Time
-   Right after the epochs: the node's start and end, each marked as its own or
-   inherited (see *Own and inherited values* below). For a unit, under the line
-   **Datings (TPQ / TAQ)**, its start and end as the s3Dgraphy library computes
-   them through its relations, each with where it comes from: written on the
-   node, the limit of an epoch, or a date on another unit.
+Paradata
+   The unit's properties, each with the chain that gives its value, in the
+   order of the reasoning: under the value, the extractor that read it, the
+   place it looked at and the document, ``↑ D.01.24 ← text only ← D.01``; with
+   a combiner, the combiner under the value and its readings under it, one per
+   line. A click on a name opens that node; the eye beside a document shows the
+   passage in the Viewer without leaving the node. A node that holds no
+   property and is not a unit (an author, a document) shows no empty
+   **Paradata**.
 
 Sections of a document, a resource and an acquisition lot
 ---------------------------------------------------------
@@ -127,7 +146,7 @@ A model, a tileset, a container or a proxy shows the sections of the Space:
 **Kind** (RM, RMDoc or RMSF), **Container** (who published it, which state it
 shows, its light version, what it holds), **Instances in the epochs**,
 **Position** (the system it lives in and how its file is written: see
-*Position* below), **Transform**, **In the Space**, **Versions** and
+*Position* below), **Local transform**, **In the Space**, **Versions** and
 **Alternative**.
 
 **In the Space** says what is drawn of the object now. For a model: its
@@ -296,10 +315,12 @@ Position
 Every object with a place in the Space — a model, a tileset, a proxy, a GIS
 sheet, an extractor anchored in 3D — takes the georeference of its graph,
 inherited like the author or the licence. Its section **Position** says it on
-top, in the row **System**: the graph's coordinate system and shift, in orange
-with **from the graph** (a click goes to the graph's georeference), or its own
-in plain ink, with its state (**in the graph's system**, **reprojected from
-EPSG:xxxx**, **local, not georeferenced**).
+top, in the row **System**: the graph's coordinate system and its **shift**
+(``EPSG:3844 · shift 327372, 448682``), in orange with **from the graph** (a
+click goes to the graph's georeference), or its own in plain ink, with its state
+(**reprojected from EPSG:xxxx**, **local, not georeferenced**). An inherited
+system is said once: what it means for the object (**in the graph's system**, a
+proxy always follows its graph) is behind the **i** of the row.
 
 **Make own…** gives the object a system of its own: another coordinate system,
 another shift, or none (local). It starts from the graph's, and nothing moves
@@ -324,9 +345,16 @@ site position, or in the card opened with ``File ▸ Georeferencing…``.
 The end of the panel
 --------------------
 
+File
+   A model's address, its tileset and whether it is **Publishable** (a tick
+   box), said with their words instead of as raw fields.
+
 Data
    The node's other fields, read only, with its technical details under a small
-   heading of their own.
+   heading of their own. What the panel already says elsewhere is not repeated:
+   a property's type and value, the name, the language of the text, a label that
+   is the type's name, an epoch's colour and bounds. Each field has its **×**,
+   which empties it (one step of undo).
 
 Last hand (editorial)
    When the node was created and last modified, and by whom: the ORCID iD of the
@@ -343,7 +371,8 @@ The graph
 
 Connections
    The node's relations, grouped by type and direction. A click on the other end
-   goes there; each relation can be deleted.
+   goes there; each relation can be deleted. With more than twenty relations the
+   section starts closed; opened once, it stays open for that type of node.
 
 Relations with other graphs
    The relations that reach a node of another graph of the file.

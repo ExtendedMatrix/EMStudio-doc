@@ -13,9 +13,11 @@ at.
 Read the version of the study
 -----------------------------
 
-When the study has a version, the status bar shows **Project** followed by the
-version number, for example *Project v12*. Hold the pointer on it to read:
+When the study has a version, the status bar shows **Version** followed by its
+number, for example *Version 12*. Hold the pointer on it to read:
 
+* what the number counts: it goes up by one each time the project is saved
+  with a content that changed;
 * the **content digest**, a fingerprint computed from the graphs;
 * **revision of**, the fingerprint of the version it came from;
 * **modified**, the date and time of the version.

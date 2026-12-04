@@ -89,10 +89,10 @@ Where the commands of Tools went
      - **Add ▾** in the header of the **Matrix** (the same menu as :kbd:`⇧A`,
        which still works).
    * - ``Tools ▸ Check the chronology…``
-     - **Chronology** in the header of the **Matrix** (it shows **▲ n** when the
-       chronology has warnings), and the ▲ of the status bar: its pill counts
-       the warnings of the chronology apart (**▲ n chronology**), and one click
-       opens the check.
+     - **Chronology** in the header of the **Matrix** (in the warning colour
+       when the chronology has warnings), and the ▲ of the status bar: its pill
+       counts the warnings of the chronology apart (**▲ n chronology**), the one
+       place where they are counted, and one click opens the check.
    * - ``Tools ▸ StratiMiner``
      - ``File ▸ Bring in…``, its fourth choice: **A folder of unstructured
        sources, with StratiMiner…**
