@@ -87,6 +87,32 @@ Log and in the panel, with **different doc** beside the app: working on two
 documents is allowed, and it is the reason why a selection finds nothing on the
 other side.
 
+Keep the file as the master and receive proxies from Blender
+------------------------------------------------------------
+
+By default Blender's graph opens as a copy, **from Blender (sync)**, beside the
+file. When the file open in EMStudio is the study you work on, make it the
+master:
+
+#. In ``Settings… ▸ Connections``, under **Synchronised apps**, set **Blender's
+   graph** to **The file in EMStudio is the master: Blender sends its proxies**.
+#. Open in EMStudio the same em.json that Blender has loaded, then connect.
+   Blender's copy of that graph is not opened: a line in the Log says that the
+   file is the master. The selection is shared as before.
+#. In Blender, select the proxies you have made or changed and press **Send to
+   EMStudio** (EM panel, the toolbar below the list of units). Blender writes
+   them as ``proxies/<unit>.glb`` beside the em.json and tells EMStudio which
+   units they are.
+#. EMStudio writes into its graph the chain of each new proxy, or the new
+   checksum of a proxy it already had, and draws them again in the Space, in
+   one step that **Undo** takes back. The Log says how many were new and how
+   many had new bytes. Save the em.json as usual.
+
+EMStudio takes the proxies only from Blender working on the same em.json: if
+Blender wrote them beside another file, the Log names both folders and nothing
+changes. With **Blender's graph** set to **A mirror**, the proxies sent are not
+taken, and the Log says why.
+
 Open a .blend in Blender from EMStudio
 --------------------------------------
 

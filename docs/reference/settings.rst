@@ -117,6 +117,10 @@ Synchronised apps
    **Blender · EMtools** (the live link with EM Tools); the other entries are
    marked *soon* and cannot be chosen. **Protocol** (local or secure), **Host / IP**
    and **Port** compose the **Address** shown underneath.
+   **Blender's graph** says what Blender's graph is here: **A mirror**, opened
+   as a copy beside the file (the default), or **The file in EMStudio is the
+   master**, which Blender's **Send to EMStudio** fills with its proxies (see
+   :doc:`/how-to/extensions/live-sync-with-em-tools`).
 
 Viewers
 -------

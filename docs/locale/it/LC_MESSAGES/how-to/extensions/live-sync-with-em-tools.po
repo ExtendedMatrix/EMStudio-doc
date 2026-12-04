@@ -234,6 +234,27 @@ msgstr ""
 "lavorare su due documenti è permesso, ed è il motivo per cui una "
 "selezione non trova nulla dall'altra parte."
 
+msgid "Keep the file as the master and receive proxies from Blender"
+msgstr "Tenere il file come padrone e ricevere i proxy da Blender"
+
+msgid "By default Blender's graph opens as a copy, **from Blender (sync)**, beside the file. When the file open in EMStudio is the study you work on, make it the master:"
+msgstr "Di norma il grafo di Blender si apre come una copia, **da Blender (sync)**, accanto al file. Quando il file aperto in EMStudio è lo studio su cui lavori, rendilo il padrone:"
+
+msgid "In ``Settings… ▸ Connections``, under **Synchronised apps**, set **Blender's graph** to **The file in EMStudio is the master: Blender sends its proxies**."
+msgstr "In ``Impostazioni… ▸ Connessioni``, sotto **App sincronizzate**, imposta **Il grafo di Blender** su **Il file in EMStudio è il padrone: Blender manda i suoi proxy**."
+
+msgid "Open in EMStudio the same em.json that Blender has loaded, then connect. Blender's copy of that graph is not opened: a line in the Log says that the file is the master. The selection is shared as before."
+msgstr "Apri in EMStudio lo stesso em.json che Blender ha caricato, poi collegati. La copia di Blender di quel grafo non si apre: una riga nel Log dice che il file è il padrone. La selezione è condivisa come prima."
+
+msgid "In Blender, select the proxies you have made or changed and press **Send to EMStudio** (EM panel, the toolbar below the list of units). Blender writes them as ``proxies/<unit>.glb`` beside the em.json and tells EMStudio which units they are."
+msgstr "In Blender seleziona i proxy che hai fatto o cambiato e premi **Send to EMStudio** (pannello EM, la barra sotto l'elenco delle unità). Blender li scrive come ``proxies/<unità>.glb`` accanto all'em.json e dice a EMStudio di quali unità sono."
+
+msgid "EMStudio writes into its graph the chain of each new proxy, or the new checksum of a proxy it already had, and draws them again in the Space, in one step that **Undo** takes back. The Log says how many were new and how many had new bytes. Save the em.json as usual."
+msgstr "EMStudio scrive nel suo grafo la catena di ogni proxy nuovo, o l'impronta nuova di un proxy che aveva già, e li ridisegna nello Spazio, in un passo solo che **Annulla** riprende. Il Log dice quanti erano nuovi e quanti avevano byte nuovi. Salva l'em.json come sempre."
+
+msgid "EMStudio takes the proxies only from Blender working on the same em.json: if Blender wrote them beside another file, the Log names both folders and nothing changes. With **Blender's graph** set to **A mirror**, the proxies sent are not taken, and the Log says why."
+msgstr "EMStudio prende i proxy solo da un Blender che lavora sullo stesso em.json: se Blender li ha scritti accanto a un altro file, il Log nomina le due cartelle e nulla cambia. Con **Il grafo di Blender** su **Uno specchio**, i proxy mandati non si prendono, e il Log dice perché."
+
 msgid "Open a .blend in Blender from EMStudio"
 msgstr "Aprire un .blend in Blender da EMStudio"
 
