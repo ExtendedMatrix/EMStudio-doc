@@ -53,7 +53,10 @@ Look at the media of a node
    window, or under the **Inspector** when the workspace has none.
 #. Choose how the tree on the left groups the pictures: **by folder**,
    **by group** or **by role**. Each picture says whether it is
-   **in the document** that holds it or **not censused**.
+   **in the document** that holds it or **not censused**. The pictures with no
+   folder (no role, no group) are listed as **no folder** (**no role**, **in no
+   group**). When everything falls in one group, the tree is left out and the
+   viewer shows the pictures alone.
 #. Click a picture to see it large; ‹ and › go to the previous and the next,
    :kbd:`Esc` goes back to the grid.
 
@@ -100,7 +103,11 @@ With some pictures picked in the viewer, the bar above the grid offers:
 **Place in the Space**
    The picture, or the document, as a representation in the 3D scene, at the
    3D cursor. It is a placement made by you, and it can be moved (see
-   :doc:`/how-to/space/place-objects`).
+   :doc:`/how-to/space/place-objects`). A document that is not a 3D model (a
+   PDF, a picture, a drawing) is drawn as a sheet, 1 m wide and 1.41 m tall,
+   standing on the cursor, with its name above it, in every epoch, unless the
+   placement or its document says an epoch. It is listed in the **Outliner**
+   under **RMDoc**.
 
 Each of these commands is one step of the history: ``Edit ▸ Undo`` takes it
 back.

@@ -21,26 +21,34 @@ Install a vocabulary
 --------------------
 
 .. image:: /_static/screens/settings/vocabularies.png
-   :alt: Settings, the Vocabularies page: a vocabulary installed on this computer, the buttons to install, the alignments, and the vocabularies the open file uses.
+   :alt: Settings, the Vocabularies page in the form of the Extensions page: the repository and the install buttons at the top, the search and All · Installed · Available, the vocabulary the open file uses with Install the whole vocabulary, the vocabularies the central repository offers, the alignments, the status line.
 
 #. Open ``Settings… ▸ Vocabularies``. In the **Inspector**, beside a value
    linked to a term, **Edit vocabulary…** opens the same page; the command
    search (:kbd:`F3`) finds it as **Vocabularies…**.
-#. In the section **Install**, choose where the vocabulary comes from:
-
-   - **From the central repository…**: the catalogue of the Extended Matrix
-     vocabularies. Every vocabulary it lists is installed or brought up to date.
-   - **From the StratiGraph node…**: the catalogue of your node. The button is
-     there when a node is configured.
-   - **From a file (.emvocab.zip)…**: a vocabulary package, or a community
-     package whose vocabularies go to the vocabularies of this computer.
-
-#. A message confirms each vocabulary installed. Its card appears under
+#. The page has the form of the **Extensions** page. At the top, choose the
+   repository: **Central repository** (the catalogue of the Extended Matrix
+   vocabularies) or **StratiGraph node** (the catalogue of your node, listed
+   when a node is configured).
+#. Press **Show what it offers…**. The page asks the repository only then: it
+   never goes to the network by itself. The section **Available in the …**
+   lists each vocabulary with its title, code, version, languages, tier,
+   licence and size.
+#. Press **Install** beside the vocabulary you want. The whole vocabulary is
+   installed, every term in every language it has.
+#. To install a package you have as a file, press **From a file
+   (.emvocab.zip)…**: a vocabulary package, or a community package whose
+   vocabularies go to the vocabularies of this computer.
+#. A message confirms each vocabulary installed. Its row appears under
    **Installed on this computer**: its title, then its code, version, date,
    languages, tier and licence, and the attribution its licence asks for.
 
-**Look for updates** compares the installed vocabularies with the central
-catalogue and installs the newer versions. A new version goes beside the old
+The search field and **All · Installed · Available** narrow the list, as on the
+**Extensions** page; the line at the bottom counts the vocabularies installed,
+those the file uses and those the repository offers.
+
+**Look for updates** compares the installed vocabularies with the chosen
+repository and installs the newer versions. A new version goes beside the old
 one: the card lists the **Versions** side by side, each with who brought it, and
 a file keeps reading the version it declares.
 
@@ -82,7 +90,9 @@ Read what the file uses, and carry a copy of its terms
 #. In ``Settings… ▸ Vocabularies``, the section **This file** lists, for the
    active file, each vocabulary it uses, with its versions and how many terms.
 #. A vocabulary that is not installed here is marked **not installed here (the
-   saved labels are shown)**, with **Install** beside it.
+   saved labels are shown)**, with **Install the whole vocabulary** beside it
+   (with its size, once the repository has been asked): it installs the whole
+   package from the repository, not only the terms the file uses.
 #. Tick **Copy the terms used into the file** to make the file carry, at the next
    save, a copy of the terms it uses, with all their languages. Only vocabularies
    in tiers A and B are copied, because their licence lets them travel. Unticked,
