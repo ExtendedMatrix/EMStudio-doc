@@ -196,7 +196,9 @@ A model, a tileset, a container or a proxy shows the sections of the Space:
 **Alternative**. **Acquired** and **Valid until** open its **Time**.
 
 A model opens with **File**: its address, whether it is a tileset, the
-**Publishable** box and its media. **Kind** says, before you click, what
+**Publishable** box and its media. The address is its resource's: a model has
+none of its own, and the row says which resource it comes from (a click opens
+it). **Kind** says, before you click, what
 changing it writes: who publishes the model, whom it represents, its epochs
 (you see the changes before they are written, and one undo takes them back).
 The criterion is not whether the file is 3D but whether it is **a replica of
@@ -225,6 +227,29 @@ container…**; **Models it holds**, each a click away; its **Alternative**
 (Models, Tileset or Automatic); **Versions of the alternative**, folded: the
 versions of its tileset or whole model, which one the Space draws on this
 device; **Fold group** and **Enter group**; its media.
+
+**Versions** of a model or a container opens with its **family**, read from
+its resource. The **Master** is the most resolved version *with colour*:
+EMStudio proposes it (**proposed**, with **colour not verified** when nothing
+says whether it has textures) and you confirm it with **Confirm as master**,
+which writes who confirmed it and when; one master per family. It may be
+missing, and that is a legitimate state: **master not available: the head of
+the family is …** (a model received without its master, an excavation too
+large for a textured geometry at full resolution). The master is a father
+without authority: it says where to start from to remake a higher version.
+Under it, a line says whether it is **within the cap of 10 M per piece** or
+must be divided into tiles. **Versions** lists the geometries (distributions)
+with their level and uses; a dense geometry without colour is not a master but
+a version for print, and **Mark as print** says so. **Alternatives** lists the
+tilesets: an alternative of the same thing that cannot be edited (it does not
+enter Blender). A container lists its **Tiles**, each with the state of its
+master and its levels.
+
+The density of a master follows one rule: 10,000 polygons per m² up to
+1,000 m²; beyond, the density drops so that the piece stays at 10 million
+polygons (2,000 m², 5,000 per m²; 10,000 m², 1,000 per m²), down to 500 per m²
+at 20,000 m²; beyond that the survey is divided into tiles, each with its
+master within the cap.
 
 **In the Space** with no Space open in the workspace says what the Space draws
 of the object when it is open (a tileset, a level), not that it is missing.
