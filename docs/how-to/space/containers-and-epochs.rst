@@ -71,7 +71,7 @@ Complete a container
 
 A container is complete when four bonds say what it is. Select it (its row in the
 **Outliner**): the **Inspector** shows the section **Container**, with a line
-that gives its bonds (**published by** a document, its **epoch**, its
+that gives its bonds (**published in** a document, its **epoch**, its
 **alternative**) or says **no document**, **no epoch**, **no alternative**, and
 the button **Complete / change the container…**. In the **Archive** workspace,
 the list of the assets marks the same containers as **incomplete container**,
@@ -80,8 +80,10 @@ with **Complete…**.
 #. Press **Complete / change the container…**. The card **Complete the container
    «Survey2015»** has four boxes:
 
-   - **Published by**: the document that publishes the models, such as a survey
-     campaign or a report;
+   - **Published in (document)**: the document that publishes the models, such
+     as a survey campaign or a report. Beside it the card names the authors of
+     that document, or says **no author said on the document**: the people who
+     made the survey are said on the document, not on the container;
    - **Epoch**: the state of the site the container shows;
    - **Alternative**: its light version, a tileset of the same survey, shown in
      place of the meshes when they are too heavy;
@@ -90,7 +92,9 @@ with **Complete…**.
 #. An empty box proposes what the graph suggests, with the reason: a document
    that already publishes most of the models, the epoch where most of them live,
    a tileset of the same document. Press **Accept**, or **Accept all** for every
-   proposal at once. **Choose…** and **Change / add…** pick another value.
+   proposal at once. **Choose…** and **Change / add…** pick another value. The
+   box and the line **incomplete container** in the list change at once; the
+   list's numbers are read again afterwards.
 #. Close the card with **✕**. Each bond written or taken off is one step of undo.
 
 Move models and containers between epochs

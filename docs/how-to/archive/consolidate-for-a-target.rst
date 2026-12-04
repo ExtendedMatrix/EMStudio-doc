@@ -76,15 +76,24 @@ Read the assets
    opens every asset. **Textures** lists every texture of the study once, with
    its size, its weight and where it is used.
 #. A click on a row lights it and shows its detail in the panel on the right,
-   which **Show the row's panel (N)** opens and closes.
+   which **Show the row's panel (N)** opens and closes. Drag the panel's left
+   edge to widen or narrow it; a double click on the edge gives back its width.
+   When the panel is narrow its tables become small cards, one value per line
+   with its name beside it. The versions of the asset are folded on one line:
+   their numbers are already in the rows under the asset in the list.
 
 Some rows are read together. Copies of the same shape, with the same geometry and
 textures, are gathered under one row **repeated shape ×** followed by the number
 of copies, with one proposal: one reduced mesh and as many instances. Meshes
 already covered by a tileset say **by the tileset of** followed by its name, and
-stay out of the count. A version in the cloud, not yet downloaded, is counted with
-the graph's estimate; **⤓ Download and measure** fetches it, after saying how much
-it weighs.
+stay out of the count. A version whose file is online only in a cloud folder of
+this computer (OneDrive, iCloud Drive, Dropbox, Google Drive) is counted with the
+graph's estimate, and the list says which one: **in OneDrive**,
+**⤓ Download from OneDrive and measure**. It is that cloud client of this computer
+that downloads the file: no node and no bucket are involved, but it needs the
+network, and offline the button stays grey. Before starting, a question says how
+many files, which ones and how much they weigh; **Cancel** downloads nothing and
+puts nothing in the queue.
 
 Do what is to do
 ----------------
@@ -103,9 +112,12 @@ Do what is to do
    turn comes; **Pause** lets them pile up. The head of the queue says when it
    should end, for example **ends around 22:30**, from the durations measured on
    this computer.
-#. An action that cannot start says why on its row, with the gesture that
-   solves it: a tool to install, a source to stamp first, Blender to find. The
-   others go on.
+#. An action that cannot start is **blocked** and says why under the word, for
+   example **why: its file is online only in OneDrive**; the column
+   **Outcome** says it in full (the file, its weight, where it is) and the column
+   **Action** has the gesture that solves it: a tool to install, a source to
+   stamp first, Blender to find, a file to download. Once solved, the action
+   starts by itself. The others go on.
 
 The queue also has a view of its own: choose **Queue** in the mode menu of the
 **Files** window, or click **Open the Queue**. It shows one row per job, with its
