@@ -9,7 +9,7 @@ A study points at its photographs, drawings and models through paths, written
 relative to the ``.em.json``. When the files move, or the study arrives from
 another computer, some paths no longer reach their file. Two commands of the File
 menu put this in order: **Find missing files…** looks for the files where they
-are now, and **Collect resources…** copies into the folder of the study the files
+are now, and **Collect the files from outside…** copies into the folder of the study the files
 it names elsewhere. Both work on a study opened from the disk (in the web
 version, from the **Files** window), and each one is a single step that **Undo**
 takes back.
@@ -104,7 +104,7 @@ A study may name files outside its folder: a model on another disk, a
 ``.blend`` kept elsewhere, an ``onedrive://`` path. To make the folder of the
 study complete, so that it can be copied, archived or sent as it is:
 
-#. Choose ``File ▸ External data ▸ Collect resources…``. The window **Collect resources** names
+#. Choose ``File ▸ External data ▸ Collect the files from outside…``. The window **Collect resources** names
    the folder of the study and lists the files that lie outside it, in groups:
    **In OneDrive (onedrive://)**, **Elsewhere on this computer**, **A .blend
    elsewhere** and **On a network share (smb://)**.

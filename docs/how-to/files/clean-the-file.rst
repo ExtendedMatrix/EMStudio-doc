@@ -8,7 +8,7 @@ Clean the file
 An ``.em.json`` holds the graphs of a study and, beside them, a section that is
 only a way of looking at them: the **colour schemes** kept in the file, each one
 with the property it colours, and for each graph the scheme in use. The graphs do
-not depend on it. **Clean the file…** takes that section out, for instance before
+not depend on it. **Take the colour schemes out of the file…** takes that section out, for instance before
 you hand the file to someone who will colour the study in their own way.
 
 In version 1.6 the presentation section holds the colour schemes only, so cleaning
@@ -45,7 +45,7 @@ Read what the file holds
 Clean
 -----
 
-#. Choose ``File ▸ Clean up ▸ Clean the file…``.
+#. Choose ``File ▸ Take the colour schemes out of the file…``.
 #. The dialog names the file and says what goes, for example *2 colour
    scheme(s), 1 in use*, and that the graphs, their nodes and their edges do not
    change. Click **Clean**.

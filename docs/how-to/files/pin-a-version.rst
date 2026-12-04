@@ -37,12 +37,14 @@ Pin
    active graph.
 #. Choose ``File ▸ Pin version…``.
 
-EMStudio settles the version and hands the snapshot over as a download, named
-after the graph with the version number and the ending ``.pinned.em.json``, for
-example ``Temple-v12.pinned.em.json``. The file holds the whole study as it is,
+EMStudio settles the version and writes the snapshot, named after the graph
+with the version number and the ending ``.pinned.em.json``, for example
+``Temple-v12.pinned.em.json``. On the desktop a save dialog asks where to write
+it; in a browser the file is downloaded. The DOI itself is minted by the Catalog
+when the study is published (**Publish…**). The file holds the whole study as it is,
 with its version, its fingerprint and the date and time of the pinning. The
-message **pinned** repeats the version and its fingerprint, and the Log keeps the
-same line.
+message **pinned** repeats the version and where the file went (in a browser,
+its fingerprint), and the Log keeps the same line.
 
 If the study has no graph yet, a message says that there is nothing to pin.
 

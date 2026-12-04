@@ -7,7 +7,7 @@ Send the bucket data to the node
 
 Once a study is in a room, its em.json lives on the node, but the files it cites
 are still on your computer: the documents, the models and their versions, the
-proxies, the tilesets. ``File ▸ Room ▸ Bucket data to the node…`` sends them
+proxies, the tilesets. ``File ▸ Room ▸ Upload the cited files to the room's bucket…`` sends them
 into the room's bucket. Every file goes with its record (a DTC: who made it,
 how it came here, under which licence), and a file without a record does not
 go. The sending runs in the background, can be paused, and resumes where it

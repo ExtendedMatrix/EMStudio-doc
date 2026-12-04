@@ -15,7 +15,7 @@ the menu bar inside the window is the only one.
 
 There is no **Tools** menu any more. Each of its commands lives where it
 serves: in the header of the window it works on, in ``File ▸ Bring in…``, in
-``Edit ▸ Clean up``, in the Settings, in **Window**. The table
+``Edit ▸ Tidy the graph``, in the Settings, in **Window**. The table
 :ref:`menus-where-tools-went` says where each one went, and the command search
 (:kbd:`F3`) finds every command by its name.
 
@@ -100,8 +100,8 @@ Where the commands of Tools went
      - ``File ▸ Bring in…``, the choice **A folder read as DosCo…**, and the
        button of the empty **Shelf**.
    * - ``Tools ▸ Normalise spellings…``
-     - ``Edit ▸ Clean up ▸ Normalise spellings…``, beside **Sort lanes by
-       date**.
+     - ``Edit ▸ Tidy the graph ▸ Normalise the edges' spellings…``, beside
+       **Sort the epochs' lanes by date**.
    * - ``Tools ▸ Colours…``
      - ``Settings… ▸ Colours`` (it says which Space, and opens its window), and
        the **Colours ▾** of the Space, as before.
