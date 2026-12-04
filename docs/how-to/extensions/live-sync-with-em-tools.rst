@@ -90,19 +90,22 @@ other side.
 Keep the file as the master and receive proxies from Blender
 ------------------------------------------------------------
 
-By default Blender's graph opens as a copy, **from Blender (sync)**, beside the
-file. When the file open in EMStudio is the study you work on, make it the
-master:
+EMStudio is the master of the graph; Blender uses it and contributes what it
+does best — complex proxies, the modelling of the reconstruction, textures,
+shading. This is the default: a graph already open in EMStudio from its file
+stays the file's, and Blender sends its proxies into it:
 
-#. In ``Settings… ▸ Connections``, under **Synchronised apps**, set **Blender's
-   graph** to **The file in EMStudio is the master: Blender sends its proxies**.
+#. In ``Settings… ▸ Connections``, under **Synchronised apps**, **Blender's
+   graph** says **The file in EMStudio is the master: Blender sends its proxies
+   (default)**. **A mirror**, once chosen there, stays chosen.
 #. Open in EMStudio the same em.json that Blender has loaded, then connect.
    Blender's copy of that graph is not opened: a line in the Log says that the
    file is the master. The selection is shared as before.
 #. In Blender, select the proxies you have made or changed and press **Send to
    EMStudio** (EM panel, the toolbar below the list of units). Blender writes
-   them as ``proxies/<unit>.glb`` beside the em.json and tells EMStudio which
-   units they are.
+   them as ``proxies/<code>/<unit>.glb`` beside the em.json — ``<code>`` is the
+   graph's code, for example ``proxies/BSL/USM487.glb`` — and tells EMStudio
+   which units they are.
 #. EMStudio writes into its graph the chain of each new proxy, or the new
    checksum of a proxy it already had, and draws them again in the Space, in
    one step that **Undo** takes back. The Log says how many were new and how
@@ -110,8 +113,50 @@ master:
 
 EMStudio takes the proxies only from Blender working on the same em.json: if
 Blender wrote them beside another file, the Log names both folders and nothing
-changes. With **Blender's graph** set to **A mirror**, the proxies sent are not
-taken, and the Log says why.
+changes. With **Blender's graph** set to **A mirror**, Blender's graph opens as
+a copy, **from Blender (sync)** — the way to see a graph that exists only in
+Blender — and the proxies sent are not taken; the Log says why.
+
+Change the graph's code
+-----------------------
+
+The graph's code (``BSL``, ``GT16``) names the folder of its proxies,
+``proxies/<code>/``, and prefixes Blender's objects, ``<code>.USM487``. It is a
+name you choose once, and change only for serious reasons.
+
+#. Select nothing, so that the Inspector shows the graph, and press **Change…**
+   beside **Code**.
+
+#. The panel says what changing it does: (a) the proxy files of the graph move
+   from ``proxies/<old>/`` — and from the flat ``proxies/``, if some are still
+   there — to ``proxies/<new>/``, their checksums unchanged, and their
+   addresses in the graph follow; (b) in Blender, the objects ``<old>.<unit>``
+   become ``<new>.<unit>``.
+
+#. Write the new code and confirm. The code and the addresses are one step that
+   **Undo** takes back; the files moved stay where they are. Save the em.json.
+
+With Blender connected, EMStudio asks EM Tools to rename the objects. Without
+it, the Log says so: in EM Tools, **Code ▸ Change…** with **Objects now named**
+set to the old code renames them. A file already at the destination is not
+overwritten: it stays where it was, and the Log counts it.
+
+Proxy folders written before
+----------------------------
+
+Proxies written before the folders by code sit in ``proxies/`` itself. They
+still open as they are. EM Tools' **Write proxy files…** moves each one under
+its code the first time it writes it, with its stamp, its checksum unchanged,
+and says how many it moved.
+
+Spaces in names
+---------------
+
+Spaces inside a name are allowed (``Muro di cinta``). A space at the end — or
+at the beginning — of a unit's name is a typo: EMStudio takes it away by itself
+when it opens a file and when it saves, and says it only in the Log. A name
+whose trimmed form another unit already has is left as it is. EM Tools does the
+same with the names of its objects.
 
 Open a .blend in Blender from EMStudio
 --------------------------------------
