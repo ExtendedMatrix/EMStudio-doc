@@ -107,7 +107,9 @@ With some pictures picked in the viewer, the bar above the grid offers:
    PDF, a picture, a drawing) is drawn as a sheet, 1 m wide and 1.41 m tall,
    standing on the cursor, with its name above it, in every epoch, unless the
    placement or its document says an epoch. It is listed in the **Outliner**
-   under **RMDoc**.
+   under **RMDoc**. Its **Inspector** has **Epochs it is used in**: it starts
+   from its document's epoch, and you can add the other epochs where the
+   document serves as a reference.
 
 Each of these commands is one step of the history: ``Edit ▸ Undo`` takes it
 back.
@@ -120,7 +122,17 @@ once, and the viewer says by which road it comes: linked to the unit; from a
 document that the unit cites; through the readings of a property, that is a
 region traced on a picture (see :doc:`trace-regions-on-images`); or because the
 picture illustrates a property of the unit. A frontispiece comes
-first in every list. In the **Sheets** workspace, the **Viewer & card** under
+first in every list.
+
+Every thumbnail carries, in its upper left corner, the sign of who holds its
+file, drawn with the node's own icon of the Matrix: a **document** (the sheet,
+grey ring), an **extractor** (blue ring) or a **combiner** (yellow ring). An
+extractor with a file of its own is often the old way of reading a document: a
+whole copy of the document with the reading annotated by hand on it, which
+counts as a reading in its own right. Under such a thumbnail the name is the
+extractor's (for example D.07.09, even when its file is called D.07.05.jpg),
+and in the viewer the file says **in the extractor D.07.09** instead of **not
+censused**. In the **Sheets** workspace, the **Viewer & card** under
 the sheet shows the same pictures for the unit chosen.
 
 See also

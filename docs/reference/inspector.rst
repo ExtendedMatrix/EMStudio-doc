@@ -199,8 +199,25 @@ A model opens with **File**: its address, whether it is a tileset, the
 **Publishable** box and its media. **Kind** says, before you click, what
 changing it writes: who publishes the model, whom it represents, its epochs
 (you see the changes before they are written, and one undo takes them back).
-**RMDoc** cannot be chosen for a model whose file is already 3D (a model, a
-tileset): the datamodel keeps RMDoc for a movable document placed by an act.
+The criterion is not whether the file is 3D but whether it is **a replica of
+the place at that moment**. A replica (a photogrammetric or laser survey of the
+place) is an **RM** of the epoch it was acquired in, beside its document, and
+generates no RMDoc. What is not a replica (the points of a total station, a
+DEM, a GIS layer, an orthophoto, a 2D sheet, sections, a raw point cloud) is an
+**RMDoc**, even when it is 3D. Under the three buttons **Kind** writes this
+rule, and when the model's files and its document say it clearly it marks the
+kind they suggest, with why: a mesh or a tileset of a reality-based document (a
+replica, RM), a mesh of a source-based document (a reconstruction, RM), a file
+of source data such as a point cloud or a DEM (RMDoc). Each kind stays your
+choice.
+
+An **RMDoc** shows **Epochs it is used in** instead of **Epochs**: a document
+belongs to one epoch but can be used in several, as a reference. It starts
+from its document's epoch; **Move here**, **Extend here too** and **✕ Remove
+from here** work as for a unit, and the first of them writes the document's
+epochs on the RMDoc too, so adding one never loses them. With no epoch, neither
+its own nor its document's, the Space shows it in every epoch, and both the
+section and the RMDoc's row in the Space's Outliner (**every epoch**) say so.
 
 A container shows ONE section, **Container**: its bonds (the document that
 published it, the epoch, its alternative) with **Complete / change the
