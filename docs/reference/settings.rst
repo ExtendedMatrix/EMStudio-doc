@@ -49,6 +49,13 @@ Matrix · layout
    place beside the nearest node at the next **Layout**. With the option off, a
    drop moves the node by the same amount in the stored layout too.
 
+Outliner
+   **Show the paradata groups of the graph and of the epochs**: «Graph
+   paradata» (the graph's author, licence, embargo and place) and ``PD_‹epoch›``
+   (the two bounds of an epoch) are kept by EMStudio, and the Outliner does not
+   list them unless this option is on. It is off by default. A unit's paradata
+   group is always listed.
+
 Interaction
    **Show connector tooltip on hover** is on by default. **Over a node of the
    Chain: who, when, licence** shows three lines over a node of the

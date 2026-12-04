@@ -27,8 +27,9 @@ its colour. A model shows a readable name under its technical one. The descripti
 and under a text that the study can translate, the row of its languages. Then the
 elements that the Extended Matrix datamodel declares for the type, such as the
 genre of a unit or the definition of a concept, each read in the interface's
-language. A survey or a document shows **Acquired** and **Valid until**: when the
-representation was made, and until when it holds. A property shows its **Value**.
+language. A property shows its **Value**; its readable name is in its type,
+**property · Absolute Position**, and the field above is its technical name,
+written once. A model that is a tileset says so in its type too.
 
 A unit that has no number yet says so beside its type: **Without number**. It was
 recognised and recorded before anyone assigned its number: from a report, from an
@@ -65,11 +66,25 @@ takes it back.
 Sections of an epoch
 --------------------
 
-An epoch shows its place among the others (move it up or down), its **Temporal
-bounds** (start and end), its **Temporal paradata**, its **Phases** with **Add
-phase**, and **Phase bands**, which shows or hides the phases as bands of its
-swimlane. A phase shows the epoch it belongs to, and can be moved, or deleted
-after choosing where its units go.
+An epoch shows its place among the others (move it up or down), then **Time**:
+its **Start** and its **End**, each with, right under it, the paradata of that
+bound (the reading that gives the year, and the gestures to add one), and the
+**Chronology** of the epochs with **Check the chronology** and **Delete and
+move its content…**. Then its **Phases** with **Add phase**, and **Phase
+bands**, which shows or hides the phases as bands of its swimlane. A phase
+shows the epoch it belongs to, and can be moved, or deleted after choosing where
+its units go.
+
+Sections of a person
+--------------------
+
+An author shows **Person**: the given name, the surname and the ORCID iD, each
+a field you can change (an iD with a typing error is refused and said).
+**Verified** is not typed: it says whether ORCID confirmed the iD, which happens
+when the person signs in with ORCID. An AI author shows its **Model** and its
+**Prompt**. **Time** says **Birth** and **Death** (for an AI author **Release**
+and **Retirement**). A person is not moved through the epochs: when the graph
+says in which epochs they act, one line says it.
 
 Sections of a stratigraphic unit
 --------------------------------
@@ -123,8 +138,40 @@ Paradata
    property and is not a unit (an author, a document) shows no empty
    **Paradata**.
 
+Sections of a reading, a combiner and a property
+------------------------------------------------
+
+An extractor shows its **Reading** (the property it gives, the place and the
+document) and **Open D.01 in the Viewer**. A combiner shows its **Reasoning**:
+**Open D.35 in the Viewer** for each document its readings come from, then the
+property it gives and its readings, one per line; the **AI** mark of a reading
+made with an AI stays beside it. In **Connections**, a document has the eye
+beside its name: the name selects it, the eye opens it in the Viewer. Under
+**Data**, **Empty these N fields…** empties at once the fields shown (a second
+click confirms; one undo gives them back).
+
+A property shows its chain from the reading up, **↑**: its name and value are
+the head's, not said again. A geometry property has no **Position**: its shape
+has one. Its chain is titled **How it was made**, the act that made the proxy:
+the documents it was modelled on, each with what it is and the eye that opens
+it in the Viewer — one document, whose extractor's words are the comment, or
+several loaded together in the Space, whose combiner's words are the comment.
+In the Outliner the same documents are under the proxy, marked **made on**.
+
 Sections of a document, a resource and an acquisition lot
 ---------------------------------------------------------
+
+A document says what it is under its description: **Kind**, its medium read
+off what it holds (**3D**, **image**, **text (PDF)**, **drawing**) and, when the
+document declares it, the metric authority of its placement, such as
+**reality-based (survey)**. Under it the strip of its media: a 3D tile names its
+model and level (the document's models, not variants of one another). Its
+**Time** is one block: the **Dating of the document** (its epoch and its year),
+**Acquired** and **Valid until** (when it was made, until when it holds), its
+epochs and its start and end. **Extractions from this document** lists every
+reading made on it. On an image or a 3D model a reading is a place on the
+document, and one without a place says **not placed yet**; **Open D.01 in the
+Viewer** shows the document with its extractors drawn on it.
 
 A resource shows its files and where their bytes are, with the gestures to
 check an address or replace a file (which makes a revision), and to put the
@@ -143,11 +190,27 @@ Sections of an object in the Space
 ----------------------------------
 
 A model, a tileset, a container or a proxy shows the sections of the Space:
-**Kind** (RM, RMDoc or RMSF), **Container** (who published it, which state it
-shows, its light version, what it holds), **Instances in the epochs**,
+**Kind** (RM, RMDoc or RMSF), **Container**, **Instances in the epochs**,
 **Position** (the system it lives in and how its file is written: see
 *Position* below), **Local transform**, **In the Space**, **Versions** and
-**Alternative**.
+**Alternative**. **Acquired** and **Valid until** open its **Time**.
+
+A model opens with **File**: its address, whether it is a tileset, the
+**Publishable** box and its media. **Kind** says, before you click, what
+changing it writes: who publishes the model, whom it represents, its epochs
+(you see the changes before they are written, and one undo takes them back).
+**RMDoc** cannot be chosen for a model whose file is already 3D (a model, a
+tileset): the datamodel keeps RMDoc for a movable document placed by an act.
+
+A container shows ONE section, **Container**: its bonds (the document that
+published it, the epoch, its alternative) with **Complete / change the
+container…**; **Models it holds**, each a click away; its **Alternative**
+(Models, Tileset or Automatic); **Versions of the alternative**, folded: the
+versions of its tileset or whole model, which one the Space draws on this
+device; **Fold group** and **Enter group**; its media.
+
+**In the Space** with no Space open in the workspace says what the Space draws
+of the object when it is open (a tileset, a level), not that it is missing.
 
 **In the Space** says what is drawn of the object now. For a model: its
 version, weight and triangles. For a tileset: ONE quality command and one
