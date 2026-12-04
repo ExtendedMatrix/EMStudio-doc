@@ -120,9 +120,13 @@ Choose your node
       list says that they are not available here.
 
 The nodes this computer knows are kept in the **Connections** tab of
-``Settings…`` (**Manage nodes and connections…** in the chip's menu opens it):
+``Settings…`` (**List of nodes…** in the chip's menu opens it):
 each one can be made the default, edited, tested and removed, and **Add a
 node…** opens the same list to add one.
+
+While something is still missing, the tab **Me** says it in one line at its top,
+and marks the section concerned: *To do: say who signs*, *To do: choose a node*,
+or *To do: enter the node …, with ORCID or with the node's password*.
 
 Sign in to the node
 -------------------

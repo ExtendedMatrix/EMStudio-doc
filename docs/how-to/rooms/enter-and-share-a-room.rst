@@ -35,7 +35,11 @@ There are other ways into a room:
 - ``File ▸ Open Recent`` lists the rooms you entered, beside the files; a room
   reopens on the desktop and on the web alike.
 - Under **Mode**, in the section **Where you work**, **In a room** enters again
-  the last room you were in on the active node.
+  the last room you were in on the active node. If you have not entered the node
+  yet, the chip's menu opens on **Me**, at the node's line: enter with ORCID or
+  with the node's password, and the room opens by itself on the way back. If the
+  node does not answer, EMStudio says so and you stay where you were; closing
+  the menu changes nothing either.
 - A link from the node's own pages, or from EM Tools, opens EMStudio on that
   room. If you are not signed in on that node, EMStudio asks
   you to sign in first and then enters (see :doc:`open-in-the-other-editor`).

@@ -190,6 +190,13 @@ which correspond to the three verbs of this manual (see
   *Sidecar*;
 - **In a room**: a room you *enter* on a StratiGraph node.
 
+Each choice leaves the place you were in, whatever its state: a room without
+network, or an app that is waited for, is left like a connected one. **With an
+app** while the application is off waits for it, and the chip says *waiting for
+Blender*, not *Blender*. **In a room** never asks for a token: it goes through
+the access to the node, in the tab **Me** (see
+:doc:`/how-to/rooms/enter-and-share-a-room`).
+
 Under the choice the tab shows only what the chosen place needs. On this
 computer, **The local service**: which EMStudio service answers, its address,
 its level and the version of s3Dgraphy, or that nobody answers at that address
