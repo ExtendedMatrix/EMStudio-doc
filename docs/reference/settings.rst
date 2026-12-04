@@ -151,14 +151,18 @@ Big 3D assets
    already seen on this machine, so that a tileset does not come again over the
    network; 0 turns it off, and **Empty the tile cache** clears it.
 
-   **Draw the tilesets in a thread of their own (experimental)**, off by
-   default, moves the tilesets of the Space out of the interface: their tiles
-   are downloaded, decoded and drawn by a worker on a canvas under the Space,
-   so that the graph and the tables stay fluid while a large tileset loads.
-   Clicks, the 3D cursor, the gizmo and the drawing tools keep working on the
-   model as before. It applies to the tilesets opened after the change; where
+   **Draw the Space in a thread of its own (experimental)** moves the drawing
+   of the Space out of the interface: a worker downloads, decodes and draws the
+   tilesets, and draws the models, the proxies, the sketches, the gizmo and
+   the grid with them, so that the graph and the tables stay fluid while a
+   large tileset loads — in the desktop app too. Clicks, the 3D cursor, the
+   gizmo and the drawing tools keep working on the model as before. It is on
+   by default on a Mac (the desktop app, Safari, Chrome, Edge), where it was
+   measured, and off elsewhere (Firefox, Windows, Linux). With the globe or
+   Gaussian splats the interface draws the Space as before, and the tilesets
+   stay in the worker. It applies to the Spaces opened after the change; where
    the browser cannot draw outside the page (no ``OffscreenCanvas``), or the
-   thread does not start, the tilesets stay in the interface's thread, and the
+   thread does not start, the Space stays in the interface's thread, and the
    line under the switch says so.
 
 3D navigation (the Space)
