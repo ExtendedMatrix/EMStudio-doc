@@ -20,6 +20,7 @@ generated from the code: the `EMStudio Python API
 
    workspaces
    windows
+   study-window
    menus
    settings
    inspector

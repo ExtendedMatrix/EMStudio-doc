@@ -199,7 +199,8 @@ Chronology
 Study
    *What is this graph?* The graph's own facts: its name and identifier, the
    metadata that its nodes inherit, the site position, the study and its
-   cultural context. It is reached by changing the type of a window.
+   cultural context. It is reached by changing the type of a window. Its
+   sections are described in :doc:`study-window`.
 
 EMtree
    *Which graphs are open, with which sources?* The files and graphs open
