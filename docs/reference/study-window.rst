@@ -56,12 +56,13 @@ Contribution
    carry dates, a second chart shows the same month by month. A click on a bar
    selects that author's nodes.
 
-Completeness (experimental, lab build)
-   A trial: how much of the graph is complete, one bar per respect. Units with
-   an epoch; units with a proxy (from the 3D Space); units with a document (the
+Completeness
+   How much of the graph is complete, one bar per respect. Units with an
+   epoch; units with a proxy (from the 3D Space); units with a document (the
    chain of the paradata, property → extractor or combiner, reaches a
-   document); units in a work; units without warnings; epochs with a date. A
-   click on the percentage selects what is missing.
+   document); units without warnings; epochs with a date. In the lab build,
+   with the works enabled, one more bar counts the units in a work. A click on
+   the percentage selects what is missing.
 
 HDT of this study
 -----------------
@@ -88,8 +89,12 @@ Code
    When the file carries it only as a former EM-ID, or in its header, EMStudio
    shows it marked «from the file's former EM-ID» with a button **Confirm**:
    one click writes it as the study's code (one step, undoable). With no study
-   yet, the study is born with that code. **Change…** changes a code with its
-   two effects (the proxies' folder and Blender's objects).
+   yet, the study is born with that code, and with a title: the graph's
+   readable name (never its id nor the file's name), else the title in the
+   file's header. Before the click the title field shows that proposal, marked;
+   change it there before or after. With nothing to propose, the field stays
+   empty and asks for a title. **Change…** changes a code with its two effects
+   (the proxies' folder and Blender's objects).
 
 Author (default)
    Propagative default (graph-scope AuthorNode): nodes with no author of their
