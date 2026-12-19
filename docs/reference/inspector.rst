@@ -86,6 +86,30 @@ when the person signs in with ORCID. An AI author shows its **Model** and its
 and **Retirement**). A person is not moved through the epochs: when the graph
 says in which epochs they act, one line says it.
 
+One person, one node
+   A person read from a record (the keeper, the builder, the owner) may arrive
+   as a CIDOC entity, *E21 Person* or *E39 Actor*, while the same person is
+   already an author of the graph. When the two carry the **same ORCID iD**,
+   an import makes them one node by itself: importing with a mapping (and a
+   pyArchInit database), or bringing another project's em.json into this one.
+   Only what the import brought in is merged, never a node that was already in
+   the graph, and the report says it, one line for each: «merged with the
+   author X by ORCID». With the **name only** nothing is merged by itself: the
+   inspector of the entity proposes «Could be the author X (same name only)»,
+   and **Confirm: one person** makes one node.
+
+   The confirmation is recorded as the **editorial stamp** of the author (who
+   confirmed, with the ORCID iD of the session, and when: the same
+   *Modified by* shown under Editorial) and, in a room, in the room's
+   **register** of operations, which keeps who did what and when. The stamp
+   is the last hand: a later change of the author replaces it, and the
+   register keeps the act.
+
+   When two people in a room turn the same entity into two **different** EM
+   types (an author for one, a community for the other), the inspector of the
+   node says it in a warning: the copies may disagree about its type, and the
+   type is chosen by hand.
+
 Sections of a stratigraphic unit
 --------------------------------
 
