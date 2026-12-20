@@ -21,6 +21,7 @@ generated from the code: the `EMStudio Python API
    workspaces
    windows
    study-window
+   inspect
    menus
    settings
    inspector

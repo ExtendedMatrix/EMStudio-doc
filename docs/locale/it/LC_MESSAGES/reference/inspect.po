@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.146\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 17:11+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Inspect"
+msgstr "Ispeziona"
+
+msgid "*What a graph holds, before you choose what to do with it.*"
+msgstr "*Che cosa contiene un grafo, prima di scegliere che cosa farne.*"
+
+msgid ""
+"``Window ▸ Inspect`` opens a panel on the right with one card for each "
+"graph loaded. It is the door **Inspect a graph** of *What do you want to "
+"do?*, and the place to look when a graph arrives from someone else: it "
+"reads the graphs, and writes only the object you confirm."
+msgstr ""
+"``Finestra ▸ Ispeziona`` apre un pannello a destra con una scheda per ogni "
+"grafo caricato. È la porta **Ispeziona** di *Che cosa vuoi fare oggi?*, e "
+"il posto dove guardare quando un grafo arriva da qualcun altro: legge i "
+"grafi, e scrive solo l'oggetto che confermi."
+
+msgid ""
+"The Inspect panel with one card, the graph colosseo: its families of "
+"nodes counted, and the fullness of the facets Matrix, Graph, HDT and "
+"Work."
+msgstr ""
+"Il pannello Ispeziona con una scheda, il grafo colosseo: le sue famiglie "
+"di nodi contate, e quanto sono piene le faccette Matrix, Grafo, HDT e Work."
+
+msgid "Each card says:"
+msgstr "Ogni scheda dice:"
+
+msgid ""
+"the graph's **name** and where it comes from (a file, the mapper, a "
+"shared room, the Cloud, a new graph); a click on the name makes it the "
+"active graph;"
+msgstr ""
+"il **nome** del grafo e da dove viene (un file, il mapper, una stanza "
+"condivisa, il Cloud, un grafo nuovo); un clic sul nome lo rende il grafo "
+"attivo;"
+
+msgid ""
+"its **families of nodes**, each with its glyph and how many: real units, "
+"groups, properties, documents, extractors, epochs, the cultural context "
+"(HDT-O), the georeferencing, the other nodes;"
+msgstr ""
+"le sue **famiglie di nodi**, ciascuna con il suo glifo e quanti sono: unità "
+"reali, gruppi, proprietà, documenti, estrattori, epoche, il contesto "
+"culturale (HDT-O), la georeferenziazione, gli altri nodi;"
+
+msgid ""
+"how full each **facet** is, the same bars as the row **Look as:** of a "
+"graph window: Matrix (the units), Graph (all the nodes), HDT (the study "
+"and its object), Work (the works and their units)."
+msgstr ""
+"quanto è piena ogni **faccetta**, le stesse barre della riga **Guarda "
+"come:** di una finestra del grafo: Matrix (le unità), Grafo (tutti i nodi), "
+"HDT (lo studio e il suo oggetto), Work (le opere e le loro unità)."
+
+msgid ""
+"Under the cards, **Candidates for main object**: the heritage entities "
+"the graphs propose as the object of the study. A candidate becomes the "
+"object only when you confirm it; then the study points at it "
+"(``study_about_heritage``) and the frame of the **Study setup** shows it."
+msgstr ""
+"Sotto le schede, **Candidati a oggetto principale**: le entità patrimoniali "
+"che i grafi propongono come oggetto dello studio. Un candidato diventa "
+"l'oggetto solo quando lo confermi; allora lo studio punta a lui "
+"(``study_about_heritage``) e la cornice dello **Study setup** lo mostra."
+
+msgid "**Guide ↗** opens this page. The panel closes with **×** or ``Escape``."
+msgstr ""
+"**Guida ↗** apre questa pagina. Il pannello si chiude con **×** o "
+"``Esc``."
+
