@@ -35,7 +35,7 @@ import sys
 from babel.messages.pofile import read_po, write_po
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emsource import Source, _tokens, rst_text  # noqa: E402
+from emsource import Source, _tokens, community_i18n, rst_text  # noqa: E402
 
 LANGS = ['it', 'de', 'el', 'he', 'es', 'pl', 'ro', 'fr']
 # The catalogues whose every short string is a cell of a generated table.
@@ -148,7 +148,8 @@ def main():
     ap.add_argument('--dump', help='also write {lang: {English: label}} as JSON here')
     args = ap.parse_args()
 
-    text = Source(args.emstudio, args.ref).read('frontend/src/i18n.ts')
+    # the community build's dictionary: the texts of the embargoed functions out
+    text = community_i18n(Source(args.emstudio, args.ref).read('frontend/src/i18n.ts'))
     en = dictionary(text, 'EN')
     dump = {}
     for lang in args.lang or LANGS:

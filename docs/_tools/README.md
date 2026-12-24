@@ -18,8 +18,8 @@ the English dictionary of `i18n.ts`, and the reStructuredText helpers.
 From the root of EMStudio-doc, with the repository's virtual environment:
 
 ```sh
-.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.136
-.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.136
+.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
+.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
 .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -32,6 +32,16 @@ From the root of EMStudio-doc, with the repository's virtual environment:
 * `reference/menus.rst` and `reference/shortcuts.rst` carry the prose and
   `.. include::` the generated tables; edit the prose there, never the files in
   `_generated/` (`conf.py` keeps them out of the build as pages of their own).
+
+## The community build
+
+The manual describes the community build (the embargo, MICRO-SEG30): what the
+lab build alone has is left out. In `menu-table.ts` the readers take the
+branch `LAB` false of every `...(LAB ? [ … ] : [])`; in `i18n.ts` the blocks
+`...(LAB_TEXTS ? { … } : {})` are taken out before the dictionaries are read
+(`emsource.community_i18n`). A command with `feature:` of the register
+(`features.ts`) that is not under `LAB` is an `experimental` or `public` one,
+and stays.
 
 ## When a script stops
 
@@ -50,7 +60,7 @@ labels of each language's block of `i18n.ts`, so that the reader finds the words
 on the screen:
 
 ```sh
-.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.136
+.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
 ```
 
 It fills only empty strings and marks *fuzzy* those whose context is uncertain.

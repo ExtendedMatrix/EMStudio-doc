@@ -92,6 +92,19 @@ class _Reader:
             out = self.obj()
         elif v == '[':
             out = self.arr()
+        elif v == '(':
+            # `(LAB ? [...] : [])` (MICRO-MF05 and after): a condition on a flag
+            # the generator knows (``names``), the branch it selects
+            self.take('(')
+            kind, flag = self.take()
+            if kind != 'ident' or flag not in self.names or not isinstance(self.names[flag], bool):
+                raise ValueError(f'unknown condition {flag!r}')
+            self.take('?')
+            yes = self.value()
+            self.take(':')
+            no = self.value()
+            self.take(')')
+            out = yes if self.names[flag] else no
         elif kind == 'str':
             self.take()
             out = _js_string(v)
@@ -196,8 +209,19 @@ _ENTRY = re.compile(r'^\s*"([^"]+)":\s*((?:"(?:[^"\\]|\\.)*"\s*(?:\+\s*)?)+),?\s
 _LIT = re.compile(r'"(?:[^"\\]|\\.)*"')
 
 
+_LAB_TEXTS = re.compile(r'^[ \t]*\.\.\.\(LAB_TEXTS \? \{.*?^[ \t]*\} : \{\}\),?[ \t]*$', re.M | re.S)
+
+
+def community_i18n(i18n_text):
+    """``i18n.ts`` as the community build has it: the ``...(LAB_TEXTS ? { … } : {})``
+    blocks (the texts of the embargoed functions, MICRO-SEG30) taken out."""
+    return _LAB_TEXTS.sub('', i18n_text)
+
+
 def english_labels(i18n_text):
-    """``{key: English text}`` from the ``const EN: Dict = { … };`` block."""
+    """``{key: English text}`` from the ``const EN: Dict = { … };`` block
+    (the community build's: the LAB_TEXTS blocks left out)."""
+    i18n_text = community_i18n(i18n_text)
     start = i18n_text.index('const EN: Dict = {')
     end = i18n_text.index('\n};', start)
     block = i18n_text[start:end]

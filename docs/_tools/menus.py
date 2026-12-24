@@ -34,7 +34,9 @@ OS_NAMES = {'undo': 'Undo', 'redo': 'Redo', 'cut': 'Cut', 'copy': 'Copy', 'paste
 
 def load_menus(src):
     text = src.read('frontend/src/menu-table.ts')
-    names = {'DESKTOP': ['mac', 'win', 'linux']}
+    # LAB: the manual describes the community build, where the rows written
+    # under `LAB` (the embargoed functions, MICRO-MF05) are absent
+    names = {'DESKTOP': ['mac', 'win', 'linux'], 'LAB': False}
     calls = {
         'cmd': lambda id, label, button, more=None: {'kind': 'cmd', 'id': id, 'label': label,
                                                      'button': button, **(more or {})},
