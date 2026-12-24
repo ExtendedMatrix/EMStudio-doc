@@ -9,33 +9,44 @@ A table of units kept in a spreadsheet, a site database, an XML export: each
 describes the excavation in its own columns. A **mapping** says what each column
 is in the Extended Matrix (which column identifies a unit, which one describes
 it, which one names another unit it relates to), and EMStudio reads the table
-through it. Everything happens in one window, the **Mapping editor**, which asks
-three questions in order: what to read, how to read it, and where and how it
-enters.
+through it.
+
+The import happens in a small window, **Import with a mapping**. You choose the
+file, EMStudio proposes the mapping that covers most of its fields, and you say
+where the result goes. The mapping itself is written and discussed elsewhere, in
+the mapping editor of the Import menu (see :doc:`edit-a-mapping-file`). The
+import reads the mapping and never changes it.
 
 Before you start
 ----------------
 
-Decide where the table should land. If the table carries the stratigraphy
-itself, it becomes **A new graph**. If the stratigraphy is already in a graph and
-the table adds descriptions or properties to its units (the more common case),
-open that graph first: the table lands on **This graph**.
+The reading is done by EMStudio's service (the bridge). If it does not answer,
+EMStudio says so and nothing is read.
 
-Open the editor
+The import needs a mapping for the format of the table. s3Dgraphy carries
+registered mappings for common sources, such as the site database of pyArchInit.
+For a table that nobody has mapped yet, write its mapping first with
+:doc:`edit-a-mapping-file`.
+
+Decide where the table should land. If the table carries the stratigraphy
+itself, it becomes a new graph, or one graph for each site when the table holds
+several sites. If the stratigraphy is already in a graph and the table adds
+descriptions or properties to its units, open that graph first: the window then
+offers it as a destination.
+
+Open the window
 ---------------
 
-Choose ``File ▸ Import ▸ Table with a mapping…``. The **Mapping editor** opens in
-a window of its own. Its sections are numbered in the order they appear.
+Choose ``File ▸ Import ▸ Table with a mapping…``. The **Import with a mapping**
+window opens over the workspace.
 
-The same editor opens, already filled, from two other places: from an auxiliary
-file of a graph in the **EMtree**, and from StratiMiner's **Transform into
-em.json** (see :doc:`build-a-graph-with-stratiminer`).
+.. TODO screenshot dialogs/import-with-a-mapping.png: the Import with a mapping window with a pyArchInit database chosen, the proposed mapping with its coverage, Where it goes, Site code and the summary
 
-1 · Choose the source
----------------------
+1 · Choose the file
+-------------------
 
-#. In **the source**, write the full path of the file (a ``.sqlite``, ``.xlsx``,
-   ``.csv`` or ``.xml``), or pick it.
+#. In the row **File to import**, press **Choose…** and pick the file: a table
+   (CSV, XLSX, a SQLite database such as pyArchInit's) or an XML file.
 
    .. tab-set::
       :sync-group: platform
@@ -43,111 +54,125 @@ em.json** (see :doc:`build-a-graph-with-stratiminer`).
       .. tab-item:: Desktop
          :sync: desktop
 
-         **Browse…** opens the system dialog and fills in the real path of the
+         **Choose…** opens the system dialog and fills in the real path of the
          file.
 
       .. tab-item:: Web
          :sync: web
 
-         **Browse…** lists the folders that EMStudio's service can read, with
-         **Places**, **Volumes**, **Bookmarks** and **Recent** at the side.
-         **Open…** takes a file from your computer instead: the service keeps a
-         copy of it and reads that. The mapping records the shape of the file,
-         not its location, so a mapping made on the copy applies to the original
+         **Choose…** takes a file from your computer: the service keeps a copy
+         of it and reads that. The mapping records the shape of the file, not
+         its location, so a mapping that reads the copy applies to the original
          later.
 
-#. Press **Read the fields**. EMStudio says how it read the file, for example
-   **read as xlsx — 14 field(s)**.
-#. Check the details it proposes. **Header row** says which row holds the column
-   names (EMStudio proposes the first row with every column filled). **table /
-   sheet** chooses among the sheets of a workbook or the tables of a database.
-   For an XML file, **one record is** asks which element is one record: the
-   repeated elements are offered, the most frequent first.
-#. In **Language of the source**, say in which language the table is written.
-   **as the study** keeps the study's working language; another language is
-   written on every node the import creates.
+#. EMStudio looks for the mapping that covers most of the fields of the file
+   (**looking for the mapping that covers most…**).
 
-2 · Say how it is read
-----------------------
+2 · Check the mapping
+---------------------
 
-In **How it is read**, choose one of four answers.
+The row **Mapping** shows the mapping chosen: the name of its file, its version
+and how much of the file it covers, for example **covers 92%**. The word
+**proposed** marks the mapping that EMStudio found best.
 
-**A mapping written here**
-   You describe the columns in the sections that follow. This is the answer for
-   a table nobody has mapped before.
+#. When more than one registered mapping reads the file, the best ones appear as
+   buttons below the row, each with its share. Press one to use it instead.
+#. To use a mapping file of your own, press **Choose…** in the row **Mapping**
+   and pick the ``.json`` file.
 
-**A mapping file**
-   A ``*_mapping.json`` written beside the dataset. Write its path, or press
-   **Choose…**.
+When no registered mapping reads the format, the window says **No registered
+mapping reads this format: choose a JSON.**
 
-**A registered mapping**
-   A mapping that s3Dgraphy already knows by name. The names appear as buttons:
-   press one. When EMStudio recognises the table, it says so (**Recognised:**
-   followed by the mapping's name and how many columns match) and proposes that
-   mapping.
+Below the rows, a summary says what the mapping does with the file: how many
+rows it holds, how many fields the mapping covers, how many it excludes on
+purpose and how many have no destination. The fields with no destination are
+listed by name.
 
-**None: an EM table**
-   An ``em_data.xlsx`` (the table of units, epochs and claims of the Extended
-   Matrix, the one StratiMiner produces) is read as it is.
+A mapping that does not cover every field imports all the same: the fields with
+no destination stay in the source, and the Log lists them after the import. To
+give them a destination, press **Open in the mapping editor**. The mapping editor
+of the Import menu opens with this mapping, and with this file as its example
+(see :doc:`edit-a-mapping-file`).
 
-3 · Map the fields (a mapping written here)
--------------------------------------------
+3 · Say where it goes
+---------------------
 
-The table **the fields** lists every column with **example values** and how
-many sampled records had a value.
+The row **Where it goes** says in words where the result will land: **one new
+graph**, **one graph per site** with the number of sites found, which become new
+graphs in a Multigraph, or **onto the graph open now** followed by its name. With
+one graph per site, the names of the sites are listed below, each with its
+number of rows, and each new graph takes the name of its site.
 
-#. In **map to (CIDOC → EM)**, choose what the column describes: a class of the
-   Extended Matrix (a stratigraphic unit, an epoch, a document) or a CIDOC-CRM
-   class. Leave **— no class** for a column that does not matter.
-#. In **role**, say what the column does for its record: **identifies the
-   record**, **describes it**, **a property of it** (then give the **property
-   name**), or **names another record (edge)**. A column left **— not mapped**
-   is simply not read.
-#. In **the relations**, press **+ relation** for each link between two mapped
-   columns: choose the first column, the second, and the relation between them.
-   Only the relations the Extended Matrix allows between those two kinds of node
-   are offered.
-#. In **the mapping**, give the mapping a name and press **Check it**. EMStudio
-   answers **The mapping is coherent** or lists what prevents it from being
-   applied.
-#. To use the mapping again, press **Download the JSON**, or **Save into the
-   registry** to make it a registered mapping. Saving into the registry works
-   when EMStudio's service has a folder for the user's mappings; otherwise,
-   download the JSON and keep it beside the dataset.
-
-4 · Where and how it enters
----------------------------
-
-#. Choose the target: **A new graph**, or **This graph** followed by the name of
-   the active graph. On **This graph**, a row whose key matches no unit of the
-   graph creates nothing: it is listed instead.
+#. To change it, press **Change…**.
+#. Choose **new graphs**, or **the graph open now** followed by its name. The
+   second answer is offered only when a graph is open. On the graph open now, a
+   row whose key matches no unit of the graph creates nothing: it is listed
+   instead.
 #. Choose how the rows land:
 
+   - **Written into the graph** (the answer proposed): the nodes become the
+     graph's and travel with the saved file;
    - **Provisional**: the new nodes appear in the graph in blue and stay out of
      the saved file until you write them in;
-   - **Written into the graph**: the nodes become the graph's and travel with
-     the saved file;
    - **Attached as an auxiliary file**: the table is kept on this graph as a
      source with a life of its own, read again when the file changes, and
-     written into the graph when you agree. This answer needs **This graph**.
+     written into the graph when you agree. This answer needs the graph open
+     now.
 
-#. Press **Apply**.
+4 · Give the site's code
+------------------------
+
+Some mappings compose the label of each unit from several parts, and the first
+part is the short code of the site, for example ``GT16`` in ``GT16.1.1.USM102``.
+The code is chosen once, at import. When the mapping asks for it, the window
+shows **Site code**.
+
+#. Write the code of the site. With one graph per site, there is one field for
+   each site, marked **Code of** followed by the name of the site.
+#. Check the labels shown below the field (**Labels:**), which are the labels of
+   the first rows as the mapping composes them.
+
+When the graph open now already keeps the code of its study, EMStudio proposes
+that code. The code chosen is also written as the code of the study in the
+em.json. A site's database often holds only the full name of the site, which is
+why the code is asked here.
+
+5 · Preview and import
+----------------------
+
+#. Press **Preview** to see what the first three rows become, for example
+   **Preview: 14 nodes and 9 edges from the first 3 rows**.
+#. Press **Import**.
+
+**Cancel** closes the window without importing anything.
 
 What you get
 ------------
 
-The editor reports what happened, for example **Written into the graph: 120
-record(s) → 120 node(s), 85 edge(s)**. A new graph opens beside the graphs
-already open. On the active graph the import is one step of the history.
+The window reports what happened, for example **Imported: 120 nodes, 85 edges,
+1 graph(s). The mapping was not changed.** A new graph opens beside the graphs
+already open; with one graph per site, the new graphs open together in a
+Multigraph. On the graph open now, the import is one step of the history. An
+attached table appears as an auxiliary file of the graph in the **EMtree**.
 
-After a provisional import, the editor shows how many provisional nodes are in
-the graph, in blue, and offers **Write into the graph** to keep them or **Take
-them out** to remove them. An attached table appears as an auxiliary file of the
-graph in the **EMtree**.
+Two things are said after the import:
+
+- A person of the table who carries the ORCID of an author already in the graph
+  becomes that author: the two are merged, and only an identical ORCID merges
+  them. The Log names each person merged, and a message gives their number.
+- When two different rows compose the same label, the window lists those
+  labels. The rows stay two distinct units: nothing is renumbered.
+
+The older mapping editor, the one that asks what to read, how to read it and
+where it enters, still opens already filled from two places: from an auxiliary
+file of a graph in the **EMtree**, and from StratiMiner's **Transform into
+em.json** (see :doc:`build-a-graph-with-stratiminer`).
 
 See also
 --------
 
+- :doc:`edit-a-mapping-file`, to write a mapping or give a destination to the
+  fields that have none.
 - :doc:`build-a-graph-with-stratiminer`, to obtain an ``em_data.xlsx`` from a
   folder of sources.
 - :doc:`/how-to/stratigraphy/edit-many-units`, to review the units after the
