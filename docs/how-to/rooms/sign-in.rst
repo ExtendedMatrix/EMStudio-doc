@@ -28,8 +28,10 @@ Say who signs
 An author can be declared offline: nobody has to confirm it for you to start
 working and saving.
 
+.. TODO screenshot menus/who.png: the chip's panel after UI3, on the tab Me (tabs Me, Where I work, My space with their dots; section Author with Say who signs…, then Node and account); the file in place predates UI3.
+
 .. image:: /_static/screens/menus/who.png
-   :alt: The chip's menu with the Author section on top and its button Say who signs, then the node and account, where you work, and my space.
+   :alt: The chip's panel with its three tabs, Me, Where I work and My space; the tab Me shows the section Author with the button Say who signs…, and below it the section Node and account.
 
 #. Open the chip's panel. In the tab **Me**, section **Author**, press **Say who signs…**.
    The panel **Who you are** opens.
@@ -92,8 +94,9 @@ Choose your node
 
       The desktop application has no node until you choose one.
 
-      #. In the section **Node and account** of the chip's menu, press
-         **Choose a node…**. The list **Choose the node** opens inside the menu.
+      #. In the tab **Me** of the chip's panel, under **Node and account**,
+         press **Choose a node…**. The list **Choose the node** opens inside
+         the panel.
       #. EMStudio looks in four places, and groups what it finds: **This
          computer**, **The local network (found by themselves)**, **Saved**, and
          **By hand**. Each node says whether it answers, its version and the
@@ -120,7 +123,7 @@ Choose your node
       list says that they are not available here.
 
 The nodes this computer knows are kept in the **Connections** tab of
-``Settings…`` (**List of nodes…** in the chip's menu opens it):
+``Settings…`` (**List of nodes…** in the tab **Me** of the chip's panel opens it):
 each one can be made the default, edited, tested and removed, and **Add a
 node…** opens the same list to add one.
 
@@ -168,7 +171,7 @@ Sign in to the node
    a single line that says so, with the button to enter.
 
 If the node knows you by another name than the author of this computer, the
-menu says so in one line: in a room, what you do is signed by the node's
+panel says so in one line: in a room, what you do is signed by the node's
 person.
 
 Sign out
@@ -194,8 +197,8 @@ study-only), **Who signs, and where** (the node and the room) and **Licence
 and embargo**. When something is missing (nobody signs, the iD is not
 verified, you have not entered the node, no room is chosen) the flow says it in
 its own place with the button that does it, and goes on from where it was once
-it is done; after a sign-in on the node it opens again by itself. **Publish**
-in **My space** opens the same flow.
+it is done; after a sign-in on the node it opens again by itself. **Publish…**
+in the tab **My space** opens the same flow (see :doc:`publish-to-the-node`).
 
 See also
 --------

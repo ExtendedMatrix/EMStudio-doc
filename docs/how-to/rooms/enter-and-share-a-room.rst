@@ -19,27 +19,27 @@ listed only to someone who is signed in on it.
 Enter a room
 ------------
 
-#. Click the chip at the top right of the window to open its menu, and go to
-   the section **My space**. Under **Rooms on this node**, the node lists
+#. Click the chip at the top right of the window to open its panel, and go to
+   the tab **My space**. Under **Rooms on this node**, the node lists
    **Your rooms** and **Shared with you**; each shared room shows the role you
    have in it. With more than eight rooms, a field **Find a room** filters the
    list by name.
 #. Click the name of the room. EMStudio enters it and opens its graph.
 
 The status bar now reads **Room**, followed by the name of the room and of the
-node. The section **Where you work** of the chip's menu shows the room with your
+node. The tab **Where I work** of the chip's panel shows the room with your
 role, and the commands described below.
 
 There are other ways into a room:
 
 - ``File ▸ Open Recent`` lists the rooms you entered, beside the files; a room
   reopens on the desktop and on the web alike.
-- Under **Mode**, in the section **Where you work**, **In a room** enters again
+- Under **Mode**, in the tab **Where I work**, **In a room** enters again
   the last room you were in on the active node. If you have not entered the node
-  yet, the chip's menu opens on **Me**, at the node's line: enter with ORCID or
+  yet, the chip's panel opens on the tab **Me**, at the node's line: enter with ORCID or
   with the node's password, and the room opens by itself on the way back. If the
   node does not answer, EMStudio says so and you stay where you were; closing
-  the menu changes nothing either.
+  the panel changes nothing either.
 - A link from the node's own pages, or from EM Tools, opens EMStudio on that
   room. If you are not signed in on that node, EMStudio asks
   you to sign in first and then enters (see :doc:`open-in-the-other-editor`).
@@ -53,7 +53,7 @@ others: the room refuses the edits, and EMStudio says **read-only**. An
 **owner** is the one who created it.
 
 What you change reaches everyone in the room and carries your name. The others
-are shown as **presence**: in the section **Where you work**, the line **◍**
+are shown as **presence**: in the tab **Where I work**, the line **◍**
 followed by the number of people **in the room** lists, when you hover it, who
 is there and how many nodes each one has selected; the nodes they select are
 marked on your canvas. Another person's selection never moves yours.
@@ -71,9 +71,9 @@ Invite people
 
 The owner and the admins of a room manage who is in it.
 
-#. In the section **Where you work** of the chip's menu, under **Room**, press
+#. In the tab **Where I work** of the chip's panel, under **Room**, press
    **Share with…** (or **Room settings…**). The room's panel opens inside the
-   menu, with the room's name, **yours** or the name of its owner, and **Your
+   chip's panel, with the room's name, **yours** or the name of its owner, and **Your
    role**.
 #. Under **Members**, the people of the room are listed with their ORCID iD and
    their role; **×** removes a person from the room.
@@ -83,7 +83,7 @@ The owner and the admins of a room manage who is in it.
 #. Or, under **Invite with a link**, choose the role (**viewer** or **editor**)
    and press **New link**. Press **Copy** and send the link: the node keeps only
    a fingerprint of it and does not show it again.
-#. **← Back** returns to the sections of the menu.
+#. **← Back** returns to the tabs of the chip's panel.
 
 **Share this room…**, under **Room**, opens the node's own page for the room in
 the browser (**Open on the node** opens the same page). There the people, the
@@ -97,7 +97,7 @@ Leave the room
 --------------
 
 **Leave the room**, under **Room**, closes the room's graph in this window. The
-room stays on the node, and you can enter it again from **My space** or from
+room stays on the node, and you can enter it again from the tab **My space** or from
 ``File ▸ Open Recent``.
 
 To keep a copy of the room's study on your disk, choose ``File ▸ Save As…``
@@ -116,6 +116,20 @@ what stays: the files in the node's store. Type the room's identifier to confirm
 and press **Delete the room**. If you are in that room, EMStudio leaves it
 first. Files that no other room cites remain in the store, where the node's
 operator can reuse them or delete them.
+
+Files that other tools put in the room
+--------------------------------------
+
+A room also holds files that other programs uploaded to it, for example the
+photographs of a unit sent by a database of the excavation, or the plans of a
+GIS. Such a file has no extension in its address, so EMStudio reads what it is
+from the graph: the type of media declared on its node, otherwise the extension
+of the node's name or of one of its addresses. A photograph of the room is
+therefore shown as a picture in the **Inspector** and in the **Viewer & card**
+window, as a photograph on the disk would be. A GeoJSON plan of the room is
+drawn in the **Space** workspace, reprojected into the study's reference system like
+any plan. EMStudio's local service keeps a copy of it by its digest, so a
+second opening sends no bytes again.
 
 What you get
 ------------

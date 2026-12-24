@@ -19,10 +19,10 @@ while you are in a room.
 Switch between the desktop and the web
 --------------------------------------
 
-#. Open the chip's menu at the top right, or click the label at the left of the
-   status bar (:kbd:`⇧⌘L` on the Mac, :kbd:`Ctrl+Shift+L` elsewhere).
-#. In the section **Where you work**, under **Room**, press **Open this room
-   in…**. EMStudio asks the node how to open the room in the other editor.
+#. Open the chip's panel at the top right and go to the tab **Where I work**,
+   or click the label at the left of the status bar (:kbd:`⇧⌘L` on the Mac,
+   :kbd:`Ctrl+Shift+L` elsewhere), which opens the panel on that tab.
+#. Under **Room**, press **Open this room in…**. EMStudio asks the node how to open the room in the other editor.
 
    .. tab-set::
       :sync-group: platform

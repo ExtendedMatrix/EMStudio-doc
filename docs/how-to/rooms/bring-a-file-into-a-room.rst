@@ -16,9 +16,9 @@ Before you start
 - Open the study from its ``.em.json`` (see :doc:`/how-to/files/open-save-recent`).
   The files the graph cites with a relative path are looked for in the folder of
   the ``.em.json``, and in the DosCo folders the file declares.
-- Do the three steps of the chip's menu at the top right: an **Author**, a
+- Do the three steps of the chip's panel at the top right: an **Author**, a
   **Node** that answers, and **Sign in** on it (see :doc:`sign-in`). If one is
-  missing, the gesture opens the menu at that step and goes on by itself once it
+  missing, the gesture opens the panel at that step and goes on by itself once it
   is done.
 - The files are read where they are on your computer, by EMStudio's local
   service, the bridge. The desktop application starts its own. In the web
@@ -29,7 +29,7 @@ Create the room with the study in it
 ------------------------------------
 
 #. Choose ``File ▸ Room ▸ Bring this into a new room…``. The same command is **Bring into
-   a room…** in the section **My space** of the chip's menu.
+   a room…** in the tab **My space** of the chip's panel.
 #. The dialog **Bring this into a new room** asks for the room's name, for
    example «Templu Mare 2026». Press **Create and put it there**.
 #. The window **Resources of the graph → room**, followed by the name, opens and
@@ -93,15 +93,25 @@ instead, or choose another name.
 Send more files later
 ---------------------
 
-Inside a room, **Resources of the room…** in the section **Where you work** of
-the chip's menu opens the same window for the room you are in, for its owner and
-its admins: the files the graph cites that the room already holds appear under
-**Already in the room's storage**, and the others can be sent as above.
+Inside a room, **Resources of the room…**, under **Room** in the tab **Where I
+work** of the chip's panel, opens the same window for the room you are in, for
+its owner and its admins: the files the graph cites that the room already holds
+appear under **Already in the room's storage**, and the others can be sent as
+above.
+
+For a study with many files, or large ones, ``File ▸ Room ▸ Upload the cited
+files to the room's bucket…`` sends every file the study cites to the room's
+bucket, each one with its record (a DTC: who made it, how it came here, under
+which licence), which you confirm once before anything goes. It measures the
+time the sending takes, sends the masters first, and keeps a queue that can be
+paused and resumes where it stopped, also after EMStudio has been closed. The
+window and its steps are described in :doc:`/how-to/archive/bucket-data`.
 
 Files can also be deposited in the room by hand, as one lot with its licence and
 its author: in the **Archive** workspace, switch the **Files** window to the mode
-**In the room**, sign the delivery and drop the files (see
-:doc:`/how-to/archive/storage`).
+**In the room**, fill in **Source of the files (DTC)**, sign the delivery and
+drop the files (see :doc:`/how-to/archive/storage`). No file enters the room's
+bucket without its record.
 
 Declare a derivation
 ^^^^^^^^^^^^^^^^^^^^
@@ -125,6 +135,8 @@ See also
 
 - :doc:`create-a-room`, to create an empty room.
 - :doc:`enter-and-share-a-room`, to invite the people of the project.
+- :doc:`/how-to/archive/bucket-data`, to send every file the study cites to
+  the room's bucket.
 - :doc:`/how-to/sources/declare-provenance`, for stamps and the transformation
   chain of the files on disk.
 - :doc:`/explanation/open-enter-create`, on where the copy you edit lives.
