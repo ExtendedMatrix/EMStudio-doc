@@ -63,3 +63,6 @@ framework.
 
 The progress is kept on the computer where the path was followed: a completed
 lesson is marked with its date, on this computer.
+
+The steps, from opening a path to keeping an attempt, are in
+:doc:`/how-to/training/follow-a-training-path`.

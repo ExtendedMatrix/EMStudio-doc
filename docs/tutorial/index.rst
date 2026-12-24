@@ -15,6 +15,8 @@ and each lesson checks what you did. The button **Training paths…** of the sta
 screen shows the paths already on this computer beside the catalogue of the
 Extended Matrix training paths (see :doc:`/reference/doors`).
 
+The steps are in :doc:`/how-to/training/follow-a-training-path`.
+
 .. toctree::
    :maxdepth: 1
    :caption: Tutorial

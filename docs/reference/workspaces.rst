@@ -69,6 +69,8 @@ the left: the study, the project and the heritage entity, with the way to the
 with the other graphs. On the right, the **Outliner** stands above the
 **Inspector**, the column that Stratigraphy and Space share.
 
+The steps of the setup are in :doc:`/how-to/study/set-up-the-study`.
+
 Stratigraphy
 ~~~~~~~~~~~~
 

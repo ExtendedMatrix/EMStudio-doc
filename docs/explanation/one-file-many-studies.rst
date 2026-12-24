@@ -106,3 +106,5 @@ and nothing is merged without a gesture of yours.
 
 How the graphs and the sub-studies are written in the file is described in
 :doc:`/reference/emjson`.
+The steps to start an object or a collection, and to move units between the
+graphs of a file, are in :doc:`/how-to/files/new-object-or-collection`.
