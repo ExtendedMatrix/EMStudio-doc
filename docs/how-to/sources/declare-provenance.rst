@@ -78,8 +78,9 @@ Read the chain
 --------------
 
 #. Select a stamped file in the **Files** window. The
-   **Transformation chain (DTC)** window beside it draws the chain of that file,
-   read from the stamps on the disk, in the lanes **From**, **Step** and **To**.
+   **Transformation chain (DTC)** beside it, a **Graph** window held on its
+   **DTC** mode, draws the chain of that file, read from the stamps on the disk,
+   in the lanes **From**, **Step** and **To**.
    A starting file that is not in this folder is drawn with a **?**.
 #. Click a file in the chain: the **Files** window goes to that file.
 #. To find the node of a stamped file in the graph, right-click it in the

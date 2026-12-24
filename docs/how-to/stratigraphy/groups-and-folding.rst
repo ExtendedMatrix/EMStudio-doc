@@ -20,8 +20,8 @@ Gather units into a group
    (:kbd:`Ctrl`-click on Windows and Linux) the others, or drag a rectangle on the
    empty canvas around them.
 #. Right-click one of the selected units. The menu offers the groups that the
-   datamodel allows for every unit of the selection, for example **Group into
-   Activity group**. When no kind of group suits all of them, the menu says **No
+   datamodel allows for every unit of the selection, for example **Group into:
+   Activity Node Group**. When no kind of group suits all of them, the menu says **No
    legal group for this selection**.
 #. Choose the group. EMStudio draws the box around the units and selects the new
    group: give it a name and a description in the **Inspector**.
@@ -44,8 +44,8 @@ Without :kbd:`⇧`, a drop over a box only changes the place of the unit. With
 group, and the message ends with **no group**. Each of these is one step of
 undo.
 
-Right-click a group and choose **Select the members** to select everything it
-holds.
+Right-click a group and choose **Select the members**, followed by their
+number, to select everything it holds.
 
 Fold and unfold
 ---------------

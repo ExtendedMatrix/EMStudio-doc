@@ -15,6 +15,11 @@ When you open a study, EMStudio draws it from the arrangement stored in it and
 writes nothing. A study read from a GraphML, or a study whose graph carries no
 arrangement yet, is laid out once on opening.
 
+The Matrix is drawn in black and white by default, because the shape of a unit
+already says how certain its existence is; **Certainty colours** in its header
+brings the colours back (see :doc:`/reference/em-legend`). The layout is the
+same in both.
+
 Arrange the whole matrix
 ------------------------
 
@@ -88,10 +93,13 @@ come from, inside a dotted grey frame. Its tooltip says **No epoch of its own:
 drawn in the lane of the nodes its edges come from (dotted frame). Give it an
 epoch to place it in time.**
 
-In Graph mode
--------------
+In Liquid Graph mode
+--------------------
 
-The **Graph** mode of the same window draws the nodes as discs, with no bands.
+The **Liquid Graph** mode of the same window draws the nodes as discs, with no
+bands. An entity of CIDOC CRM is drawn as a hexagonal plate, and a node of the
+cultural context (HDT-O) as a square plate, instead of a disc, unless the view
+is zoomed far out.
 ``⋯ ▸ Layout`` offers three arrangements: **Layered**, **Radial** and **Force**
 (in this mode the **Layout** icon has no arrow: there is one way to lay out).
 A disc you drag stays where you leave it; these places are kept on this

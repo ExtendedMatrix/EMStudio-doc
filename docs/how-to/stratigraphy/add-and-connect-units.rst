@@ -68,9 +68,20 @@ Write its name and its description
 in the **Inspector** and press :kbd:`Enter`. Types you chose recently are listed
 at the top, under **Recently used**.
 
+The name of a unit also becomes the name of its files, such as its proxy, so
+EMStudio keeps it fit for a file while you write it in the **Inspector**, and
+again whenever a study is loaded or saved. Spaces inside a name stay, as in
+``Muro di cinta``. A space at the start or at the end of a name is a typo, and
+it is taken away. Each of the characters ``/ \ : * ? " < > |``, which a file
+name cannot hold, becomes ``_``: ``30395/30389`` becomes ``30395_30389``. Every
+change is written as a line in the **Log**. When the cleaned name already
+belongs to another unit, the name stays as it is and the Log says so. When a
+study holds ``SU004`` and also ``SU004`` followed by a space, the second goes
+into the first on loading or saving, and its relations pass to it.
+
 The menu also shows families that belong to other projections of the graph: in
 the Matrix, **HDT-O** and **DTC** are marked **not in this context**. They are
-offered in **Graph** mode and in **DTC** mode. **New epoch…**, at the foot of the
+offered in **Liquid Graph** mode and in **DTC** mode. **New epoch…**, at the foot of the
 menu, adds a band to the Matrix (see :doc:`check-the-chronology`).
 
 Add a node linked to a selected one
@@ -94,6 +105,32 @@ In the Matrix the **Paradata** family (**Property**, **Extractor**,
 selected the menu says **Select a unit to add paradata in Matrix.** A right click
 on a node offers the same linked entries on their own, as **Add linked ▸**.
 
+Give a property its term
+------------------------
+
+A property is named with a term of the qualia vocabulary. As soon as a
+**Property** is born, linked to SU004 for example, the dialog **Property — pick
+a vocabulary term** opens beside it.
+
+.. TODO screenshot dialogs/pick-vocabulary-term.png: the dialog Property — pick a vocabulary term on a property of USD5, with the heading Expected for USD, Existence marked expected at the top, and the box under the list
+
+#. Read the list: the terms are grouped by category and subcategory. Hold the
+   pointer on a term, and the box under the list says why the term exists, an
+   example, its type of value, its units and its CIDOC mapping, as far as the
+   vocabulary records them.
+#. Type in the search field to narrow the list.
+#. Click a term: the property takes its name and its type, and the message
+   names it.
+
+The vocabulary expects some terms on some types of unit. When the property
+hangs from such a unit, these terms come first, under the heading **Expected
+for** followed by the type of the unit, for example **Expected for USD**, and
+each is marked **expected**. On a USD, a USV/n, a Virtual Special Find and their
+series, the expected term is **Existence**. The tooltip of the heading says what
+it means: the vocabulary expects this property on a unit of this type, so say it
+explicitly; nothing is refused if you do not. A search keeps an expected term at
+the top when it matches.
+
 Connect two nodes with the handle
 ---------------------------------
 
@@ -113,6 +150,10 @@ types, in that direction:
 - when none is allowed, nothing is drawn and the message says why, for example
   **⊘ SU010 cannot sit above SU004: no EM relation in that direction**;
 - when the relation already exists, the message says so and nothing is added.
+
+**Is after** is the relation of time of the Matrix, and it reads as its name:
+*SU005 is after SU004*. Its arrow points down, from the later unit, above, to
+the earlier one, below.
 
 The relations that have no direction, **Bonded to**, **Equals** and **Has same
 time**, join two units side by side. Drag the handle sideways, keeping it level,

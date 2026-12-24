@@ -158,6 +158,16 @@ declared **the same time as** another, while a chain of relations puts one after
 the other, also signals a wrong statement. Correct the relation (see
 :doc:`add-and-connect-units`).
 
+A third warning concerns **Changed from**, the relation that follows one object
+across its positions, for example a capital walled up elsewhere. It runs from
+the unit in the new position to the unit in the original one, and it reads as
+its name: *SU012b changed from SU012*. When the unit drawn as the new position
+is born in an earlier epoch than the original, the arrow has probably been drawn
+the wrong way round. The warning names the two units with their epochs, and
+**Turn the arrow** reverses the relation, keeping its data, in one step of
+``Edit ▸ Undo``. Nothing is turned for you: you decide. Like the dating, this
+check is asked of the bridge.
+
 What you get
 ------------
 

@@ -43,8 +43,9 @@ choice:
    groups and the relations between them.
 **Stratigraphy only**
    The units, the special finds and the continuity nodes with their physical
-   relations alone: cuts, fills, overlies, abuts, is bonded to, is physically
-   equal to.
+   relations alone: cuts, fills, overlies, abuts, bonded to and equals, also
+   when a file writes the last two with their older spellings, is bonded to and
+   is physically equal to.
 **Relative chronology only**
    The same units with the relations of before and after, of contemporaneity and
    of change, and no physical relation.
@@ -79,13 +80,28 @@ a person, imported from a GraphML, or with no mark.
 
 **Reset this view** returns the panel to the default of the mode. Under
 **Display**, **Monochrome (B/W) — black borders** draws the Matrix without the
-colours of the types.
+colours of the types. In the Matrix it is ticked by default: the shape of a unit
+already says how certain its existence is. The **Certainty colours** button in
+the header of the Matrix is the same choice: pressing it brings the colours
+back, and the box follows. Each window keeps its own choice (see
+:doc:`/reference/em-legend`).
 
 Hidden nodes leave their places empty: the filter shows and hides, and the
 Matrix does not rearrange itself. The **Layout** icon packs the drawing again (see
 :doc:`lay-out-the-matrix`). A node you add with a type the filter hides makes
 that type visible again, and the message says **Filter: showing** followed by
 the type.
+
+Look at the graph through a facet
+---------------------------------
+
+The first row of the window, **Look as:**, chooses what the window looks at
+before any filter: **Matrix** draws the units in their epochs, **Graph** draws
+all the nodes in the Liquid Graph, and **HDT** shows the heritage entity and its
+digital twin. Beside each name, a bar and a word say how full the graph makes
+that facet, for example the number of units. Choosing a facet keeps the
+selection; the filter described above then chooses which kinds of node and of
+relation the facet draws. See :doc:`/reference/windows` for the whole row.
 
 Narrow down further
 -------------------
