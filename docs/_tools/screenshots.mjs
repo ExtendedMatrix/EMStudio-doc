@@ -18,6 +18,9 @@
 //                    script itself, as a node answers it; so a neutral name
 //                    (https://node.example.org/em) stands in the picture and no
 //                    real node is asked
+//   EM_EXAMPLES      the folder of the inputs Templu Mare does not carry (default
+//                    /Users/Shared/EMStudio-examples; README), served by the bridge
+//   EM_SHOTS_FAILED  a folder: the whole window of a shot that fails is kept there
 //   PLAYWRIGHT_CORE  playwright-core's index.js (default: the one of EMStudio's audit)
 //   CHR              the Chromium headless shell
 //
@@ -44,6 +47,11 @@ const CHR = process.env.CHR ??
   `${HOME}/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell`;
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "_static", "screens");
 const W = 1600, H = 1000;
+// MICRO-MUP06 · the inputs that Templu Mare does not carry (a source list made from
+// its documents, the pyArchInit fixture of s3Dgraphy's tests, a training path of
+// em-academy), in a folder with a neutral name the bridge serves (README)
+const EXAMPLES = process.env.EM_EXAMPLES ?? "/Users/Shared/EMStudio-examples";
+const EXAMPLE_ORCID = "0000-0002-9999-0678";   // checksum-valid, nobody's
 
 // ---------------------------------------------------------------- helpers
 
@@ -134,6 +142,26 @@ const d11 = async (page) => {
   await page.locator('.rd-tool[data-tool="rect"]').first().click(); await sleep(800);
 };
 
+/** MICRO-MUP06 · the facing text of D.11's description: an English translation, the method AI */
+const facing = async (page) => {
+  await ws(page, "provenance");
+  await pick(page, "D.11", "document"); await sleep(1500);
+  await click(page, '.tile-area[data-surface-type="inspector"] [data-tr-add]'); await sleep(1200);
+  // the original's language said (Italian): the translation needs it
+  await page.locator(".ff-card [data-ff-orig]").first().selectOption("it").catch(() => {}); await sleep(800);
+  // …and the translation's, English (in an Italian interface it would stay empty)
+  await page.locator(".ff-card [data-ff-lang]").first().selectOption("en").catch(() => {}); await sleep(600);
+  await page.locator('.ff-card [data-ff-method="ai"]').first().click(); await sleep(600);
+  await page.locator(".ff-card [data-ff-text]").first().fill("Zenithal view of the Great Temple (Zenitale.jpg)"); await sleep(600);
+};
+
+/** MICRO-MUP06 · the training path of em-academy opened as «From a file…» opens it */
+const training = async (page) => {
+  const b64 = readFileSync(join(EXAMPLES, "vr2dch-2027.emtraining")).toString("base64");
+  await page.evaluate((b) => window.__EM_DRAG__.trainingOpenB64(b, "vr2dch-2027.emtraining"), b64);
+  await sleep(6000);
+};
+
 const escape = async (page, n = 2) => { for (let i = 0; i < n; i++) { await page.keyboard.press("Escape"); await sleep(250); } };
 
 // ---------------------------------------------------------------- the shots
@@ -207,9 +235,12 @@ const SHOTS = [
       await pick(p, "SU001");
       await tool("btn-tool-console")(p);
       await sleep(2500);
+      // the Python session started (its buttons enabled) before the line is run
+      for (let i = 0; i < 60 && await p.locator("[data-py-console] button:disabled").count(); i++) await sleep(1000);
       const field = await p.$("[data-py-console] textarea");
       await field.click(); await field.type("sel"); await p.keyboard.press("Enter");
-      await sleep(3000);
+      await sleep(1500);
+      for (let i = 0; i < 90 && await p.locator("[data-py-console] button:disabled").count(); i++) await sleep(1000);
     },
   },
   {
@@ -223,9 +254,11 @@ const SHOTS = [
       // the console's area magnified (⛶), so that the three answers stand together
       await p.evaluate(() => document.querySelector("[data-py-console]").closest(".tile-area").querySelector(".win-max").click());
       await sleep(1500);
+      for (let i = 0; i < 60 && await p.locator("[data-py-console] button:disabled").count(); i++) await sleep(1000);
       const field = await p.$("[data-py-console] textarea");
       await field.click();
-      for (const line of ["sel", "1/0"]) { await field.type(line); await p.keyboard.press("Enter"); await sleep(2500); }
+      for (const line of ["sel", "1/0"]) { await field.type(line); await p.keyboard.press("Enter"); await sleep(2500);
+        for (let i = 0; i < 90 && await p.locator("[data-py-console] button:disabled").count(); i++) await sleep(1000); }
       await field.type("g.node"); await p.keyboard.press("Tab"); await sleep(1200); await p.keyboard.press("Tab");
       await sleep(2500);
       // the empty part of the magnified area left out of the picture
@@ -304,7 +337,7 @@ const SHOTS = [
   // Space: the survey of 2015 as a tileset, chosen in the Outliner, the camera
   // brought closer with the zoom of the scene's bar
   {
-    name: "workspaces/space-tileset", wait: 25000,
+    name: "workspaces/space-tileset", wait: 45000,
     prep: async (p) => {
       await ws(p, "space"); await sleep(4000);
       await pick(p, "Survey_2015_egm2008", "representation_model");
@@ -448,7 +481,19 @@ const SHOTS = [
   },
   {
     name: "windows/consolidate", wait: 3000,
-    prep: async (p) => { await tool("btn-consolidate")(p); await sleep(40000); await max(p, "storage"); },
+    // MICRO-MUP06 · the reading of 525 resources takes longer at dev.219: waited
+    // until «Reading the assets…» is done (up to six minutes)
+    prep: async (p) => {
+      const settle = async () => {
+        for (let i = 0; i < 72; i++) {
+          await sleep(5000);
+          const busy = await p.evaluate(() => [...document.querySelectorAll("[data-action='al-refresh']")].some((b) => b.disabled));
+          if (!busy) break;
+        }
+      };
+      await tool("btn-consolidate")(p); await settle();
+      await max(p, "storage"); await settle();
+    },
   },
   // MICRO-SEG22 · the «#» paragraphs proposed as titles (the bar, and the first
   // one with its own «Transform»); then the story with its sections: the Index's
@@ -578,6 +623,147 @@ const SHOTS = [
       await p.waitForSelector('[data-app-dialog="nv-bring"]', { timeout: 10000 });
     },
   },
+  // ---------------------------------------------------------- MICRO-MUP06 (dev.219)
+  // the eighth workspace, Study setup: the Study window, the Paradata graph, the
+  // Outliner above the Inspector
+  { name: "workspaces/study-setup", wait: 4000, prep: async (p) => { await ws(p, "setup"); } },
+  {
+    // Settings ▸ Viewers, Big 3D assets: the Space's own thread ticked, the line
+    // on what this browser can do under it
+    name: "dialogs/settings-viewers-big3d", png: true, wait: 1200,
+    clip: ['label.settings-check:has(#set-space-worker)', 'p.settings-hint:has(#set-space-worker-hint)'],
+    prep: async (p) => {
+      await click(p, "#btn-settings"); await sleep(800); await click(p, '#settings-tabs [data-tab-target="viewers"]'); await sleep(800);
+      await p.evaluate(() => { const c = document.querySelector("#set-space-worker"); if (!c.checked) c.click(); c.closest("label").scrollIntoView({ block: "center" }); });
+    },
+  },
+  {
+    // Settings ▸ Advanced ▸ AI provider on «StratiGraph node (by role)»: the list of
+    // the models offered, as a node of example answers it through the bridge
+    // (node.example.org, answered by the script: no real node is asked). The list
+    // is drawn open (its size) so that the picture shows its choices.
+    name: "settings/ai-provider-node", png: true, clip: "#settings-sect-ai", node: true, wait: 1500,
+    routes: async (ctx) => {
+      await ctx.route(/\/llm-models\?/, (r) => r.fulfill({
+        status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify({ ok: true, source: "node", address: "https://node.example.org/em",
+          roles: ["translation", "transcription", "image_reading", "long_reasoning", "sheet_and_commands"],
+          models: [
+            { id: "example-text-model", roles: ["translation", "long_reasoning", "sheet_and_commands"], runs_at: "node", provider: "vllm", licence: "Apache-2.0", sovereign: true, standing: "sovereign", note: "" },
+            { id: "example-vision-model", roles: ["transcription", "image_reading"], runs_at: "node", provider: "vllm", licence: "Apache-2.0", sovereign: true, standing: "sovereign", note: "" },
+          ], excluded: [] }),
+      }));
+    },
+    prep: async (p) => {
+      await click(p, "#btn-settings"); await sleep(800); await click(p, '#settings-tabs [data-tab-target="advanced"]'); await sleep(800);
+      await p.evaluate(() => { const s = document.querySelector("#set-ai-provider"); s.value = "stratigraph-node"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+      await sleep(2500);
+      await p.evaluate(() => { const l = document.querySelector("#set-ai-model-list"); if (l) l.size = Math.min(10, l.options.length + [...l.querySelectorAll("optgroup")].length);
+        document.querySelector("#settings-sect-ai").scrollIntoView({ block: "start" }); });
+    },
+  },
+  {
+    // the dialog Property — pick a vocabulary term on USD005: Expected for USD on top
+    name: "dialogs/pick-vocabulary-term", png: true, clip: [".vocab-menu", ".vocab-detail"], wait: 800,
+    prep: async (p) => {
+      await ws(p, "canvas");
+      await pick(p, "USD005"); await sleep(1500);
+      const bx = await p.evaluate(() => (window.__EM_DRAG__.winScene?.("canvas:1")?.boxes ?? []).find((b) => b.name === "USD005") ?? null);
+      if (!bx) throw new Error("USD005 not on the canvas");
+      await p.mouse.click(bx.x + bx.w / 2, bx.y + bx.h / 2); await sleep(500);
+      await p.mouse.move(bx.x + bx.w + 120, bx.y + 10); await sleep(200);
+      await p.keyboard.press("Shift+A"); await sleep(900);
+      await p.keyboard.type(LANG === "it" ? "Proprietà di" : "Property of"); await sleep(500); await p.keyboard.press("Enter"); await sleep(1500);
+      await p.waitForSelector(".vocab-menu", { timeout: 10000 });
+      await p.locator(".vocab-menu [data-vocab-expected-item]").first().hover(); await sleep(600);
+    },
+  },
+  {
+    // the facing text of D.11's description (Italian), an English translation
+    // written by hand as if an AI had proposed it, the method AI: the review asked
+    name: "narrative/facing-text", png: true, clip: ".ff-card", identity: true, wait: 800,
+    prep: async (p) => { await facing(p); },
+  },
+  {
+    // …saved: the Warnings sheet of the Tabular window, To do
+    name: "narrative/warnings-to-do", png: true, rect: { x: 0, y: 96, width: 1600, height: 330 }, identity: true, wait: 1500,
+    prep: async (p) => {
+      await facing(p);
+      await click(p, ".ff-card [data-ff-save]"); await sleep(2000);
+      const made = await p.evaluate(() => JSON.parse(window.__EM_DRAG__.docJson()).graphs[JSON.parse(window.__EM_DRAG__.docJson()).active_graph_id].nodes.filter((n) => /translation/i.test(n.node_type)).length);
+      if (!made) throw new Error("no translation saved");
+      if (await p.locator(".ff-card").count()) { await p.keyboard.press("Escape"); await sleep(600); }
+      await pick(p, "D.11", "document"); await sleep(1000);
+      await p.evaluate(() => window.__EM_DRAG__.openIssuesTable()); await sleep(2500);
+      await max(p, "table");
+    },
+  },
+  {
+    // Import ▸ Table with a mapping…, the pyArchInit fixture of s3Dgraphy's tests
+    name: "dialogs/import-with-a-mapping", png: true, clip: "#tool-float", wait: 3000,
+    prep: async (p) => {
+      await p.evaluate((f) => { void window.__EM_PT83__.importFile(f); }, `${EXAMPLES}/mini_volterra.sqlite`);
+      await sleep(6000);
+    },
+  },
+  {
+    // Import ▸ Mapping editor…, the pyArchInit mapping open on the same fixture
+    name: "windows/mapping-editor", wait: 3000,
+    prep: async (p) => {
+      await p.evaluate(([m, f]) => { void window.__EM_PT83__.openStudio(m, f, "us_table"); }, [`${EXAMPLES}/pyarchinit_us_mapping.json`, `${EXAMPLES}/mini_volterra.sqlite`]);
+      await sleep(8000);
+    },
+  },
+  {
+    // Import ▸ Source list…, a list made from Templu Mare's documents: two new,
+    // two different (D.08 retold, D.11 with a note), the sections opened, one take ticked
+    name: "dialogs/source-list", png: true, clip: "[data-app-dialog=source-list] .modal-card", wait: 800,
+    prep: async (p) => {
+      await p.evaluate((f) => { void window.__EM_DRAG__.sourceList(f); }, `${EXAMPLES}/TempluMare_sources.xlsx`);
+      await p.waitForSelector("[data-app-dialog=source-list] [data-slist-counts]", { timeout: 60000 }); await sleep(1000);
+      await p.evaluate(() => document.querySelectorAll("[data-app-dialog=source-list] details").forEach((d) => { d.open = true; }));
+      await sleep(400);
+      const take = p.locator("[data-app-dialog=source-list] [data-slist-take]").first();
+      if (await take.count()) await take.check();
+    },
+  },
+  {
+    // Help ▸ Open a training path…: a path already opened on this computer, the catalogue
+    name: "training/training-paths", png: true, clip: "#pt92-training .trw-box", wait: 2500,
+    prep: async (p) => {
+      await training(p);
+      await p.evaluate(() => window.__EM_DRAG__.trainingClose()); await sleep(1500);
+      // the start screen's «Training paths…» (File ▸ What do you want to do?…)
+      await p.evaluate(() => window.__EM_PT86__.openDoors()); await sleep(1500);
+      await click(p, "[data-doors-training-all]"); await sleep(3000);
+    },
+  },
+  {
+    // a lesson open in the trial study, the Training panel on the right
+    name: "training/lesson-panel", wait: 3000,
+    prep: async (p) => { await training(p); },
+  },
+  {
+    // the panel Publish to the node, before signing in on the node of example
+    name: "menus/publish-flow", png: true, clip: "#publish-flow", node: true, identity: true, wait: 1500,
+    prep: async (p) => { await click(p, "#ns-publish"); await sleep(1500); },
+  },
+  {
+    // the Inspector's section Versions on a model of Templu Mare (its family)
+    name: "inspector/versions-family", png: true, clip: '.tile-area[data-surface-type="inspector"]', wait: 1500,
+    prep: async (p) => {
+      await pick(p, "Column_entrance1", "representation_model"); await sleep(1500);
+      await p.evaluate(() => document.querySelector('.tile-area[data-surface-type="inspector"] [data-rs1="family"]')?.scrollIntoView({ block: "start" }));
+    },
+  },
+
+  {
+    // Window ▸ Inspect: the panel with the card of Templu Mare (the community
+    // build: the facets Matrix, Graph, HDT)
+    name: "windows/inspect", clip: "#inspect-panel", wait: 2500,
+    // the panel as tall as what it holds (the empty part under the candidates left out)
+    prep: async (p) => { await tool("btn-inspect")(p); await p.addStyleTag({ content: "#inspect-panel{height:auto!important;max-height:none!important;bottom:auto!important}" }); },
+  },
 ];
 
 // ---------------------------------------------------------------- run
@@ -596,11 +782,26 @@ const doc = JSON.parse(readFileSync(DOC, "utf8"));
  *  `experimental` turns on Settings ▸ Advanced ▸ the experimental functions (the
  *  console); `node` names the node of Settings ▸ Connections (EM_NODE). */
 async function fresh(shot) {
+  // MICRO-MUP06 · the bridge idle again before a new page: the work a closed page
+  // left (its measures, its lists) answered first, or the next picture shows
+  // «Reading…» where a page shows the list (up to two minutes)
+  if (BRIDGE !== "none") {
+    for (let i = 0; i < 60; i++) {
+      const t0 = Date.now();
+      const ok = await fetch(`${BRIDGE}/health`, { signal: AbortSignal.timeout(5000) }).then((r) => r.ok, () => false);
+      if (ok && Date.now() - t0 < 1000) break;
+      await sleep(2000);
+    }
+  }
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log(`  page error: ${String(e).slice(0, 200)}`));
   const seed = { "emstudio.locale": LANG };
   if (shot.experimental) seed["emstudio.experimental"] = "1";
+  // MICRO-MUP06 · a neutral author who signs (the translator, the publisher)
+  if (shot.identity) seed["emstudio.identities"] = JSON.stringify({ current: EXAMPLE_ORCID, known: [{ orcid: EXAMPLE_ORCID, name: "Example", surname: "Author", verified: true }] });
+  if (shot.seed) Object.assign(seed, shot.seed);
+  if (shot.routes) await shot.routes(ctx);
   if (shot.node && process.env.EM_NODE) seed["emstudio.settings"] = JSON.stringify({ sync: { hubUrl: process.env.EM_NODE } });
   if (shot.node && process.env.EM_NODE && process.env.EM_NODE_STUB === "1") {
     await ctx.route(`${process.env.EM_NODE.replace(/\/+$/, "")}/v1/health`, (r) => r.fulfill({
@@ -647,6 +848,8 @@ for (const shot of SHOTS) {
     done++;
   } catch (e) {
     console.log(`✗ ${shot.name}: ${String(e).split("\n")[0]}`);
+    // the whole window as it was, for whoever mends the shot (never in the manual)
+    if (process.env.EM_SHOTS_FAILED) await page.screenshot({ path: join(process.env.EM_SHOTS_FAILED, `${shot.name.replace("/", "-")}.png`) }).catch(() => {});
     failed++;
   }
   await ctx.close();

@@ -103,14 +103,18 @@ name,section` takes some of them.
 ## The bench
 
 Nothing of EMStudio's repository is written, and the development stack is not
-used: the bench is a build of the tag in a folder of its own.
+used: the bench is a build of the tag in a folder of its own. Every path the
+pictures may show is a neutral one: no `/tmp`, no person's name.
 
 ```sh
-# the web build of the version the manual describes
-mkdir -p /tmp/emstudio-136
-git -C ~/Documents/GitHub/EMStudio archive v1.6.0-dev.136 | tar -x -C /tmp/emstudio-136
-cd /tmp/emstudio-136/frontend && npm ci && npm run build
-npx vite preview --port 5336 --strictPort &          # the page: localhost:5336/em/studio/
+# the web build of the version the manual describes (the community build:
+# `npm run build`, not build:lab), and s3Dgraphy at the release the tag pins
+T=v1.6.0-dev.219
+mkdir -p /tmp/emstudio-bench /tmp/s3d-bench
+git -C ~/Documents/GitHub/EMStudio archive $T | tar -x -C /tmp/emstudio-bench
+git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev234 src | tar -x -C /tmp/s3d-bench
+cd /tmp/emstudio-bench/frontend && npm ci && npm run build
+npx vite preview --port 5336 --strictPort --host localhost &   # localhost:5336/em/studio/
 
 # a COPY of Templu Mare in a folder with a speaking name (the pictures show its
 # path): EM/ with DosCo and proxies, RM/, and the lightest tileset of RB/cesium
@@ -119,57 +123,74 @@ mkdir -p "$D/RB/cesium"
 cp -R ".../TempluMare_v2_for_3DR_2026-10-06/"{EM,RM,LEGGIMI.md,SHIFT.txt} "$D/"
 cp ".../TempluMare_v2_for_3DR_2026-10-06/RB/cesium/Survey_2015_egm2008.3tz" "$D/RB/cesium/"
 
-# a bridge of the same tag on the copy, with a HOME of its own (its path shows in
-# the Extensions window, so a neutral one), so that the person's ~/.s3dgraphy is
-# never read or written; the secret opens the console
-cd /tmp/emstudio-136 && HOME=/Users/Shared/EMStudio EM_BRIDGE_TOKEN=bench-local \
+# the inputs Templu Mare does not carry, in a folder with a neutral name
+# (EM_EXAMPLES): a source list made from Templu Mare's documents
+# (TempluMare_sources.xlsx: the header of em_sourcelist_en, D.08 retold, D.11
+# with a note, D.44 and D.45 new), the pyArchInit fixture of s3Dgraphy's tests
+# (tests/sync/fixtures/mini_volterra.sqlite) with the shipped mapping
+# (mappings/pyarchinit/pyarchinit_us_mapping.json), and a training path
+# (em-academy training/dist/vr2dch-2027.emtraining)
+X=/Users/Shared/EMStudio-examples
+
+# a bridge of the same tag on the copy and on the inputs, with a HOME of its own
+# (its path shows in the Extensions window, so a neutral one), so that the
+# person's ~/.s3dgraphy is never read or written; the secret opens the console
+cd /tmp/emstudio-bench && HOME=/Users/Shared/EMStudio EM_BRIDGE_TOKEN=bench-local \
   PYTHONPATH=~/Documents/GitHub/dtcstamp \
   ~/Documents/GitHub/s3Dgraphy/.venv/bin/python tools/em_bridge.py \
-  --port 8936 --s3dgraphy ~/Documents/GitHub/s3Dgraphy/src --fs-root "$D" &
+  --port 8937 --s3dgraphy /tmp/s3d-bench/src --fs-root "$D" --fs-root "$X" &
 
 # the example package of the Extensions and Vocabularies windows, in that HOME
-python -m s3dgraphy.extensions build ~/Documents/GitHub/em-profiles/examples/example-toolmarks --out /tmp/pkgs
-HOME=/Users/Shared/EMStudio python -m s3dgraphy.extensions install /tmp/pkgs/example-toolmarks-0.1.0.zip
+python -m s3dgraphy.extensions build ~/Documents/GitHub/em-profiles/examples/example-toolmarks --out /Users/Shared/EMStudio-machine/pkgs
+HOME=/Users/Shared/EMStudio python -m s3dgraphy.extensions install /Users/Shared/EMStudio-machine/pkgs/example-toolmarks-0.1.0.zip
 ```
 
 For the pages of the extensions (`settings/extensions`,
 `settings/extensions-repositories`, `extending/development-folder`), the machine of
 the bench also has the official repository, read, and **Geofisica with its data
-only**, as a person's computer has it before the code is installed. Give the bridge
-folders of its own for the extensions (so that the bench's HOME is not changed)
-and ask it, with the bridge's secret for the last call:
+only**, as a person's computer has it before the code is installed. Start a second
+bridge (port 8938) with folders of its own for the extensions, so that the
+bench's HOME is not changed, and ask it, with the bridge's secret for the last call:
 
 ```sh
-M=/tmp/em-bench-machine          # S3DGRAPHY_EXTENSIONS_DIR=$M/extensions,
+M=/Users/Shared/EMStudio-machine # S3DGRAPHY_EXTENSIONS_DIR=$M/extensions,
                                  # S3DGRAPHY_PROFILES_DIR, S3DGRAPHY_PLUGINS_DIR,
                                  # EM_VOCABULARIES_DIR, S3DGRAPHY_CONSOLE_DIR under $M,
                                  # set where the bridge starts
-B=http://127.0.0.1:8936; O="Origin: http://localhost:5336"; J="Content-Type: application/json"
-curl -s -X POST -H "$J" -H "$O" -d '{"path":"/tmp/pkgs/example-toolmarks-0.1.0.zip","parts":"all","trust":false}' $B/extensions/install
+B=http://127.0.0.1:8938; O="Origin: http://localhost:5336"; J="Content-Type: application/json"
+curl -s -X POST -H "$J" -H "$O" -d '{"path":"/Users/Shared/EMStudio-machine/pkgs/example-toolmarks-0.1.0.zip","parts":"all","trust":false}' $B/extensions/install
 curl -s -X POST -H "$J" -H "$O" -d '{"on":true}' $B/extensions/online
 curl -s -X POST -H "$J" -H "$O" -d '{"url":"https://extensions.extendedmatrix.org/index.json","name":"extendedmatrix","check_on_startup":true,"trust_reviews":true}' $B/extensions/repos/add
 curl -s -X POST -H "$J" -H "$O" -d '{"name":"extendedmatrix"}' $B/extensions/repos/sync
 curl -s -X POST -H "$J" -H "$O" -d '{"repo":"extendedmatrix","id":"geofisica","parts":"data","trust":false,"with_requires":true,"trust_requires":false}' $B/extensions/repos/install
-# the development folder (extending/development-folder only, taken last): a copy of
-# docs/_includes/extending/volto-esempio-misto as /tmp/em-packages/volto-esempio
-curl -s -X POST -H "$J" -H "$O" -H "Authorization: Bearer bench-local" -d '{"dir":"/tmp/em-packages","dev":true}' $B/py/plugins/dev
+# the development folder: a copy of docs/_includes/extending/volto-esempio-misto
+# as /Users/Shared/EMStudio-packages/volto-esempio (its path shows in the picture)
+curl -s -X POST -H "$J" -H "$O" -H "Authorization: Bearer bench-local" -d '{"dir":"/Users/Shared/EMStudio-packages","dev":true}' $B/py/plugins/dev
 ```
 
 Then, from the root of EMStudio-doc:
 
 ```sh
-EM_DOC=~/EMStudio-examples/TempluMare/EM/TempluMare_v11.em.json EM_BRIDGE_TOKEN=bench-local \
-EM_NODE=https://node.example.org/em EM_NODE_STUB=1 \
+export EM_DOC=~/EMStudio-examples/TempluMare/EM/TempluMare_v11.em.json EM_BRIDGE_TOKEN=bench-local
+EM_BRIDGE=http://127.0.0.1:8937 EM_NODE=https://node.example.org/em EM_NODE_STUB=1 \
   node docs/_tools/screenshots.mjs --lang en
+EM_BRIDGE=http://127.0.0.1:8938 node docs/_tools/screenshots.mjs --lang en \
+  --only settings/extensions,settings/extensions-repositories,extending/development-folder
 ```
 
 `EM_NODE_STUB=1` makes the script answer the page's `/v1/health` for `EM_NODE`
-itself, as a node answers it: the chip's menu (`menus/who`) shows a neutral name
-and no real node is asked.
+itself, as a node answers it: the chip's menu (`menus/who`) and the panel
+Publish to the node show a neutral name and no real node is asked. The list of
+the models of `settings/ai-provider-node` is answered by the script in the same
+way (an example node with two example models). `EM_SHOTS_FAILED=<folder>` keeps
+the whole window of a shot that fails, for whoever mends it.
 
 Some shots act on the copy as a person would, in the page only: they put seven
-files on the Shelf, trace two regions on D.11, open the stamp form. Nothing is
-saved: the `.em.json` of the copy is never written.
+files on the Shelf, trace two regions on D.11, open the stamp form, add an
+English translation to D.11, open a training path in its trial study. Nothing is
+saved: the `.em.json` of the copy is never written. The shots that sign (the
+facing text, the panel Publish to the node) use a neutral author, *Example
+Author*, with an ORCID iD that is nobody's.
 
 ## Languages
 
@@ -184,5 +205,11 @@ pages never change: a translated manual needs only the run with its `--lang`.
 Pictures of the desktop alone (the macOS menu bar, a window detached from the main
 one, the system's file and print dialogs) are not taken here: the bench is the web
 build in a browser. A room on a node (it needs a sign-in) and the live sync with
-Blender are not taken either. They are listed in the reports of MICRO-MAN06 and
-MICRO-MAN08 for a person to take by hand.
+Blender are not taken either. They are listed in the reports of MICRO-MAN06,
+MICRO-MAN08 and MICRO-MUP06 for a person to take by hand.
+
+The pictures of the drawing tools of the Space (`space/wall-*`, `space/elevation-*`,
+`space/box-*`, `space/surface-*`, `space/align-*`, `space/splat-*`,
+`space/sidebar-*`), of Geofisica (`geophysics/*`) and three of `extending/`
+were taken by the benches of the MICROs that built those functions, with their
+own data; this script does not take them yet.
