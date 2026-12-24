@@ -4,7 +4,7 @@ Changelog
 =========
 
 This manual follows the **1.6** line of EMStudio, and this version of the manual
-describes EMStudio 1.6.0-dev.146. The page tells what the 1.6 line has brought,
+describes EMStudio 1.6.0-dev.219. The page tells what the 1.6 line has brought,
 grouped by theme rather than release by release. The complete list of changes,
 with the date and the reason of each one, is kept in the CHANGELOG file of the
 EMStudio repository. That file starts on 16 October 2026; the earlier work of the
@@ -18,9 +18,22 @@ Workspaces and windows
 ~~~~~~~~~~~~~~~~~~~~~~
 
 The windows of every workspace now behave in the same way, so that what you learn
-in one window serves in all the others. The six workspaces are described in
+in one window serves in all the others. The eight workspaces are described in
 :doc:`/reference/workspaces` and the windows in :doc:`/reference/windows`.
 
+- The bar of workspaces opens with **Study setup** and closes with
+  **Scripting**; between them stand **Stratigraphy**, **Sources**, **Archive**,
+  **Narrative**, **Space** and **Sheets**.
+- The menu bar keeps four menus, **File**, **Edit**, **Window** and **Help**. The
+  tools stand in the head of the area where they serve, and
+  ``Edit ▸ Search commands…`` (:kbd:`F3`) finds every command.
+- The head of the **Matrix** holds **Add**, which creates a node in the middle of
+  the view, and **Chronology**, which counts the warnings of the chronology and
+  opens them.
+- Every graph window has a row, **Look as:**, which shows how full each view of
+  the study is and says in one line what an empty view still needs.
+- ``Window ▸ Inspect`` shows a card for each graph loaded, with the candidates
+  for the main object of the study.
 - Every window has the same head, with its controls always in the same order. The
   search field of a window stays in its head: you type into it directly, the
   ``/`` key places the cursor in it, and Esc empties it.
@@ -44,6 +57,35 @@ in one window serves in all the others. The six workspaces are described in
 - In the **Sheets** workspace the **Outliner** lists the stratigraphic units
   alone; **Show all** gives every dimension back.
 
+The start and the study
+~~~~~~~~~~~~~~~~~~~~~~~
+
+- At the start, and from ``File ▸ What do you want to do?…``, EMStudio asks
+  what you want to do today and offers seven doors, from documenting an
+  excavation to publishing and telling, beside the recent studies and a
+  training path.
+- **What do you have already?** asks which materials you hold, and proposes the
+  first gesture from them.
+- **Open a path…** opens a path file (.empath.json), as the «Find your path»
+  page of extendedmatrix.org gives it, with its choices already ticked.
+- **Other communities (installed profiles)** lists the doors of the community
+  profiles installed on this computer.
+- **Study setup** is the first workspace. The study is born with its file: the
+  title, the code, the authors and the date are proposed from the graph, and
+  they are written only when you confirm them.
+- The study keeps its research question, and its **Identity card**,
+  **Dashboard**, **Bibliography of the study** and **Completeness** are read
+  from the graph.
+- The **Study** window has a search that filters its sections and fields, and it
+  remembers which sections you keep closed.
+- ``File ▸ New project`` creates an EM project, an object or a collection.
+- A file can hold a main study with its sub-studies, and parallel graphs beside
+  it. **Move to another graph…**, **Extract to a parallel graph…** and
+  **Gather with…** carry units between the graphs of a file as one step of
+  undo, and a gathered graph keeps its study as a specific study.
+- A file that holds more than one study says so when it opens, and offers to
+  open the **Multigraph** panel.
+
 Files, sources and projects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -56,9 +98,27 @@ and shows any difference before it applies the copy as one step of undo. The
 explanation of the three verbs is in :doc:`/explanation/open-enter-create`.
 
 - ``File ▸ Open Recent`` lists both the last files and the last rooms.
-- ``File ▸ Open project…``, ``File ▸ Reorder by the standard…`` and
-  ``File ▸ Close the project`` sit beside ``File ▸ New EM project…``. A project
-  is its folder, arranged by the standard tree of an EM project.
+- ``File ▸ Open project…``,
+  ``File ▸ External data ▸ Arrange the project's folders by the standard…`` and
+  ``File ▸ Close the project`` sit beside
+  ``File ▸ New project ▸ New EM project…``. A project is its folder, arranged by
+  the standard tree of an EM project.
+- The **File** menu is arranged in groups, as in Blender, and **Open…** carries
+  the box **Replace the open files** under it.
+- ``File ▸ Bring in…`` is one window with four choices: **Files…**,
+  **A folder…**, **A folder read as DosCo…** and
+  **A folder of unstructured sources, with StratiMiner…**.
+- ``File ▸ External data`` gathers **Find missing files…**,
+  **Collect the files from outside…**, which copies files into the project, and
+  **Arrange the project's folders by the standard…**, which moves the files
+  already inside it.
+- ``File ▸ Take the colour schemes out of the file…`` removes from the em.json
+  the colour schemes alone, and the graphs do not change.
+- ``Edit ▸ Tidy the graph`` normalises the spellings of the edges and sorts the
+  lanes of the epochs by date.
+- In the desktop application, **Pin version…** asks where to save the snapshot.
+- The paths of the files inside the project are saved relative to the em.json,
+  and those outside it are pointed out.
 - A dot beside the name of the file marks unsaved changes, and a click on the dot
   saves.
 - A GraphML file is read once into a new em.json. The drawing details of yEd stay
@@ -66,6 +126,31 @@ explanation of the three verbs is in :doc:`/explanation/open-enter-create`.
   is kept.
 - The date of a document lives in its own dating property, and the **Warnings**
   sheet offers to move an older copy of the date there.
+
+Bringing data in: lists of sources and mappings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``File ▸ Import ▸ Source list…`` reads a list of the sources (.xlsx), and
+  each name of the list, D.01, D.02 and so on, becomes a document of the graph.
+- Before it applies the list, EMStudio shows which documents are new, which are
+  already there and equal, and which are already there and different; the whole
+  import is one step of undo, and dropping the .xlsx on a graph does the same.
+- ``File ▸ Import ▸ Mapping editor…`` opens a mapping file in a window of its
+  own, and two mappings can stand side by side.
+- In the **Mapping editor** the source stands on the left and the arrivals on the
+  right, grouped by family with their EM glyphs, and each connector is drawn by
+  dragging.
+- The line of a connector says its state: solid when certain, dashed when
+  uncertain, dotted when it is still to validate.
+- **Connect to…** on every field opens a selector of the EM classes, the CIDOC
+  classes and properties and the qualia, searched by code, label and definition.
+- A band below lists the relations, how the entries are bound in the source,
+  and each relation can be given the edge or the property it becomes.
+- A label can be composed from several columns, with a preview, and the code of
+  the site is asked once at import.
+- A package of records from an XML opens record by record, and
+  **Save in the package** writes the mapping back into it; a file opened and
+  saved untouched comes back the same.
 
 Stratigraphy: the Matrix and the Graph
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -77,8 +162,33 @@ Stratigraphy: the Matrix and the Graph
   automatic layout.
 - The **Graph** draws every node of the study, including those of the heritage
   model (study, heritage entity, digital twin, project), which now have their own
-  glyphs. The view of the paradata of several graphs is called **Graphs
-  paradata**.
+  glyphs. The view of the paradata is called **Paradata graph**, and it comes
+  first among the views of the graph window.
+- The **Matrix** is drawn in black and white by default, because the shape of a
+  unit already says how certain its existence is; **Certainty colours** in its
+  head brings the colours back.
+- The **Graph** draws every family of nodes with its own glyph.
+- An entity that comes in with a CIDOC class is drawn with the glyph of its
+  class, and **Promote to** in the **Inspector** turns it into the EM node it
+  stands for.
+- A person who has the same identifier or the same name as an author is pointed
+  out in the **Inspector**, and after a confirmation the two become one node.
+- The values of a closed EM list, such as the nature of a layer, are shown in
+  the language of the interface.
+- A nature written at import from the genre of the recording sheet is marked in
+  the **Inspector** as proposed, until you change it or confirm it.
+- In the dialogue of the properties, the terms expected for the type of the unit
+  open the list under **Expected for** that type; nothing is refused when they
+  are not chosen.
+- The relation is_after is read as time: the menus say that a unit is later than
+  or earlier than another, never above or below it.
+- The **Obliteration** section of the **Inspector** keeps the diary of a unit,
+  with what it declares of its own and what it inherits.
+- A unit declared without a number says so beside its type, and the
+  **Warnings** ask for one; a person assigns the number, and nothing invents it.
+- A unit without a proxy says it in the **Inspector**, with the state of the
+  proxy and its candidate sources, as a placeholder for modelling from the
+  sources.
 - A unit, a model or a whole container can be moved to another epoch or extended
   to a further one, from the keyboard (M and Alt+M), from the **Outliner**, from
   the **Matrix** and from the tables. EMStudio shows the plan of the change before
@@ -104,8 +214,9 @@ Sources: documents, images and readings
   role, recorded as documents or placed in the **Space**.
 - The thumbnails come from a cache shared with EM Tools, so the same picture is
   prepared only once on your computer.
-- On a 3D model you can take a spot height, an impost height, a bedding plane or a
-  line, and each reading becomes an extractor of the document. **Interpretation**
+- On a 3D model you can take a spot height, an impost height, a bedding plane, a
+  line, a polyline or an alignment, and each reading becomes an extractor of the
+  document. **Interpretation**
   turns a reading into the source of a property.
 - A document named outside the series D.01, D.02… is pointed out, with a proposed
   name and a renaming that keeps the old name on record.
@@ -136,6 +247,27 @@ The **Space** has become a place to work in, with the gestures of Blender.
   shift, the azimuth and, when two models of the Earth meet, the datum
   transformation. One command applies the same values to all the graphs of the
   file as a single step of undo.
+- The **Globe** button turns the territory on and off. When the georeference is
+  missing, it opens **Georeferencing…** and says why.
+- The terrain is cut along the outline of the models, and the pit it leaves is
+  drawn with a wall and a floor.
+- The sidebar of the **Space** (N) has the tabs **Item**, **Tool** and **View**,
+  and one tab for each extension that brings panels.
+- The toolbar of the **Space** draws proxies with **Wall from plan**,
+  **From elevation** and **Seven-point box**, the proxy box of EM Tools.
+- **Annotate surface** cuts out the area of a model under a contour, and
+  **Alignment** records a line across the models of one document as an
+  extractor of its own.
+- Gaussian splats can serve as representation models.
+- **Smooth surfaces** smooths the shading of tilesets and models without
+  changing their files.
+- When the tiles reach the memory ceiling of the computer, the **Space** lowers
+  the detail instead of loading and dropping tiles in a cycle.
+- The pictures of the tiles are decoded in the background and sent to the
+  graphics card a little at each frame, so the view stays fluid.
+- In ``Settings ▸ Connections``, **Blender's graph** makes the file in EMStudio
+  the master by default: Blender sends its proxies into the graph, and a mirror
+  of Blender's graph remains an option.
 
 Archive: files, stamps and optimisation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -153,6 +285,20 @@ Archive: files, stamps and optimisation
 - The tools that do this work are third-party tools, downloaded on request with their
   licence shown first. Their jobs run in the background, so you can go on working
   while they run.
+- A tileset can be packed into a .3tz with no study open, and the packing can
+  turn its pictures into compressed KTX2 textures, which take far less memory on
+  the graphics card.
+- In the **Archive**, the **Outliner** shows by default the documents and their
+  files (``Outliner of ▸ Documents and files``), grouped by state: with files,
+  without files, to stamp, changed since the stamp, missing from the disk.
+- The **Versions** of a model or a container show its master, confirmed or
+  proposed, and **Confirm as master** records who chose it and when.
+- Every deposit into the bucket of a room asks for the
+  **Source of the files (DTC)**, with its **Kind of act** and the day it was
+  **Made on**, and writes it.
+- ``File ▸ Room ▸ Upload the cited files to the room's bucket…`` sends the files
+  that the em.json cites, each with its record.
+- A stamp is bound to the file it describes, and its history can be read back.
 
 Tables and warnings
 ~~~~~~~~~~~~~~~~~~~
@@ -182,6 +328,9 @@ Narrative
 - The title and subtitle of the story are written directly on the page.
 - A story has a language, which is used when an AI draft is requested. A paragraph
   drafted by an AI carries a badge until you confirm that you have verified it.
+- In the **Narrative** workspace a 3D view stands above the **Matrix** and
+  follows the block you are writing or reading: it sets the epoch the block
+  narrates and lights the units it cites.
 - The exports render tables, scenes and document images as figures. The export
   formats are listed in :doc:`/reference/export-formats`.
 
@@ -191,17 +340,69 @@ Rooms, identity and the node
 - The chip of your identity, at the top right of the window, shows its state by
   its outline: dashed when the name is declared, solid when ORCID has verified it,
   and with the node's mark when a node has accredited it.
-- The menu of the chip has a section, **Where you work**, that holds the mode,
-  the synchronised applications such as Blender, and the nodes and rooms, with
-  their sign-in by ORCID or by the node's password.
-- ``File ▸ Bring this into a new room…`` uses the same engine as the s3Dgraphy library. It
+- The chip opens one panel in three tabs: **Me**, for the author and the
+  sign-in by ORCID or by the node's password; **Where I work**, on this
+  computer, with an application such as Blender, or in a room; and
+  **My space**, for your rooms on the node.
+- **Publish…** opens a flow of its own, **Publish to the node**.
+- ``File ▸ Room ▸ Bring this into a new room…`` uses the same engine as the s3Dgraphy library. It
   creates the room, sends each file once, hosts the resources at their own path,
   and seats the graph only at the end.
 - The owner of a room and the operator of a node can delete a room, and the
   operator can review the files that no room uses any more.
-- The **Settings** are arranged by topic in seven pages: General, Identity,
-  Viewers, Connections, Extensions, Third-party tools and Advanced (see
-  :doc:`/reference/settings`).
+- The **Settings** are arranged by topic in nine pages: General, Identity,
+  Viewers, Connections, Colours, Vocabularies, Extensions, Third-party tools and
+  Advanced (see :doc:`/reference/settings`).
+
+Language models and third-party services
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- The **AI provider** in the **Settings** can be Claude, a StratiGraph node that
+  answers by role, or a model compatible with OpenAI, such as Ollama, llama.cpp
+  or vLLM, for work without a node.
+- The **Settings** list the models that the chosen source offers, and a model
+  can still be written by hand.
+- What a language model writes is marked as an AI draft, not yet validated,
+  until a person verifies it.
+- When a node would hand a request to a service outside the ecosystem, EMStudio
+  asks **Send to a third party's service?**, naming the service, where it runs
+  and the material of the study under embargo; **Cancel** is the default.
+- The yes holds until the session closes, only for that node, that service and
+  that study, and no plugin or script can give it in your place.
+- Scripts and extensions can ask the language models from Python, and every
+  call is recorded.
+
+Python and scripts
+~~~~~~~~~~~~~~~~~~
+
+- **Scripting** is a workspace of its own, with the **Script Editor**, the
+  **Python Console** and the **Matrix**.
+- The **Python Console** and the **Script Editor** are windows, marked beta, that
+  can be chosen in any area of any workspace.
+- A script begins with ``import em``, as the **Python API reference** in the
+  **Help** menu shows, and every change it makes to the graph is one step of
+  undo.
+- Commands take parameters and actions have a name, so what you do from the
+  menus can also be done from a script.
+- In the console, Tab completes names and methods as in Blender, and a double
+  Tab lists them with a short description.
+
+Training paths
+~~~~~~~~~~~~~~
+
+- ``Help ▸ Open a training path…`` opens a training path (.emtraining) from a
+  file or from an address.
+- **Training paths…** among the doors shows the paths already in the
+  application beside the catalogue of the Extended Matrix training paths, each
+  downloaded in one click.
+- Each lesson opens in a trial study, apart from your projects, which stay as
+  they are.
+- The panel of the lesson puts the task of each step first and shows the gesture
+  with a small animation; **Hand in** reads the graph you drew against the
+  conditions of the step.
+- A wrong answer says what you drew, in the words of the menus, together with
+  the help of the lesson, and the attempt is kept.
+- The progress through a path is kept on this computer.
 
 Desktop and web
 ~~~~~~~~~~~~~~~
@@ -219,12 +420,12 @@ Earlier in the 1.6 line
 Some themes of 1.6 came before the CHANGELOG began. They are described in the
 pages of this manual.
 
-- The six workspaces, each with its question: **Stratigraphy**, **Sources**,
-  **Archive**, **Narrative**, **Space** and **Sheets** (see
+- The workspaces, each with its question: **Stratigraphy**, **Sources**,
+  **Archive**, **Narrative**, **Space** and **Sheets**, joined later by
+  **Study setup** and **Scripting** (see
   :doc:`/explanation/workspaces-are-questions`).
-- *Porta dentro* ("bringing files in as documents"): one window that turns a
-  file into a document of the study, with its role and its dates (see
-  :doc:`/how-to/bring-in/porta-dentro`).
+- ``File ▸ Bring in…``: one window that turns a file into a document of the
+  study, with its role and its dates (see :doc:`/how-to/bring-in/porta-dentro`).
 - The three verbs, *open* a file, *enter* a room, *create* a room, in place of
   the former modes (see :doc:`/explanation/open-enter-create`).
 - The **Sheets** workspace, with the recording sheet of a unit and the printing of
