@@ -1,13 +1,15 @@
 # docs/_tools — the generated reference tables
 
-Two pages of the reference are tables that EMStudio already holds as data. They are
-generated from its sources, never typed by hand, so that the manual says what the
-application draws.
+Some pages of the reference are tables that EMStudio and s3Dgraphy already hold as
+data or as code. They are generated from their sources, never typed by hand, so that
+the manual says what the application draws and what its code answers.
 
 | Script | Reads (EMStudio, read only) | Writes |
 |---|---|---|
 | `menus.py` | `frontend/src/menu-table.ts` (the menus, and the commands no menu draws with their `home`), `frontend/index.html` (the mode buttons; Tools, in the versions before MICRO-SEG29), the English labels of `frontend/src/i18n.ts` | `docs/reference/_generated/menus.rst` |
 | `shortcuts.py` | `frontend/src/keymap.ts`, the accelerators of `menu-table.ts`, the English labels of `i18n.ts` | `docs/reference/_generated/shortcuts.rst` |
+| `api_reference.py` | EMStudio: `tools/em_bridge.py` (the routes of `do_GET`/`do_POST`, `_geo_get`/`_geo_post`, `POST_ROUTES`, the note of `BRIDGE_LEVEL`), `tools/em_py.py` (the Python session, `EMStudioApp` and its parts), `tools/em_ai.py`, `tools/llm_provider.py`, `tools/em_vocab.py`, `tools/em_extensions.py`, `tools/em_pose.py`, the URLs of a node built in `frontend/src/*.ts`; s3Dgraphy at the release EMStudio pins: `em/__init__.py`, `em/host.py`, `em/write.py`, `em/events.py`, `em/messages.py` | `docs/reference/_generated/api/{em,em-app,em-ai,bridge-routes,node-calls}.rst` |
+| `extending.py` | s3Dgraphy: `extensions/slots.py`, `profiles/package.py`, `contract/connector.py`, `extensions/wheels.py`, the validator's sentences | `docs/reference/_generated/extending-{slots,sets,messages}.rst` |
 
 `emsource.py` holds what both share: reading a file of EMStudio (from the working
 tree or from a git tag), a small reader for the literal data of a TypeScript module,
@@ -20,6 +22,9 @@ From the root of EMStudio-doc, with the repository's virtual environment:
 ```sh
 .venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
 .venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
+.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219 \
+    --s3dgraphy ~/Documents/GitHub/s3Dgraphy
+.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev234
 .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -29,6 +34,14 @@ From the root of EMStudio-doc, with the repository's virtual environment:
   `docs/conf.py`. Without `--ref` they read the working tree.
 * The generated files are committed: Read the Docs builds them as they are, without
   EMStudio.
+* `api_reference.py` reads s3Dgraphy at the release EMStudio pins in
+  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev234`), unless
+  `--s3dgraphy-ref` names another; `extending.py` takes the same tag with `--ref`.
+  The docstrings and the notes of the code are taken as they are, without the ids of
+  the MICRO that wrote them; a route of the bridge is described by the first sentence
+  of the note beside it.
+* `reference/api/*.rst` carry the prose of the API reference and `.. include::` the
+  generated pages of `_generated/api/`.
 * `reference/menus.rst` and `reference/shortcuts.rst` carry the prose and
   `.. include::` the generated tables; edit the prose there, never the files in
   `_generated/` (`conf.py` keeps them out of the build as pages of their own).
@@ -43,7 +56,18 @@ branch `LAB` false of every `...(LAB ? [ … ] : [])`; in `i18n.ts` the blocks
 (`features.ts`) that is not under `LAB` is an `experimental` or `public` one,
 and stays.
 
+`api_reference.py` keeps the same rule for the APIs: `em_py_lab` (absent from the
+community sidecar) is never read, the routes of the bridge that serve only functions
+under embargo are listed in its `EMBARGO_ROUTES` with their reason and left out (the
+script prints them), and the words of a docstring that speak of the lab build are
+taken out by `COMMUNITY_TRIMS`. When a function leaves the embargo, take its routes
+out of `EMBARGO_ROUTES` and regenerate.
+
 ## When a script stops
+
+`api_reference.py` stops on a route that belongs to no group of the page (add its
+prefix to `GROUPS`), on a member of `em.ai` that is not where it was, and on a
+constant that is no longer a literal.
 
 The readers refuse what they do not recognise instead of guessing: a new helper in
 `menu-table.ts`, a row of `keymap.ts` written in another shape, an i18n key that the
