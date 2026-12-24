@@ -88,11 +88,28 @@ The scene has two regions of its own, as Blender's 3D view.
 The **toolbar**, on the left edge of the scene, is a column of icons; :kbd:`T`
 shows and hides it. At the top the tools of the Space: **Select** (a click
 selects an object, a drag on the empty or :kbd:`B` a box) and **3D cursor** (a
-click on a surface lays the cursor there). Under a separator come the tools of
-the extensions, for example the three tracing tools of the geophysics package;
-the tooltip says the tool's name and its extension, and a tool that cannot be
-used here is greyed out with the reason (**No slice of Geofisica is shown in
-this Space**). The active tool is lit; :kbd:`Esc` goes back to **Select**.
+click on a surface lays the cursor there). Then come the five tools that draw a
+proxy or read a line on the models, each with a page of its own:
+
+- **Wall from plan** (▥), a wall from the corners of its plan and points on its
+  head (:doc:`wall-from-plan`);
+- **From elevation** (◫), a proxy from the outline of the face you see and a
+  depth (:doc:`from-elevation`);
+- **Seven-point box** (⬚), the horizontal box of EM Tools' Proxy Box, from seven
+  guided points (:doc:`seven-point-box`);
+- **Annotate surface** (⬠), an areal cut out of a model inside a contour
+  (:doc:`annotate-surface`);
+- **Alignment** (⟷), the line of a wall in plan, an extractor of its own
+  (:doc:`alignment`).
+
+The tools that read a height, a plane or a length on one document's model are in
+the bar of the **Viewer & card** (see :doc:`measure-on-a-model`).
+
+Under a separator come the tools of the extensions, for example the three
+tracing tools of the geophysics package; the tooltip says the tool's name and
+its extension, and a tool that cannot be used here is greyed out with the reason
+(**No slice of Geofisica is shown in this Space: show its stack in «Visibility
+▾»**). The active tool is lit; :kbd:`Esc` goes back to **Select**.
 
 The **sidebar**, on the right, opens and closes with :kbd:`N` or with the small
 arrow on the edge of the scene. Its vertical tabs, on its right edge, each show
@@ -109,10 +126,21 @@ a set of panels:
 The tab you choose is remembered for each workspace. In a narrow window, or on a
 telephone, the sidebar opens over the scene instead of narrowing it.
 
+In the tab **View**, the first line names the view and its projection, for
+example **Top · Orthographic** or **User · Perspective**, and the line under it
+the lens. The buttons **Front (1)**, **Right (3)** and **Top (7)** align the
+view, and the last one switches between **Perspective** and **Orthographic**, as
+:kbd:`5` does over the scene. **Smooth surfaces** draws the tilesets and the
+models with a smooth shading, one normal per point instead of one per triangle:
+a way of drawing only, the files do not change. It is off by default, and this
+computer remembers it for every Space window.
+
 .. figure:: /_static/screens/space/sidebar-extension.png
    :alt: The Space with the toolbar on the left of the scene (Select, 3D cursor, a separator, the three tracing tools of Geofisica) and the sidebar on the right, open on the vertical tab Geofisica with the panel Geophysical stack.
 
    The toolbar on the left; the sidebar on the right, on the tab of an extension.
+
+.. TODO screenshot space/sidebar-extension.png: to redo — the toolbar with Select, 3D cursor, the five tools Wall from plan, From elevation, Seven-point box, Annotate surface, Alignment, then the separator and the three tracing tools of Geofisica; the sidebar open on the tab Geofisica (alt text to update)
 
 .. figure:: /_static/screens/space/sidebar-tool.png
    :alt: The sidebar on the tab Tool while Linear anomaly on a slice is active: the tool's name and its extension, how to trace, No point placed yet, Finish the trace and Stop tracing.
@@ -150,6 +178,35 @@ When a unit has no proxy yet, you can sketch one in the scene.
 The sketch becomes the unit's proxy, written as a file beside the em.json (or
 sent to the room), and its transform enters the graph with it.
 
+The tools of the toolbar make sketches too, with the points they were drawn
+from: a wall, a solid from an elevation, a seven-point box, an areal. They are
+associated with a unit in the same way (see :doc:`wall-from-plan`).
+
+.. _how-to-space-proxy-files:
+
+Proxies drawn in EMStudio
+-------------------------
+
+EMStudio is the master of the graph: the proxies you draw here and those Blender
+sends live in the same file, and EM Tools reads both.
+
+- The file of a proxy is written in ``proxies/<code>/<unit>.glb`` beside the
+  em.json, where ``<code>`` is the graph's code, for example
+  ``proxies/BSL/USM487.glb``. A graph without a code writes in ``proxies/``
+  itself. EM Tools follows the same rule, so a proxy drawn here and one sent
+  from Blender sit side by side.
+- A character that a file name cannot hold (``/ \ : * ? " < > |``) becomes
+  ``_`` in the name of the file, and in the name of the unit as you type it.
+- In the **Inspector** of a unit, the section **Proxy** names its file and says
+  whether it was **made here** or **written by EM Tools**. **Delete the proxy**,
+  there or in the proxy's menu in the scene (right click), asks first; the unit
+  stays, and the file stays in ``proxies/`` until you remove it yourself.
+
+How EM Tools sends its proxies, and what changes when the graph's code changes,
+is in :doc:`/how-to/extensions/live-sync-with-em-tools`; the choice between
+EMStudio as master and a mirror of Blender's graph is **Blender's graph** in
+:doc:`/reference/settings`.
+
 What you get
 ------------
 
@@ -164,4 +221,7 @@ See also
 - :doc:`/reference/shortcuts`, section *In the Space*, for every key of the scene.
 - :ref:`reference-inspector`, for the section *Transform* of an object.
 - :doc:`load-models-and-tilesets`, to bring the models in first.
+- :doc:`wall-from-plan`, :doc:`from-elevation`, :doc:`seven-point-box`,
+  :doc:`annotate-surface` and :doc:`alignment`, the tools of the toolbar.
+- :doc:`measure-on-a-model`, the measures read in the Viewer.
 - :doc:`/how-to/extensions/live-sync-with-em-tools`, to place the models in Blender instead.

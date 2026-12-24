@@ -17,8 +17,8 @@ Before you start
 ----------------
 
 - Open the **Space** workspace on an epoch where the model you work on is drawn.
-- Switch off the other proxies in the **Overlays** (*Proxies*) when they cover
-  the face, so the clicks fall on the model.
+- Switch the category **Proxies** off in **Visibility ▾** when the proxies
+  cover the face, so the clicks fall on the model.
 - Turn the view so that you look at the face (the side you look from is the
   front of the proxy).
 
@@ -148,8 +148,24 @@ Associate it with a unit
 ------------------------
 
 As for every sketch: in the **Inspector**, section **Associate with a unit**,
-choose a unit or create a new one from this shape. The glb goes in ``proxies/``
-and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy —
-the same as the wall's: the extractors of the points (``point_type`` *face*, and
+choose a unit or create a new one from this shape. The glb goes in
+``proxies/<code>/`` (:ref:`how-to-space-proxy-files`) and, in the mode *Proxy
+from a document*, the chain is written by s3Dgraphy — the same as the wall's: the extractors of the points (``point_type`` *face*, and
 *depth* for the point that gave the depth), joined by a combiner under the unit's
 **Proxy Geometry**, purpose *from_elevation*.
+
+What you get
+------------
+
+The unit has a proxy whose front is the face you saw, point by point, and whose
+back stands at the depth you decided. The solid keeps its points and its depth,
+so a depth decided later, or a point moved, makes it again; the paradata says
+how the depth was decided.
+
+See also
+--------
+
+- :doc:`wall-from-plan`, when the wall is better read from its plan.
+- :doc:`seven-point-box` and :doc:`annotate-surface`, the other tools that draw
+  a proxy.
+- :doc:`gaussian-splats`, for a face seen on a splat.

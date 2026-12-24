@@ -18,8 +18,8 @@ Before you start
 
 - Open the **Space** workspace on an epoch where the model you work on is drawn
   (a survey, a plan laid in the scene).
-- The proxies of the other units may cover the model: switch them off in the
-  **Overlays** (*Proxies*) so the clicks fall on the model.
+- The proxies of the other units may cover the model: switch the category
+  **Proxies** off in **Visibility ▾**, so the clicks fall on the model.
 
 Click the plan
 --------------
@@ -157,8 +157,8 @@ Associate it with a unit
 
 #. In the **Inspector**, section **Associate with a unit**, choose a unit or
    create a new one from this shape, and confirm.
-#. The glb of the wall is written in ``proxies/`` beside the em.json, and the
-   unit has its proxy.
+#. The glb of the wall is written in ``proxies/<code>/`` beside the em.json
+   (:ref:`how-to-space-proxy-files`), and the unit has its proxy.
 
 Where the proxy comes from is chosen in the **Tool** tab, as for every tool that
 draws a proxy (:ref:`how-to-space-proxy-document`): **Proxy from a document**
@@ -184,3 +184,21 @@ marked as estimated.
 
 .. image:: /_static/screens/space/wall-associated.png
    :alt: The wall become the proxy of the new unit SU051, among the proxies of the temple
+
+What you get
+------------
+
+The unit has a proxy that follows the wall as you clicked it: one closed mesh
+with the fewest polygons, its file beside the em.json. In the mode **Proxy from
+a document**, the paradata says which document each point was read from; the
+wall keeps its points, so you can correct it later and EM Tools can refine it
+in Blender.
+
+See also
+--------
+
+- :doc:`from-elevation`, :doc:`seven-point-box`, :doc:`annotate-surface`: the
+  other tools that draw a proxy.
+- :doc:`alignment`, an axis for the mode *Axis + thickness*.
+- :doc:`place-objects`, to move, rotate or scale the proxy afterwards.
+- :doc:`/how-to/extensions/live-sync-with-em-tools`, to go on in Blender.

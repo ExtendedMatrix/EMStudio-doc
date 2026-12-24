@@ -14,7 +14,17 @@ then feed a property of a unit, and it can be the axis of a
 :ref:`seven-point box <how-to-space-seven-point-box>` or of a
 :ref:`wall drawn from its plan <how-to-space-wall-from-plan>`.
 
-The same tool is in the bar of the **Viewer**, on one document's model.
+The same tool is in the bar of the **Viewer**, on one document's model (see
+:doc:`measure-on-a-model`).
+
+Before you start
+----------------
+
+- Open the **Space** workspace on an epoch where the model is drawn.
+- Switch the category **Proxies** off in **Visibility ▾** when the proxies
+  cover the model, so the clicks fall on it.
+- An alignment is an extractor of **one** document: click on the models of one
+  document. A model with no document cannot be read (the bar says so).
 
 What it reads
 -------------
@@ -36,15 +46,6 @@ What it reads
   and the rms: how straight the alignment really is. A large deviation says
   that the points do not make one line (a corner, a bend).
 
-Before you start
-----------------
-
-- Open the **Space** workspace on an epoch where the model is drawn.
-- Switch off the proxies in the **Overlays** (*Proxies*) when they cover the
-  model, so the clicks fall on it.
-- An alignment is an extractor of **one** document: click on the models of one
-  document. A model with no document cannot be read (the bar says so).
-
 Click the alignment
 -------------------
 
@@ -53,7 +54,7 @@ Click the alignment
 #. Click the first point on the model, then the next ones along the wall. While
    you click, the points are joined, an elastic side goes from the last point
    to the pointer, and the fitted line is drawn with the pointer as the next
-   point; the bar over the view gives the reading as it would be.
+   point; the bar at the bottom of the view gives the reading as it would be.
 #. Close it with :kbd:`Enter` or a double click (two points at least). The
    extractor is written and selected; with *Annotate when it is written* on, a
    small field opens beside the last point: write the annotation and press
@@ -70,8 +71,8 @@ not on a rubble facing.
 .. image:: /_static/screens/space/align-tool.png
    :alt: The Tool tab of Alignment: how it works, the document, the switches, the reading
 
-What is written
----------------
+What you get
+------------
 
 One **extractor** of the document (named as the document's extractors are,
 *D.01.62*), extracted from the document, with:
@@ -83,7 +84,7 @@ One **extractor** of the document (named as the document's extractors are,
 - the reading in words as its **result** (*azimuth 170.3° · 23.451 m · slope
   0.6° · largest deviation 6.6 cm (5 points)*), shown on its mark in the view.
 
-Its mark stays in the view (category *3D extractors* of the Visibility);
+Its mark stays in the view (category **3D extractors** of **Visibility ▾**);
 clicking it again opens the annotation.
 
 .. image:: /_static/screens/space/align-two-walls.png
@@ -129,3 +130,12 @@ an alignment** with the alignments of the graph.
 
 .. image:: /_static/screens/space/align-box.png
    :alt: Seven-point box: points 1 and 2 taken from an alignment, the third asked
+
+See also
+--------
+
+- :doc:`seven-point-box` and :doc:`wall-from-plan`, which take an alignment as
+  their axis.
+- :doc:`measure-on-a-model`, the other measures read on a document's model.
+- :doc:`/how-to/sources/trace-regions-on-images`, for **Interpretation** and the
+  bubble **What are you extracting?**.

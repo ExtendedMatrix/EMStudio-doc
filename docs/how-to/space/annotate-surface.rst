@@ -16,6 +16,16 @@ born as a **sketch**: you can correct it, then associate it with a unit, and it
 becomes that unit's proxy. An areal begun here can be made again in Blender
 from the same contour (EM Tools, *Areale from a graph surface*).
 
+Before you start
+----------------
+
+- Open the **Space** workspace on an epoch where the model you work on is drawn.
+- Switch the category **Proxies** off in **Visibility ▾** when the proxies
+  cover the surface, so the clicks fall on the model.
+- When two models overlap there (a mesh and a tileset of the same survey), hide
+  the one you do not want with its eye in the **Outliner**: an areal is cut out
+  of **one** model.
+
 How the areal follows the model
 -------------------------------
 
@@ -37,16 +47,6 @@ tiles under the contour** (the leaves of the tileset), waits for them, and cuts
 from those: the bar says *Loading the finest tiles under the contour* with the
 count, and the **Item** tab says which level was used.
 
-Before you start
-----------------
-
-- Open the **Space** workspace on an epoch where the model you work on is drawn.
-- Switch off the other proxies in the **Overlays** (*Proxies*) when they cover
-  the surface, so the clicks fall on the model.
-- When two models overlap there (a mesh and a tileset of the same survey), hide
-  the one you do not want with its eye in the **Outliner**: an areal is cut out
-  of **one** model.
-
 Click the contour
 -----------------
 
@@ -58,7 +58,7 @@ Click the contour
 #. Close it with :kbd:`Enter` or a double click (three points at least). The
    areal is cut, selected, and named *Areal.001*.
 
-The bar over the view says how many points the contour has, what closes it, and
+The bar at the bottom of the view says how many points the contour has, what closes it, and
 the document and the model under the clicks. :kbd:`Backspace` takes the last
 point back, :kbd:`Esc` clears the contour.
 
@@ -142,8 +142,8 @@ Associate it with a unit
 ------------------------
 
 As for every sketch: in the **Inspector**, section **Associate with a unit**,
-choose a unit or create a new one from this shape. The glb goes in ``proxies/``
-and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy as
+choose a unit or create a new one from this shape. The glb goes in
+``proxies/<code>/`` (:ref:`how-to-space-proxy-files`) and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy as
 EM Tools' Surface Areale writes it: **one extractor** of the whole surface,
 extracted from the document, purpose *3D drawing on surface*, with the model it
 was cut from (``source_rm``), the area, the border, the triangles and the offset;
@@ -166,3 +166,20 @@ tiles loaded, and the **Item** tab says so.
 
 .. image:: /_static/screens/space/surface-tiles.png
    :alt: An areal cut out of a tileset's leaves
+
+What you get
+------------
+
+The unit has an areal as its proxy: the model's own surface inside the contour,
+set a few millimetres off it, so that it follows every stone and joint. In the
+mode **Proxy from a document** one extractor says that the whole surface was
+read on that document's model, with its annotation; EM Tools can make the areal
+again in Blender from the same contour.
+
+See also
+--------
+
+- :doc:`from-elevation`, for a face to be drawn as a solid, or on a splat.
+- :doc:`wall-from-plan` and :doc:`seven-point-box`, the other tools that draw a
+  proxy.
+- :doc:`load-models-and-tilesets`, for the tilesets and their levels.

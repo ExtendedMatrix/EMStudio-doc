@@ -15,6 +15,13 @@ points: you can correct it, then associate it with a unit, and it becomes that
 unit's proxy. A box begun here can be refined in Blender: the points travel in
 the graph as EM Tools writes them.
 
+Before you start
+----------------
+
+- Open the **Space** workspace on an epoch where the model you work on is drawn.
+- Switch the category **Proxies** off in **Visibility ▾** when the proxies
+  cover the structure, so the clicks fall on the model.
+
 The seven points
 ----------------
 
@@ -53,19 +60,12 @@ Only the height of the two quotas counts, and only the position along the axis
 of the two length points: you can click them wherever the structure shows its
 bottom, its top, its two ends.
 
-Before you start
-----------------
-
-- Open the **Space** workspace on an epoch where the model you work on is drawn.
-- Switch off the other proxies in the **Overlays** (*Proxies*) when they cover
-  the structure, so the clicks fall on the model.
-
 Record the points
 -----------------
 
 #. In the toolbar on the left of the 3D view (:kbd:`T`), choose **Seven-point
    box** (⬚), after *From elevation*.
-#. Click the points in order. The bar over the view says which point the next
+#. Click the points in order. The bar at the bottom of the view says which point the next
    click records and what it measures — *Point 3/7 · Thickness* — and the
    document of the models the clicks fall on.
 #. The seventh click makes the box.
@@ -83,7 +83,7 @@ points 1 and 2 are the ends of its line, and the next click records the
 thickness.
 
 .. image:: /_static/screens/space/box-bar.png
-   :alt: The bar over the view says Point 3/7, Thickness, and the document of the clicks
+   :alt: The bar at the bottom of the view says Point 3/7, Thickness, and the document of the clicks
 
 From the fifth point (the quotas recorded) the view shows the box see-through,
 provisional: its length is the alignment's until the two length points come.
@@ -151,8 +151,8 @@ Associate it with a unit
 ------------------------
 
 As for every sketch: in the **Inspector**, section **Associate with a unit**,
-choose a unit or create a new one from this shape. The glb goes in ``proxies/``
-and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy as
+choose a unit or create a new one from this shape. The glb goes in
+``proxies/<code>/`` (:ref:`how-to-space-proxy-files`) and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy as
 EM Tools writes it: one extractor per point, with EM Tools' ``point_type``
 (*Alignment Start*, *Alignment End*, *Thickness*, *Quota Min*, *Quota Max*,
 *Length Start*, *Length End*) and its coordinates, joined by a combiner under the
@@ -160,3 +160,18 @@ unit's **Proxy Geometry**, purpose *proxy_box_creator*.
 
 .. image:: /_static/screens/space/box-associated.png
    :alt: The box associated with a new unit, the marks of its seven extractors in the view
+
+What you get
+------------
+
+The unit has a horizontal box as its proxy, vertex by vertex the box EM Tools
+makes from the same points. The seven points travel in the graph as EM Tools
+writes them, so the box can be refined in Blender, and corrected here.
+
+See also
+--------
+
+- :doc:`alignment`, to give the box its first two points.
+- :doc:`wall-from-plan`, :doc:`from-elevation` and :doc:`annotate-surface`, the
+  other tools that draw a proxy.
+- :doc:`/how-to/extensions/live-sync-with-em-tools`, to go on in Blender.
