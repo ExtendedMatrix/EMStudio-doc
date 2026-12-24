@@ -211,3 +211,6 @@ See also
   service.
 - :doc:`/extending/em-api`, for the ``em`` library seen by whoever writes
   extensions.
+- :doc:`/reference/api/em-python`, :doc:`/reference/api/em-app` and
+  :doc:`/reference/api/em-ai`, the reference of EM Python, of ``em.app`` and
+  of ``em.ai`` in EMStudio.

@@ -177,3 +177,6 @@ See also
   proposes.
 - :doc:`/reference/desktop-and-web` for where the key is kept.
 - :doc:`/explanation/narrative-as-graph` on authorship made explicit.
+- :doc:`/explanation/models-in-emstudio` on who asks, who answers and who
+  writes.
+- :doc:`/reference/api/em-ai` for asking a model from a script.

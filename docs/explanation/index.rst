@@ -23,5 +23,6 @@ understand the model rather than to perform a task.
    slice-as-document
    narrative-as-graph
    extensions-and-trust
+   models-in-emstudio
    vocabularies
    training

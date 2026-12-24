@@ -385,6 +385,8 @@ See also
   extensions up to date.
 - :doc:`vocabularies`, for the vocabularies a package brings.
 - :doc:`python-console`, to run Python on the open study.
+- :doc:`/reference/api/index`, the Python and REST interfaces a plugin can
+  use.
 - :doc:`/explanation/extensions-and-trust`, for what a package, a plugin and the
   trust question are.
 - :doc:`/reference/windows`, *Plugin panel*.
