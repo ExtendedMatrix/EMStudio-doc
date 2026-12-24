@@ -21,6 +21,15 @@ freely: the lane says which part of the graph the chapter is about, so that the
 Matrix beside the page follows the chapter being read, and an AI draft knows
 what it is asked to tell.
 
+The lane of a chapter is chosen in the **Inspector**, under **Narrates**. The
+choice follows the order of the story, from the oldest epoch to the most recent,
+with the activities of each epoch inside it and their dates beside them; the
+activities with no epoch close the list under **No epoch**. Inside a chapter, a
+**Section** or a **Subsection** with its title gives the text the structure of
+a report: the paragraphs after a title are its own, up to the next title of
+the same level. **Transform into…** turns a paragraph into a title, or a title
+into another level, without retyping it.
+
 Embeds are references, not copies
 ---------------------------------
 

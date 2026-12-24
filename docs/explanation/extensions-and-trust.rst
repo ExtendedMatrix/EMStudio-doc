@@ -31,6 +31,13 @@ Extensions are installed on the computer, not in a study, and EM Tools in
 Blender uses the same ones. A study declares the community packages it uses,
 with their version, as it declares its vocabularies (see :doc:`vocabularies`).
 
+A package also says whose it is. The profile of a **community** gathers what a
+whole discipline shares, for example the vocabularies of geophysical survey; the
+profile of a **project** gathers what one project or one partner agreed on for
+its own work. The start screen lists, under **Other communities (installed
+profiles)**, only the profiles of communities; the profile of a project is
+installed and used in the same way, and stays out of that list.
+
 The trust question
 ------------------
 
@@ -48,6 +55,28 @@ from a development folder, for those who write plugins, is marked
 Every act of a plugin is recorded in the study with the plugin that made it, so
 that a value written by a plugin can always be told apart from one written by a
 person.
+
+Among the permissions, **models** says that a plugin *may send text to the
+language models*. A plugin that asks a language model for a reading, a draft
+or an extraction declares it, and the panel **Code** shows it with the others.
+What a model writes in a room arrives as a proposal, which a person accepts or
+leaves.
+
+The yes to a third party
+------------------------
+
+Some language models run on a service of a third party, outside the node and
+outside the computer. When an action would send the material of a study there,
+EMStudio asks the person in front of it: **Send to a third party's service?**
+The window names the service, where it runs, and how much of the study is under
+embargo and who deposited it. The yes holds until the session closes, only for
+that node, that service and that study, and it is asked again when the material
+under embargo changes.
+
+The yes belongs to the person. No script and no plugin can give it in the
+person's place: a script that meets the question stops, and runs again only
+after the person has answered in the window. The answer is the same whether the
+request comes from a command of EMStudio or from a plugin.
 
 Repositories
 ------------

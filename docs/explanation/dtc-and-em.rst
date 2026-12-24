@@ -37,9 +37,18 @@ of these is an act, and the DTC records it in three kinds of statement.
 In EMStudio the chain is written where the files are, by *stamping* them in the
 **Files** window of the **Archive** workspace. A stamp is a small file kept next
 to the file it describes, so it travels with it, and it stays as it was
-issued: a correction is a new stamp. The **Transformation chain (DTC)**
-window draws the chain of a file; a **Graph** window in **DTC** mode draws the
-chains of the whole study (see :doc:`/how-to/sources/declare-provenance`).
+issued: a correction is a new stamp. A **Graph** window on its **DTC** tab
+draws the chains of the study. In the **Archive** workspace the Graph window
+shows only that tab, and its header calls it **Transformation chain (DTC)**
+(see :doc:`/how-to/sources/declare-provenance`).
+
+A file that goes up to the bucket of a room enters with its chain too. The
+deposit asks for the **Source of the files (DTC)**: the **Kind of act**, the
+date it was **Made on**, the address it was **Retrieved from** when it was
+downloaded. What you declare there becomes the first statement of the file's
+chain, so nothing reaches the store of a room without its record. ``File ▸
+Room ▸ Upload the cited files to the room's bucket…`` sends every file the study
+cites in the same way, each with its record.
 
 The EM plane: the interpretation
 --------------------------------

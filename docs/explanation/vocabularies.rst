@@ -49,8 +49,8 @@ A copy of the terms in the file
 -------------------------------
 
 Sometimes a file must travel complete: to an archive, to a colleague without a
-network, to a repository that will keep it for decades. For this, the window
-**Vocabularies** offers **Copy the terms used into the file**. The file then
+network, to a repository that will keep it for decades. For this, the page
+``Settings… ▸ Vocabularies`` offers **Copy the terms used into the file**. The file then
 carries a copy of the terms it uses (only those, not the whole vocabulary) with
 every language the vocabulary can express.
 
@@ -74,6 +74,12 @@ vocabulary…** proposes the terms that the installed vocabularies offer for the
 word; a person chooses, and the word stays as written while the term gives it
 its code. The link between a word and a term is always chosen by a person,
 because saying that they mean the same thing is a judgement.
+
+A vocabulary can also say which properties it expects on a unit of a given
+type. The **Inspector** gathers them under **Expected for**, followed by the
+name of the type, so that the person who records the unit says them
+explicitly. An expectation is a reminder
+of the discipline, and nothing is refused when a property stays unsaid.
 
 Alignments between vocabularies extend the languages a term can be shown in:
 when a person has verified that a term of one vocabulary is the same as a term

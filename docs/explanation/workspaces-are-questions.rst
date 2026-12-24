@@ -5,9 +5,9 @@ Workspaces are questions
 
 *Why the bar across the top lists questions about the study rather than steps of a procedure.*
 
-The seven names across the top of EMStudio (**Stratigraphy**, **Sources**,
-**Archive**, **Narrative**, **Space**, **Sheets**, **Scripting**) are not the stages of a
-procedure to follow in order. Each one is a **workspace**: an arrangement of
+The eight names across the top of EMStudio (**Study setup**, **Stratigraphy**,
+**Sources**, **Archive**, **Narrative**, **Space**, **Sheets**, **Scripting**)
+are not the stages of a procedure to follow in order. Each one is a **workspace**: an arrangement of
 windows made to answer one question about the study.
 
 .. list-table::
@@ -16,6 +16,8 @@ windows made to answer one question about the study.
 
    * - Workspace
      - The question it answers
+   * - **Study setup**
+     - What am I studying, of which heritage, from which sources?
    * - **Stratigraphy**
      - What is there, in what order, and does it hold?
    * - **Sources**
@@ -32,7 +34,8 @@ windows made to answer one question about the study.
      - What can a script do with this graph?
 
 The question is written in the application too: hold the pointer on the name of
-a workspace and it appears.
+a workspace and it appears. For **Study setup** and **Scripting** the tooltip
+goes on to name the windows that answer it.
 
 Why questions
 -------------
@@ -58,14 +61,16 @@ in the Inspector, in this workspace and in the others. Moving from **Space** to
 **Sheets** with SU001 selected brings you to the recording sheet of SU001.
 
 The same window type can serve several questions. A **Graph** window in
-**Matrix** mode appears in six of the seven workspaces, because the sequence is
-the backbone of every question; in **Archive** the Graph is fixed on the
-**Transformation chain (DTC)**, because there the question is about files.
+**Matrix** mode appears in six of the eight workspaces, because the sequence is
+the backbone of every question. In **Study setup** the Graph shows the
+**Paradata graph**, because there the question is about the study and its
+sources. In **Archive** the Graph stays on its **DTC** tab, because there the
+question is about files.
 
 Arrangements are yours
 ----------------------
 
-The seven arrangements are a starting point. Any window can become another type,
+The eight arrangements are a starting point. Any window can become another type,
 any area can be divided or joined, and a workspace keeps the shape you give it.
 A changed workspace shows its name in italics with a small ↺, which puts it back
 as it came. An arrangement you use often can become a workspace of your own,
@@ -76,5 +81,5 @@ kept on the computer (in the browser's storage on the web), apart from the
 ``em.json``. Two people can read the same study, each in the
 arrangement that suits their own questions.
 
-The window types, their modes and the seven starting arrangements are described
+The window types, their modes and the eight starting arrangements are described
 in :doc:`/reference/windows` and :doc:`/reference/workspaces`.

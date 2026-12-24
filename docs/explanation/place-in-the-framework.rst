@@ -43,6 +43,7 @@ laboratory, an excavation, a museum. It keeps the work that is shared.
   licence and the embargo declared for it.
 - **The Catalog.** The studies the node publishes, fixed and citable, with the
   reader page that shows a study's narrative to people who do not use EMStudio.
+  The reader lives at the address ``/em/read/`` of the node.
 - **Identity.** The node signs you in through ORCID and knows your role in each
   room.
 - **EMStudio as a service.** The node serves EMStudio itself, at the address
@@ -50,6 +51,13 @@ laboratory, an excavation, a museum. It keeps the work that is shared.
   as the desktop application, with the node behind it.
 - **Plugins of the node.** Code that the node's administrator installed, which
   the node runs for a room in a closed space (see :doc:`extensions-and-trust`).
+- **Language models.** The node can offer language models, asked by role: the
+  node chooses the model that serves a role. EMStudio uses them for its drafts,
+  readings and translations when its AI provider is **StratiGraph node (by
+  role)** (see :doc:`/reference/settings`), and scripts and plugins reach the
+  same models through ``em.ai``, the part of EM Python that asks the models.
+  When a model runs on a service of a third party, the material leaves only
+  after the person says yes (see :doc:`extensions-and-trust`).
 
 The desktop application works with a node too: you sign in from the chip at the
 top right of the window, and the rooms of the node are then one click away.
@@ -65,8 +73,15 @@ ways.
 
 - **Live.** With the mode **With an app** of the chip's menu, EMStudio and
   Blender share the study as you work: selecting a unit in one selects it in the
-  other, and the changes made in Blender reach the graph (see
-  :doc:`/how-to/extensions/live-sync-with-em-tools`).
+  other (see :doc:`/how-to/extensions/live-sync-with-em-tools`). EMStudio is
+  the master of the graph: the file open in EMStudio is the study, and Blender
+  contributes what it does best, the complex proxies, the modelling of the
+  reconstruction, the textures and the shading. **Send to EMStudio**, in
+  Blender, writes the selected proxies beside the file, in the folder
+  ``proxies/`` under the code of the graph, and EMStudio takes them into its
+  graph without opening the file again. A graph that exists only in Blender can
+  still be followed here: ``Settings… ▸ Connections ▸ Blender's graph`` offers
+  **A mirror: opened as «Blender (sync)»**.
 - **By composing a file.** ``File ▸ Export ▸ Blender scene (.blend)…`` builds a
   Blender file from the study, with the models and proxies the graph names (see
   :doc:`/how-to/extensions/compose-a-blend`).
@@ -84,14 +99,26 @@ use, among them *Heriverse / web* (see
 the **Inspector** opens a node's scene in Heriverse when a resource of the study
 names one.
 
+Profiles and training paths
+---------------------------
+
+A community of the Extended Matrix (the geophysicists, for example) gathers its
+vocabularies, properties and recording sheets in a **profile**, a package that
+EMStudio and EM Tools install alike (see :doc:`extensions-and-trust`). The
+courses of the Extended Matrix publish **training paths**, lessons that open in
+EMStudio on a study to practise on (see :doc:`training`).
+
 Other sources
 -------------
 
 Material from other programs enters the study through **Bring in…**
 (files brought in as documents), through a table read with a mapping, or,
 for Tropy, through **Import from Tropy…** in the menu of the **Shelf** (see
-:doc:`/how-to/bring-in/index`). Whatever enters becomes a document of the study,
-with its date and its provenance.
+:doc:`/how-to/bring-in/index`). The list of the sources that many excavations
+keep in a spreadsheet enters with ``File ▸ Import ▸ Source list…``: each row
+becomes a document, and EMStudio shows first what is new, what is already there
+and what differs. Whatever enters becomes a document of the study, with its
+date and its provenance.
 
 Every act signed
 ----------------

@@ -68,6 +68,12 @@ by graphs inside the same study, not by parallel rooms. Two rooms can share
 files: the node keeps each file once, under the fingerprint of its content, and
 both rooms cite it.
 
+The gestures that move units from one graph of a file to another (moving them,
+extracting them to a parallel graph, gathering two graphs) act on the file, and
+a room refuses them for now: its changes travel one node at a time, and a link
+between two graphs has no change of its own yet. You make such a gesture on the
+file, then bring the file into a room (see :doc:`one-file-many-studies`).
+
 What travels, and how far
 -------------------------
 

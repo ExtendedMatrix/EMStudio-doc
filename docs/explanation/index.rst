@@ -16,9 +16,12 @@ understand the model rather than to perform a task.
    place-in-the-framework
    workspaces-are-questions
    open-enter-create
+   one-file-many-studies
    two-tier
    dtc-and-em
+   model-family
    slice-as-document
    narrative-as-graph
    extensions-and-trust
    vocabularies
+   training
