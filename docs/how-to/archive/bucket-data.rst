@@ -20,7 +20,7 @@ Before you start
   and stay in that room. The bucket belongs to a room: outside a room the
   command says so and offers to bring the study into one.
 - Sign in on the node. You need to be an editor of the room.
-- The files are read on this computer, through EMStudio's local service. A
+- The files are read on this computer, through the bridge. A
   file only in the cloud (OneDrive «online only») or missing is listed and
   left as it is.
 
@@ -58,6 +58,10 @@ graph, the first author with an ORCID iD, the kind **ingest** («entered here»)
 a lot named after the graph and the day. Read it, correct what is wrong, and
 click **These are right: confirm for N files**. Until you confirm, nothing goes
 into the queue. A licence the em.json does not state is left empty, not guessed.
+
+The same rule holds for every deposit into a room's bucket: files dropped one by
+one in the **Room** tab of the **Files** window also go with their **Source of
+the files (DTC)** (see :doc:`storage`).
 
 Time and plan
 -------------

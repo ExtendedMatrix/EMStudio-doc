@@ -8,9 +8,9 @@ the document it belongs to.*
 
 In the **Archive** workspace the **Outliner** on the left is the index of the
 documents and their files. It does not list the stratigraphic units, as it does
-in the **Space**: it lists each document of the graph (D.01, D.02…) and, under
-it, what the graph knows of its files. It is the bridge between the documents of
-the graph and the disk.
+in **Stratigraphy**: it lists each document of the graph (D.01, D.02…) and, under
+it, what the graph knows of its files. It is the way from the documents of the
+graph to the disk.
 
 .. image:: /_static/screens/windows/outliner-documents.png
    :alt: The Archive with the Outliner on the left: the documents grouped by state, D.01 opened with its ten models and the tileset of its container Survey2015; at the top of the Files window the card of D.01, which holds 10 models and 1 tileset linked; under it the Shelf lists the files of D.01.
@@ -67,7 +67,8 @@ the **Archive** follows it:
 - the **Files** window goes to the folder of its first file found on the disk,
   with that file chosen; when none of its folders is served by the bridge, it
   goes to the nearest folder above that is, and says so;
-- the **Transformation chain (DTC)** shows the chain of that file;
+- the **Graph** window on its tab **DTC**, on the right, shows the chain of
+  that file;
 - the **Shelf** lists the files of the document at its head, each with its sign;
   a click on one shows it in the **Files** window;
 - the card **Selected document**, at the top of the **Files** window, says what

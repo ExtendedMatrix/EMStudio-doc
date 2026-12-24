@@ -94,6 +94,17 @@ Write in the boxes
    message says so.
 #. For **MODE OF FORMATION (nature)**, choose one of the options.
 
+A nature can arrive already written. When a unit comes from a sheet of a
+genre that implies its nature, such as a coating or a masonry, the import
+proposes the nature from the genre, and nobody has chosen it yet. The box
+shows the value; the **Inspector** of the unit marks it quietly, with the menu
+dashed and in italics and the line **Proposed from the genre of the sheet
+(coating)**. Choose another nature, or press **Confirm** to keep it as your
+choice: in both cases the sign of the proposal goes away, in one step of
+``Edit ▸ Undo``.
+
+.. TODO screenshot inspector/nature-proposed.png: the Inspector of a USR imported from a sheet, the nature menu dashed and in italics, the line Proposed from the genre of the sheet (coating) and the button Confirm.
+
 Some boxes need a few words of explanation:
 
 **DEFINITION** and **INTERPRETATION**
@@ -185,6 +196,14 @@ The labels of the boxes are those of the definition, in the language of the
 interface when the definition has it. ICCD US 2021 has Italian and English;
 in the other languages its labels are Italian, and a line above the sheet says
 so.
+
+See how full the sheets are
+---------------------------
+
+The **Study** window counts, in its **Completeness** row, how many units fill
+the boxes of the sheet: the bar **US properties**, with one line per box under
+it. A click on the missing ones selects the units that lack that box (see
+:doc:`/reference/study-window`).
 
 What you get
 ------------

@@ -109,7 +109,8 @@ Print one PDF per sheet
 -----------------------
 
 Each sheet in its own file, named after the definition, the graph, the day and
-the unit, needs a bridge that makes PDFs by itself.
+the unit, for example ``ICCD US 2021 · Temple · 2026-11-19 · SU004.pdf``. Who
+writes the files depends on where EMStudio runs.
 
 .. tab-set::
    :sync-group: platform
@@ -117,18 +118,34 @@ the unit, needs a bridge that makes PDFs by itself.
    .. tab-item:: Desktop
       :sync: desktop
 
-      The bridge of the desktop application prints through the system's print
-      dialog. With **One PDF per sheet (a folder)** chosen, the window says
-      **the desktop makes its PDF with the print dialog («Save as PDF»): choose
-      «One PDF»** and **Print…** stays off. Print the sheets as one PDF, as
-      above.
+      On macOS the desktop application writes each PDF itself, from the sheet
+      the bridge draws.
+
+      #. With **One PDF per sheet (a folder)** chosen, press **Print…**. The
+         bridge draws the sheets, as for one PDF.
+      #. Choose the folder where the PDFs go.
+      #. The window shows **Writing the PDFs** with the progress, one sheet at
+         a time; **Stop** stops after the sheet being written. A message says
+         how many PDFs were written and in which folder.
+
+      On Windows and Linux the desktop makes its PDF with the system's print
+      dialog: with **One PDF per sheet (a folder)** chosen, the window says
+      **On this system the desktop makes its PDF with the print dialog («Save
+      as PDF»): choose «One PDF»** and **Print…** stays off. Print the sheets
+      as one PDF, as above.
 
    .. tab-item:: Web
       :sync: web
 
-      When the node makes PDFs, press **Print…**: every PDF is downloaded, one
-      file per sheet, and a message counts them. When it does not, the window
-      says why at its foot, and **Print…** stays off.
+      The PDFs are written by the service that draws the sheets, when it has
+      WeasyPrint. Press **Print…**: every PDF is downloaded, one file per
+      sheet, and a message counts them.
+
+      When the service cannot write PDFs, the window says so at its foot,
+      **One PDF per sheet: EMStudio's service on this computer cannot write
+      PDFs (it has no WeasyPrint). Choose «One PDF», or use the desktop app on
+      macOS**, and **Print…** stays off. Any other reason is said in the same
+      place, with the advice to choose **One PDF**.
 
 What you get
 ------------

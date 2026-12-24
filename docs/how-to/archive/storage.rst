@@ -16,14 +16,15 @@ Before you start
 ----------------
 
 - Switch to the **Archive** workspace. The **Files** window is at the centre,
-  with the **Shelf** under it, the **Outliner** on the left and the
-  **Transformation chain (DTC)** on the right. Here the **Outliner** is the
-  index of the documents and their files (see :doc:`documents-and-files`).
+  with the **Shelf** under it, the **Outliner** on the left and, on the right,
+  a **Graph** window on its tab **DTC**, the chain of the steps that produced
+  each file. Here the **Outliner** is the index of the documents and their
+  files (see :doc:`documents-and-files`).
 - Open a study for everything that concerns its files. With no study open, the
   **Files** window shows **Where to start**: **Recent projects**,
   **+ New project…** and **Allowed folders**.
-- The **Files** window reads the disk through EMStudio's local service, the
-  bridge. If the bridge does not answer, the window says so.
+- The **Files** window reads the disk through the bridge. If the bridge does
+  not answer, the window says so.
 
 Walk the folders
 ----------------
@@ -127,8 +128,9 @@ Put files in the room
 
 The object store of a room keeps the bytes that the room's study cites. A room
 is entered or created as described in :doc:`/how-to/rooms/create-a-room` and
-:doc:`/how-to/rooms/enter-and-share-a-room`; the uploads also need your identity,
-declared in the **Identity** tab of **Settings…**.
+:doc:`/how-to/rooms/enter-and-share-a-room`; the uploads also need your identity:
+say who signs in the tab **Me** of the chip's panel, or in the **Identity** tab
+of **Settings…** (see :doc:`/how-to/rooms/sign-in`).
 
 #. In the **Files** window, mode **Disk**, choose the files and open the
    **Room** tab. It shows the licence and the embargo the files will carry, and

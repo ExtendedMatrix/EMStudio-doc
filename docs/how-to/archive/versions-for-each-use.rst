@@ -25,6 +25,13 @@ Before you start
   version made from a stamped file is born stamped as derived from it.
 - When a tool is missing, EMStudio says so and offers to install it, as a
   third-party tool in ``Settings… ▸ Third-party tools``.
+- The ways that need Blender are in *beta*, behind a switch of their own, off
+  by default: **Blender launched from EMStudio** in ``Settings… ▸ Advanced``,
+  under **Functions with a switch of their own**, or the same switch in the
+  **Optimise** tab, section **Blender (the second way)**, where it reads
+  **Use Blender for what only Blender does well**. Switched on, EMStudio looks
+  for the Blender of this computer, asks it what it has (EM Tools, 3D Survey
+  Collection) and says what is missing. It needs the bridge on this computer.
 
 Make a version of one model
 ---------------------------
@@ -40,8 +47,8 @@ Make a version of one model
    textures and the compression will be treated, which engine runs, and into
    which folder the version goes. A version that already exists is not
    overwritten. **Desktop realtime (Blender, Unreal)** runs in Blender with
-   3D Survey Collection, an experimental way: it needs the experimental
-   functions switched on in **Settings…**.
+   3D Survey Collection: it needs the Blender switch on (see *Before you
+   start*); otherwise choose the engine gltfpack to make the variant now.
 #. Click **Optimise 1 model → 1 variant** (or the same button with your number
    of models). A chip follows the job; a click, then a second one, cancels it.
 
@@ -114,17 +121,61 @@ Look after the versions of one model
    lists the version files on the disk, with their state in the graph. Tick
    **Delete** on the ones to remove and click the button that counts them, for
    example **Delete the selected (3)**.
+#. On a version that is the folder of a tileset, **Pack into a .3tz** packs it
+   into a ``.3tz`` file beside the folder, with the choice of the size and the
+   compression of its textures. Packed again, the same folder gives the same
+   bytes, and a ``.3tz`` already there is never overwritten. Packing needs the
+   bridge on this computer (see :doc:`/how-to/space/load-models-and-tilesets`).
 #. To remove the versions of one level across the whole study, choose it in the
    menu **Level: all**, click **Select the visible**, and then the button that
    counts them, for example **Remove 12 versions…**. A preview and a
    confirmation come first. The master is never removed from there.
 
+Read the family of a model
+--------------------------
+
+.. TODO screenshot inspector/versions-family.png: the Inspector section Versions of a Templu Mare model, the line Master with «proposed» and Confirm as master, the density line, the Versions with Mark as print on a geometry without colour.
+
+Select a model, or a container, and open the section **Versions** of the
+**Inspector**. Its head reads the *family* of the model from its resource: the
+master, the versions made from it, the alternatives. Why a master can be
+proposed, confirmed or missing is explained in :doc:`/explanation/model-family`.
+
+#. The line **Master** says one of three things:
+
+   - the name of the master followed by **confirmed**: somebody has confirmed
+     it;
+   - the name followed by **proposed**: EMStudio proposes the most resolved
+     version with colour, and adds **colour not verified** when nothing says
+     that the version has its colour;
+   - **master not available: the head of the family is** followed by a name:
+     the family has no master, and the line says where to start from to remake
+     a richer version.
+
+#. On a proposed master, press **Confirm as master** to make it yours: the
+   master is written with who confirmed it and when. A family has one master:
+   another one confirmed before loses its confirmation. A tileset cannot be a
+   master, because it cannot be edited, and a geometry without colour cannot be
+   one either. The step is one ``Edit ▸ Undo``.
+#. Under the master, a line applies the rule of density to it: within the cap
+   of 10 million polygons per piece, or over it, with the advice to divide it
+   into tiles, each with its own master.
+#. **Versions** lists the versions of the family with their level, their uses
+   and their polygons; **no colour** marks a geometry without colour. Such a
+   geometry has **Mark as print**: it becomes a version for the use *print*.
+#. **Alternatives** lists the tilesets of the same thing, which cannot be
+   edited. On a container, **Tiles** lists its tiles, each with the state of its
+   master (**master confirmed**, **master proposed** or **no master**) and its
+   levels.
+
+A click on a name selects that resource.
+
 Choose the version a model shows
 --------------------------------
 
-Select a model and open the section **Versions** of the **Inspector**. **Mode**
-says how the 3D scene chooses: **For the hardware** of this machine (the
-default), **The lightest**, **Versions: automatic, by the distance**,
+Under the family, the same section **Versions** of the **Inspector** has
+**Mode**, which says how the 3D scene chooses: **For the hardware** of this
+machine (the default), **The lightest**, **Versions: automatic, by the distance**,
 **By use**, or **Manual**, which keeps the one drawn. **Version** picks one by
 hand, and **Use of this device** sets the use that **By use** follows. The same
 modes are in the context menu of the models in the 3D scene, for all the models
@@ -146,3 +197,5 @@ See also
 - :doc:`storage`, for the **Files** window and its tools panel.
 - :doc:`/explanation/dtc-and-em`, for the chain that links each version to its
   master.
+- :doc:`/explanation/model-family`, for the master, the versions and the
+  alternatives of a model.
