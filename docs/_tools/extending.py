@@ -128,7 +128,7 @@ SLOT_WHERE = {
     'menu.file.export': '``File ▸ Export``; the command returns a file',
     'export.narrative': '**Export ▾** of the Narrative; the command returns a file',
     'context.node': 'the context menu of a node, in the Matrix and in the Space',
-    'door.reader': '*Porta dentro…*: a reader of a kind of file, or of a folder',
+    'door.reader': '``File ▸ Bring in…``: a reader of a kind of file, or of a folder',
     'check': 'the **Warnings** sheet of the Tabular window: warnings',
     'event': 'no place: the plugin listens to an event (``ctx.on``)',
     'space.pick': 'no place: the plugin asks for a point (``em.app.space.pick``)',

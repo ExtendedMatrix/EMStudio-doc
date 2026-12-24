@@ -31,10 +31,15 @@ What the envelope declares
 
 - **Permissions** say what the code does on the computer, each with its
   **reason**: ``files`` (it reads or writes files), ``network`` (it talks to
-  the network), ``clipboard``, ``processes`` (it starts other programs). The
+  the network), ``clipboard``, ``processes`` (it starts other programs),
+  ``models`` (it sends text to the language models through ``em.ai``). The
   reason is a short sentence, at most 64 characters, without a final full
   stop, written for the person who will read it in the panel **Code** under
-  **Permissions, and why:**.
+  **Permissions, and why:**. A plugin that adds ``models`` in a new version
+  asks the trust again, as for any other permission. ``models`` never gives
+  the yes to a service of a third party: that yes is asked of the person, in
+  EMStudio's own window, and no code can give it (see
+  :doc:`/reference/api/em-ai`).
 - **Capabilities** say what the code does with a study: ``read-graph``,
   ``write-graph``, and the others of :doc:`envelope`. A write without its
   capability is refused at the moment it is attempted.

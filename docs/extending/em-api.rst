@@ -4,8 +4,8 @@ The ``em`` API, essentials
 ==========================
 
 *What a plugin, a script and the console use to read and write a study: the
-graph, the writes, the vocabularies, the application, and the context of a
-plugin.*
+graph, the writes, the vocabularies, the application, the language models, and
+the context of a plugin.*
 
 ``em`` is the scripting API of the Extended Matrix, part of the s3Dgraphy
 library: ``from s3dgraphy import em``. It has two halves. **The graph** —
@@ -14,14 +14,16 @@ EMStudio, in EM Tools and in a script with no application. **The
 application** — selection, views, the Space, commands — is given by the
 program that hosts the code, and answers *no application* on the command
 line. ``em.help()`` prints what is there; this page lists what a plugin needs
-most. The version of the API is ``em.API_VERSION`` (``1.2.0`` in EMStudio
-1.6), which ``em_api_min`` in the envelope is read against.
+most. The version of the API is ``em.API_VERSION`` (``1.3.0`` in EMStudio
+|version|), which ``em_api_min`` in the envelope is read against.
 
 .. seealso::
 
-   The complete reference of ``em``, generated from the code — every module,
-   class and function, the types of the graph, the slots and the commands of
-   EMStudio — is on its own site: `EMStudio Python API
+   The reference of EM Python in EMStudio, generated from the code of this
+   version — ``em``, ``em.write``, ``em.app``, ``em.ai`` — is in
+   :doc:`/reference/api/index`, with the REST routes of the bridge. The
+   complete reference of every module of ``em`` is on its own site: `EMStudio
+   Python API
    <https://docs.extendedmatrix.org/projects/emstudio-python-api/en/latest/>`__.
 
 The graph
@@ -112,15 +114,30 @@ The application
 ``em.app.space.frame(ids)``, ``em.app.space.pick(prompt, primitive)``,
 ``em.app.commands.run(command_id, **slots)``. ``em.app.available`` is
 ``False`` with no application. ``em.host.current().language()`` is the
-language of the interface.
+language of the interface. EMStudio gives more: the layers and the epoch of
+the Space, its sidebar and toolbar, the Matrix and the Narrative, the
+workspaces and the windows (see :doc:`/reference/api/em-app`).
+
+Language models
+---------------
+
+``em.ai.ask(text, role=…, json_schema=…, job=…)`` asks a language model
+through EMStudio's bridge and returns the answer with who answered and a
+receipt; ``em.ai.job(name, max_calls, max_tokens)`` opens a round with a
+ceiling; ``em.ai.models()`` and ``em.ai.sources()`` say what there is. A plugin
+that calls ``ask``, ``job`` or ``deposit`` declares the permission ``models``
+and ``em_api_min = "1.3"``. What a model answers enters the study only through
+the plugin's ``em.write``, whose act names the model and the receipt (see
+:doc:`/reference/api/em-ai`).
 
 Events
 ------
 
 ``em.on(event, fn)`` and, in a plugin, ``ctx.on(event, fn)``: ``fn(payload)``
 runs after each ``selection-changed``, ``graph-changed``,
-``document-opened``, ``document-saved``, ``document-closed`` or
-``locale-changed``.
+``document-opened``, ``document-saved``, ``document-closed``,
+``locale-changed`` or ``narrative-block-changed`` (the block of the Narrative
+the person is on).
 
 The context of a plugin
 -----------------------
@@ -179,3 +196,5 @@ See also
 
 - :doc:`/how-to/extensions/python-console`, the same API in the console.
 - :doc:`slots`, what a command receives and returns.
+- :doc:`/reference/api/index`, EM Python, ``em.app``, ``em.ai`` and the REST
+  routes of the bridge, generated from the code.

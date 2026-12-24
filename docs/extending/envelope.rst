@@ -54,7 +54,8 @@ The head
    * - ``em_api_min``, ``em_api_max``
      - ``em_api_min``
      - The versions of the extensions API the archive works with: ``"1.0"``
-       for data; ``"1.2"`` for code that stamps its files. A plugin that asks
+       for data; ``"1.2"`` for code that stamps its files; ``"1.3"`` for code
+       that asks the language models through ``em.ai``. A plugin that asks
        for a newer API than the program's is not loaded, and the window says
        why.
    * - ``type``
@@ -124,9 +125,11 @@ installed without the question of trust.
      - The paths, under the code root, of the wheels of its dependencies.
        Nothing is installed with ``pip``.
    * - ``[code.permissions]``
-     - ``files``, ``network``, ``clipboard``, ``processes``: each with the
-       reason shown before installing, at most 64 characters, no final full
-       stop.
+     - ``files``, ``network``, ``clipboard``, ``processes``, ``models``: each
+       with the reason shown before installing, at most 64 characters, no
+       final full stop. ``models`` lets the code send text to the language
+       models through ``em.ai``; a plugin that uses only ``em.ai`` needs no
+       ``network``.
    * - ``[code.descriptor]``
      - ``capabilities`` (``read-graph`` by default; ``write-graph`` to
        write in a study), ``host`` (``emstudio-side``), ``transport``
@@ -259,6 +262,12 @@ The manifest, ``profile.json``
        version of the data.
    * - ``lifecycle``
      - ``proposed``, ``stable`` or ``deprecated``.
+   * - ``scope``
+     - ``community`` (the words and measures of a community of practice) or
+       ``project`` (what one project records). Without it the validator reads
+       the scope from the content (``community`` when the package declares
+       properties, vocabularies, kinds of reading or kinds of document) and
+       warns with ``scope_missing``.
    * - ``title``, ``description``
      - Texts per language.
    * - ``languages``, ``unverified_languages``

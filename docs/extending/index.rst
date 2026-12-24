@@ -67,6 +67,9 @@ How the section is organised
   ``[data]``, ``[code]`` and ``[requires]``, and the manifest ``profile.json``.
 - :doc:`slots`: where a command appears, what it receives and what it returns.
 - :doc:`em-api`: the essential ``em`` API for a plugin.
+- :doc:`/reference/api/index`: EM Python, ``em.app``, ``em.ai`` (the language
+  models), the REST routes of the bridge and the routes of a node that
+  EMStudio calls, generated from the code of this version.
 - `EMStudio Python API <https://docs.extendedmatrix.org/projects/emstudio-python-api/en/latest/>`__: the complete
   reference of ``em``, generated from the code, on its own site.
 - :doc:`validator`: every sentence of the validator, with its code.

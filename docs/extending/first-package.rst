@@ -326,6 +326,14 @@ it: an **error** must be corrected, a **warning** is advice. Add
 ``--lang it`` to read the sentences in Italian. :doc:`validator` lists them
 all.
 
+.. note::
+
+   The manifest of the example does not declare ``scope``. The validator of
+   the s3Dgraphy release that EMStudio |version| installs answers with the
+   warning ``scope_missing`` and reads the package as ``community``. Add
+   ``"scope": "community",`` after ``"lifecycle"`` in ``profile.json`` and the
+   warning goes.
+
 10 · Install it in EMStudio
 ---------------------------
 
