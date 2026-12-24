@@ -28,7 +28,7 @@ at its top:
 Create a project
 ----------------
 
-#. Choose ``File ▸ New EM project…``.
+#. Choose ``File ▸ New project ▸ New EM project…``.
 
    .. tab-set::
       :sync-group: platform

@@ -88,8 +88,8 @@ Put the bands in order
 
 The bands of the Matrix follow the dates of their epochs. When they do not, the
 warnings of the study say **Lanes out of chronological order** and offer **Sort
-lanes by date**. The same command is in ``Edit ▸ Clean up ▸ Sort lanes by
-date``, at any time; it is one step of ``Edit ▸ Undo``. A new epoch is added from the menu of an epoch's name in the
+lanes by date**. The same command is in ``Edit ▸ Tidy the graph ▸ Sort the epochs'
+lanes by date``, at any time; it is one step of ``Edit ▸ Undo``. A new epoch is added from the menu of an epoch's name in the
 Matrix, with **New epoch above** or **New epoch below**, which propose dates
 between the two neighbours, or with **New epoch…** in the **Add** menu.
 
