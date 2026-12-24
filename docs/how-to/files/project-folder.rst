@@ -8,8 +8,11 @@ Work with a project folder
 An EM project is a folder. Its heart is the ``.em.json`` of the study, kept in
 the sub-folder ``EM``; around it sit the documents of the dossier, the 3D survey,
 the models and the GIS layers. EMStudio knows this standard arrangement, the *EM
-standard tree*, and offers four commands at the top of the File menu to work with
-it.
+standard tree*. The File menu creates a project with ``File ▸ New project ▸ New
+EM project…``, opens one with ``File ▸ Open project…``, puts an existing folder
+in order with ``File ▸ External data ▸ Arrange the project's folders by the
+standard…``, and closes it with ``File ▸ Close the project``, at the bottom of the
+menu.
 
 The standard tree
 -----------------
@@ -19,11 +22,16 @@ at its top:
 
 * ``EM``, the Extended Matrix: the ``.em.json`` and its GraphML;
 * ``EM/DosCo``, the documents of the dossier;
-* ``EM/proxies``, the 3D proxies of the units;
+* ``EM/proxies``, the 3D proxies of the units, in one sub-folder for each graph
+  code, ``EM/proxies/<code>/<unit>.glb``;
 * ``RB``, the reality-based models of the survey;
 * ``SB``, the source-based models;
 * ``RM``, the representation models;
 * ``GIS``, the external layers of the study.
+
+A graph without a code keeps its proxies directly in ``EM/proxies``. The
+folders ``RB/versions``, ``SB/versions`` and ``RM/versions``, for the versions of
+the models, are made when a version is first written.
 
 Create a project
 ----------------
@@ -56,6 +64,10 @@ one with ``File ▸ New`` and save it with ``File ▸ Save As…`` in the folder
 
 With no document open, the **Files** window offers the same command as
 **+ New project…**, under **Where to start**.
+
+The same sub-menu ``File ▸ New project`` also starts a file for a movable thing,
+**New object…**, or for several, **New collection…**: see
+:doc:`new-object-or-collection`.
 
 Open a project
 --------------
@@ -104,6 +116,10 @@ made. Its **Undo** puts the moved files back where they were; the folders made
 stay, empty. A file whose destination already exists stays where it is. A folder
 already in the standard tree has nothing to move, and a message says so.
 
+Arranging moves the files that are already inside the project. To copy into it
+the files that the study names elsewhere, use ``File ▸ External data ▸ Collect
+the files from outside…`` (see :doc:`find-missing-files`).
+
 Show the folder of the study
 ----------------------------
 
@@ -120,7 +136,7 @@ it.
 Close the project
 -----------------
 
-Choose ``File ▸ Close the project``. Every open file that lies inside the
+Choose ``File ▸ Close the project``, at the bottom of the File menu. Every open file that lies inside the
 project folder closes, together with the **Shelf** that belongs to it. If some of
 them have unsaved changes, EMStudio asks once for all of them.
 

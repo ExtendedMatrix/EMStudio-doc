@@ -20,7 +20,14 @@ Notice what is missing
 When a study opens, EMStudio checks its files. If some are not where their path
 says, a message tells how many were not found, with the button **Find missing
 files…**. As long as files are missing, the status bar shows **missing file(s)**
-beside the Log, with their number; a click on it opens the same command.
+beside the Log, with their number.
+
+The button of the message and a click on the status bar open the list of the
+missing files first. For each file it shows the path as the document writes it,
+after **written in the document:**, and the place where EMStudio looked for it,
+after **looked for at:**. **Find this file…** on a row asks
+for that one file; **Look in a folder…** starts the search described below;
+**Close** leaves the list.
 
 Paths written as ``onedrive://`` name a file inside a OneDrive folder. They are
 counted apart, as **to link**, until EMStudio knows where OneDrive is on this
@@ -106,7 +113,8 @@ study complete, so that it can be copied, archived or sent as it is:
 
 #. Choose ``File ▸ External data ▸ Collect the files from outside…``. The window **Collect resources** names
    the folder of the study and lists the files that lie outside it, in groups:
-   **In OneDrive (onedrive://)**, **Elsewhere on this computer**, **A .blend
+   **In OneDrive (named from the OneDrive folder, onedrive://…)**,
+   **Elsewhere on this computer**, **A .blend
    elsewhere** and **On a network share (smb://)**.
 #. Check the two folders at the top, **3D models in** and **Documents and images
    in**: they are where the copies go, inside the study. Each row shows its own

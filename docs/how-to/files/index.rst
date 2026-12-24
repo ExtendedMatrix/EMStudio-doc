@@ -10,6 +10,7 @@ Opening, saving and keeping the files of a study and of a project folder in orde
 
    open-save-recent
    project-folder
+   new-object-or-collection
    integrate-another-file
    find-missing-files
    clean-the-file

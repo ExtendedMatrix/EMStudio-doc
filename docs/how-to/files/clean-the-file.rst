@@ -55,6 +55,27 @@ the schemes back. The file now has unsaved changes: save it to write the clean
 file (see :doc:`open-save-recent`). If the file holds no colour scheme, a message
 says that there is nothing to clean.
 
+The names that become file names
+--------------------------------
+
+The name of a stratigraphic unit also names its files: its proxy, for example,
+is written as ``proxies/<code>/<unit>.glb``. EMStudio keeps these names fit to be
+file names by itself, without a command, when it opens a file, when it saves it
+and while you write a name in the Inspector:
+
+* a space at the beginning or at the end of a name is taken away, because it is
+  a typing error; the spaces inside a name stay;
+* each character that a file name cannot hold, ``/ \ : * ? " < > |``, becomes
+  ``_``: the unit ``30395/30389`` becomes ``30395_30389``;
+* when a unit written with a space at the end, such as ``US1 ``, stands beside
+  ``US1``, the two are one unit: the first goes into the second, with its
+  relations;
+* when the cleaned name already belongs to another unit, the name stays as it
+  is.
+
+Each change is one line in the Log, which says whether it happened at the
+opening or at the saving.
+
 What you get
 ------------
 

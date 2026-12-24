@@ -40,6 +40,13 @@ The file opens beside the files that are already open. A file ending in
 ``.graphml`` given to ``File ▸ Open…`` is read as a GraphML matrix, as described
 in :doc:`/how-to/bring-in/import-graphml`.
 
+A file can hold more than one study, each in a graph of its own. When you open
+such a file, EMStudio says so: **This file contains … studies: you will find them
+in the Multigraph panel**. The graph that was active when the file was saved
+opens in front; **Open Multigraph** brings forward the window that lists the
+graphs of the file, where a click opens each one. Why one file holds several
+studies is explained in :doc:`/explanation/one-file-many-studies`.
+
 To work on one file only, tick the box **Replace the open files** under
 ``File ▸ Open…`` and choose **Open…**. The box stays ticked until EMStudio is
 closed; on the macOS menu bar it is a check item. You choose the file first;
@@ -51,6 +58,11 @@ opened.
 ``File ▸ New`` (:kbd:`⌘N`, :kbd:`Ctrl+N`) starts an empty graph with one epoch,
 **Epoch 1**. It has no file yet: the Outliner lists it under **Graphs with no
 file** until you save it.
+
+``File ▸ What do you want to do?…`` opens the same graph from an intention, with
+the first gesture ready: the doors are described in :doc:`/reference/doors`. To
+start a file for a movable thing or a collection of them, see
+:doc:`new-object-or-collection`.
 
 Save
 ----

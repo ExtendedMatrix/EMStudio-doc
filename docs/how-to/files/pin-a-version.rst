@@ -37,14 +37,26 @@ Pin
    active graph.
 #. Choose ``File ▸ Pin version…``.
 
-EMStudio settles the version and writes the snapshot, named after the graph
-with the version number and the ending ``.pinned.em.json``, for example
-``Temple-v12.pinned.em.json``. On the desktop a save dialog asks where to write
-it; in a browser the file is downloaded. The DOI itself is minted by the Catalog
-when the study is published (**Publish…**). The file holds the whole study as it is,
-with its version, its fingerprint and the date and time of the pinning. The
-message **pinned** repeats the version and where the file went (in a browser,
-its fingerprint), and the Log keeps the same line.
+   .. tab-set::
+      :sync-group: platform
+
+      .. tab-item:: Desktop
+         :sync: desktop
+
+         A save dialog asks where to write the snapshot. The message
+         **pinned** repeats the version and the path of the file.
+
+      .. tab-item:: Web
+         :sync: web
+
+         The browser downloads the snapshot. The message **pinned** repeats
+         the version and its fingerprint.
+
+EMStudio settles the version and writes the snapshot, named after the active
+graph with the version number and the ending ``.pinned.em.json``, for example
+``Temple-v12.pinned.em.json``. The file holds the whole study as it is, with its
+version, its fingerprint and the date and time of the pinning. The Log keeps the
+same line as the message.
 
 If the study has no graph yet, a message says that there is nothing to pin.
 
@@ -56,8 +68,8 @@ the archive where your citable data lives. Do not edit it: its value is to stay
 as it was written. Continue your work in the ``.em.json`` of the study, whose
 version will advance with the next changes.
 
-The DOI is minted by the Catalog; the pinned file is the stable thing it points
-at.
+The DOI itself is minted by the Catalog when the study is published
+(**Publish…**); the pinned file is the stable thing it points at.
 
 What you get
 ------------
