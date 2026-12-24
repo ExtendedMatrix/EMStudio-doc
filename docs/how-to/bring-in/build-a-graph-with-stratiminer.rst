@@ -18,7 +18,14 @@ Before you start
 ----------------
 
 StratiMiner needs no open graph. To draft the table with AI, an AI provider and
-its key must be set in ``Settings ▸ Advanced`` (see :doc:`/reference/settings`).
+its key must be set in ``Settings… ▸ Advanced``, under **AI provider** (see
+:doc:`/reference/settings`).
+
+StratiMiner uses the provider chosen there, not the model. The model chosen in
+**Model (empty = the provider's default)** or in the list **Models offered**
+writes the narrative drafts; for the extraction, EMStudio's service asks the
+provider for its model for that harder task. When the provider is a StratiGraph node, the node chooses the model
+by its role.
 
 Open StratiMiner
 ----------------
@@ -66,6 +73,15 @@ Draft the table with AI
      AI model and writes the workbook. It reads text files, and PDFs that carry a
      text layer; it always lists the files it could not read, and why. A scanned
      PDF without text is reported as such.
+
+     When the provider is a StratiGraph node and the node would answer with a
+     service that leaves its ecosystem, EMStudio first asks **Send to a third
+     party's service?**. The window names the service and where it runs, and
+     says whether material of the study is under embargo and who deposited it.
+     **Cancel** is the default, and nothing is sent; **Send** gives your yes and
+     the extraction starts. The yes holds until the session closes, only for
+     that node, that service and that study, and it is asked again if the
+     material under embargo changes.
    - **Copy prompt for Cowork**: the prompt is copied, to be run in a
      Cowork session that can read the folder. This is the way for scans and for
      every file the first way reports as unread. When the browser refuses the
@@ -102,8 +118,12 @@ Turn the table into a graph
    as its source, read as **None: an EM table**, with **A new graph** and
    **Written into the graph** chosen. A line at the top says that the rows are
    **StratiMiner's proposals**.
-#. Press **Apply** (see :doc:`read-a-table-through-a-mapping` for the other
-   choices of that window).
+#. Press **Apply**.
+
+This **Mapping editor** reads the table as it is, with no mapping. It is a
+different window from the editor of a mapping file, ``File ▸ Import ▸ Mapping
+editor…``, which writes the mapping a table is read through (see
+:doc:`edit-a-mapping-file`).
 
 What you get
 ------------
@@ -120,7 +140,9 @@ corrected table.
 See also
 --------
 
-- :doc:`read-a-table-through-a-mapping`, for the Mapping editor.
+- :doc:`read-a-table-through-a-mapping`, to bring in a table that is not an
+  ``em_data.xlsx``, through a mapping.
+- :doc:`edit-a-mapping-file`, to write or correct a mapping.
 - :doc:`/how-to/stratigraphy/check-the-chronology`, to check the epochs of the
   new graph.
 - :doc:`/how-to/narrative/ai-drafts`, for the other use of AI in EMStudio.

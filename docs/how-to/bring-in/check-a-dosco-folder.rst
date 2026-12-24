@@ -79,6 +79,7 @@ See also
 
 - :doc:`porta-dentro`, to bring files in as documents, with their epoch and
   their role.
+- :doc:`import-a-source-list`, to create the documents from a spreadsheet.
 - :doc:`/how-to/sources/documents-and-media`, to read and describe the documents.
 - :doc:`/how-to/files/find-missing-files`, when the graph cites files that have
   moved.

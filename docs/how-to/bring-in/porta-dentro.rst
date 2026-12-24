@@ -20,15 +20,33 @@ one EMStudio answers **Open a document first**. A study file (an ``.em.json`` or
 a GraphML) never goes through this window: it opens as a graph (see
 :doc:`import-graphml`).
 
+A list of the sources in a spreadsheet does not go through this window either.
+An ``.xlsx`` file dropped on a window of an open graph, other than the
+**3D scene**, is read as a list of the sources, with its own preview (see
+:doc:`import-a-source-list`).
+
 Choose a door
 -------------
 
-The same window opens from five places.
+The same window opens from six places.
 
 ``File ▸ Bring in…``
-   Asks what comes in: **Files…**, **A folder…** or **A folder read as
-   DosCo…**. With **Files…** and **Choose…** it asks for the files, then opens
-   the window. The last choice is remembered.
+   A first window, **Bring in**, asks **What comes into the study?** and offers
+   four choices:
+
+   - **Files…**: the files of a document, through the window described on this
+     page;
+   - **A folder…**: a folder read by an extension that reads folders, such as a
+     stack of geophysical slices (see :doc:`bring-in-a-geophysical-stack`), or
+     read as DosCo when no extension reads it;
+   - **A folder read as DosCo…**: each file named with an EM id becomes the
+     document of that id (see :doc:`check-a-dosco-folder`);
+   - **A folder of unstructured sources, with StratiMiner…**: a folder of
+     diaries and reports becomes a new graph, through a table you check (see
+     :doc:`build-a-graph-with-stratiminer`). This choice needs no open graph.
+
+   Choose one and press **Choose…**, or double-click it. With **Files…** EMStudio
+   asks for the files, then opens the window. The last choice is remembered.
 
    .. tab-set::
       :sync-group: platform
@@ -69,6 +87,16 @@ The **Files** window in **Bucket** mode
    address; the window marks each of them **in the bucket: it stays there, the
    graph cites its address**.
 
+The first gesture of a door
+   On the screen of the doors, *What do you have already?* lists the materials
+   a study starts from. **Drawings**, **Photos**, **3D survey**, **Remote
+   sensing**, **GIS** and **CAD** all start with bringing files in: when the
+   first of the materials ticked is one of them, the card **First gesture**
+   proposes it, for example **Bring in the photos as documents**, and **Do it**
+   asks for the files and opens the window. The materials of a community
+   profile, such as **Geophysics**, start in the same way once the profile is
+   installed. The screen is described in :doc:`/reference/doors`.
+
 Fill the window
 ---------------
 
@@ -98,6 +126,13 @@ Fill the window
    titled with its name, **declares no CRS: CRS + shift**, asks for the
    coordinate system and the X, Y, Z shift. EMStudio proposes those of the
    study's georeferencing; correct them if the file was drawn in another frame.
+#. For GIS layers, **Survey that produced it:** names the survey that made the
+   sheets, for example ``Topographic survey 2024``: the layer is recorded as
+   the output of that acquisition. Leave it empty to record no survey. With the
+   experimental functions turned on (``Settings… ▸ Advanced`` ▸ **Experimental
+   functions**), the window also says the site the layer hangs from, or offers
+   **Make the site (experimental):** with the name of the site when the graph
+   has none yet.
 #. Under **Document:** (or **Document of the 3 files:**), choose where the
    files go. **New document D.14** (the first free number of the study) creates
    a document: write what it is in the field beside the list, for example
