@@ -71,6 +71,9 @@ with the other graphs. On the right, the **Outliner** stands above the
 
 The steps of the setup are in :doc:`/how-to/study/set-up-the-study`.
 
+.. image:: /_static/screens/workspaces/study-setup.jpg
+   :alt: The Study setup workspace on Templu Mare: the Study window on the left with the green line on the study born with the file, the Paradata graph in the centre, the Outliner above the Inspector on the right.
+
 Stratigraphy
 ~~~~~~~~~~~~
 
@@ -80,6 +83,9 @@ takes the left and the centre, with a **Tabular** window under it on the sheet
 third of the height for the tree and the rest for the fields of the selection.
 The warnings about the sequence are in the status bar (the ⚠ sign) and in the
 **Warnings** sheet of the Tabular window.
+
+.. image:: /_static/screens/workspaces/stratigraphy.jpg
+   :alt: The Stratigraphy workspace with SU001 selected: the Matrix on the left and in the centre, the Tabular window on the sheet Units under it, the Outliner above the Inspector on the right.
 
 Sources
 ~~~~~~~
@@ -140,6 +146,9 @@ models of an epoch and the proxies of its units. Under both runs the
 is missing. On the right, the **Outliner**, synchronised with the 3D view,
 stands above the **Inspector**. A unit picked in the scene is the unit of every
 window.
+
+.. image:: /_static/screens/workspaces/space.jpg
+   :alt: The Space workspace: the Matrix on the left, the 3D scene in the centre with the survey of 2015 and the proxies of the epoch, the Tabular window on the sheet Models and proxies under both, the Outliner above the Inspector on the right.
 
 Sheets
 ~~~~~~

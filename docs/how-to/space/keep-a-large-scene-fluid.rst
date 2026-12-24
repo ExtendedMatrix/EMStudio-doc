@@ -33,7 +33,9 @@ the tables and the menus do not wait for it. This function is experimental.
 
 #. Open ``Settings… ▸ Viewers``.
 
-   .. TODO screenshot dialogs/settings-viewers-big3d.png: Settings ▸ Viewers, section Big 3D assets, with Draw the Space in a thread of its own (experimental) ticked and the line on what this browser can do under it
+   .. image:: /_static/screens/dialogs/settings-viewers-big3d.png
+      :alt: Settings, Viewers, Big 3D assets: Draw the Space in a thread of its own (experimental) ticked, and the line under it on what this browser can do.
+
 #. In **Big 3D assets**, tick **Draw the Space in a thread of its own
    (experimental)**. The line under it says what this browser can do: **This
    browser can**, with the graphics card that drew the Space last time; that it

@@ -112,7 +112,8 @@ A property is named with a term of the qualia vocabulary. As soon as a
 **Property** is born, linked to SU004 for example, the dialog **Property — pick
 a vocabulary term** opens beside it.
 
-.. TODO screenshot dialogs/pick-vocabulary-term.png: the dialog Property — pick a vocabulary term on a property of USD5, with the heading Expected for USD, Existence marked expected at the top, and the box under the list
+.. image:: /_static/screens/dialogs/pick-vocabulary-term.png
+   :alt: The dialog of the properties opened on USD005: the search field, the heading Expected for USD with Existence marked expected at the top, then the physical and material qualia, and the box under the list.
 
 #. Read the list: the terms are grouped by category and subcategory. Hold the
    pointer on a term, and the box under the list says why the term exists, an

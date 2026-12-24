@@ -93,7 +93,9 @@ Read the list
    says the mapping the list was read with and the sheets read, each with its
    role; a sheet without the headers of a list of the sources is named as
    skipped.
-   .. TODO screenshot dialogs/source-list.png: the window Import the list of the sources with the counts, the section Already there and different open and one take the sheet's ticked
+
+   .. image:: /_static/screens/dialogs/source-list.png
+      :alt: The window Import the list of the sources on a list made from Templu Mare's documents: the counts, the section Already there and different open with D.08 and D.11, the first take the sheet's ticked, then the new documents and those already there and equal.
 
 #. Read the counts: how many documents are **new**, how many are **already
    there and equal**, how many are **already there and different**, with the

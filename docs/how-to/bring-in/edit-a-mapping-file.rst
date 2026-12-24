@@ -36,7 +36,8 @@ window of its own, which you can move, resize and enlarge to fill the page. The
 same window opens from **Open in the mapping editor** in the **Import with a
 mapping** window, already filled with the mapping and the file being imported.
 
-.. TODO screenshot windows/mapping-editor.png: the mapping editor of the Import menu with a pyArchInit mapping open, the fields on the left, the arrivals on the right, the connectors between them, the Relations band and the Selected entry panel
+.. image:: /_static/screens/windows/mapping-editor.jpg
+   :alt: The Mapping editor with the pyArchInit mapping open on the example table: the counts of the connectors at the top, the fields of the source on the left, the arrivals on the right, the connectors between them, the Selected entry panel with the label of the units, and the coverage of the example at the foot.
 
 1 · Open a mapping or start one
 -------------------------------

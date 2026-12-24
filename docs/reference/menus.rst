@@ -35,12 +35,12 @@ serves: in the header of the window it works on, in ``File ▸ Bring in…``, in
    .. grid-item::
 
       .. image:: /_static/screens/menus/window.png
-         :alt: The Window menu open: Workspaces, Scripting workspace, Python console, Detach the active window, Bring back the detached windows, Maximise the area, Area headers.
+         :alt: The Window menu open: Workspaces, Inspect, Scripting workspace, Python console, Detach the active window, Bring back the detached windows, Maximise the area, Area headers.
 
    .. grid-item::
 
       .. image:: /_static/screens/menus/help.png
-         :alt: The Help menu open.
+         :alt: The Help menu open: Workspaces, Shortcuts, EM legend, Python API reference, Open a training path, About EMStudio, Settings.
 
 The commands of a single window are elsewhere: in the window's own header, in the
 menu that opens with a right click on the window, and in the menu

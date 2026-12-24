@@ -40,7 +40,8 @@ Open the window
 Choose ``File ▸ Import ▸ Table with a mapping…``. The **Import with a mapping**
 window opens over the workspace.
 
-.. TODO screenshot dialogs/import-with-a-mapping.png: the Import with a mapping window with a pyArchInit database chosen, the proposed mapping with its coverage, Where it goes, Site code and the summary
+.. image:: /_static/screens/dialogs/import-with-a-mapping.png
+   :alt: The Import with a mapping window with a pyArchInit database chosen and its table us_table: the proposed mapping with its version, Where it goes, the Site code with the labels it makes, the summary of the rows and fields covered, and Open in the mapping editor.
 
 1 · Choose the file
 -------------------

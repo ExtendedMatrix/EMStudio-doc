@@ -35,7 +35,8 @@ Open the Study setup workspace
      a code. Press **Make the study be born**: the study is created, with the
      graph's title and code if it has them, as one step of ``Edit ▸ Undo``.
 
-.. TODO screenshot workspaces/study-setup.png: the Study setup workspace on Templu Mare, the Study window with the green line «The study was born with this file:», the Paradata graph in the centre, the Outliner above the Inspector.
+.. image:: /_static/screens/workspaces/study-setup.jpg
+   :alt: The Study setup workspace on Templu Mare: the Study window on the left with the green line «The study was born with this file:», the Paradata graph in the centre, the Outliner above the Inspector on the right.
 
 The search field in the head of the window finds a section or a field by its
 name, its value or its explanation; the triangle in front of each heading folds

@@ -134,7 +134,8 @@ Look after the versions of one model
 Read the family of a model
 --------------------------
 
-.. TODO screenshot inspector/versions-family.png: the Inspector section Versions of a Templu Mare model, the line Master with «proposed» and Confirm as master, the density line, the Versions with Mark as print on a geometry without colour.
+.. image:: /_static/screens/inspector/versions-family.png
+   :alt: The Inspector of a model of Templu Mare, the section of its versions: the line Master with «proposed» and Confirm as master, the density line, then the versions with their levels, uses and polygons.
 
 Select a model, or a container, and open the section **Versions** of the
 **Inspector**. Its head reads the *family* of the model from its resource: the

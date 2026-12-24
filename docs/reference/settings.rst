@@ -131,7 +131,7 @@ Viewers
    **Heriverse app** under it. The **Scene** line shows the address that results.
 
 .. image:: /_static/screens/settings/viewers.png
-   :alt: Settings, the Viewers tab: the ATON server, the Heriverse app and the thresholds of big 3D assets.
+   :alt: Settings, the Viewers tab: 3D viewer (ATON) with the ATON server and the Heriverse app, then Big 3D assets with the thresholds, the hardware profile and the memory ceiling of the tilesets.
 
 Big 3D assets
    The limits of EMStudio's own 3D viewer. A whole file or point cloud over the
@@ -191,7 +191,7 @@ Advanced
 --------
 
 .. image:: /_static/screens/settings/advanced.png
-   :alt: Settings, the Advanced tab: the AI provider, the developer option and the experimental functions.
+   :alt: Settings, the Advanced tab: the AI provider with Claude chosen, its model, the list of the models offered and the API key, then the developer option and the beginning of Functions with a switch of their own.
 
 AI provider
    Who writes the narrative drafts; the same provider serves the other

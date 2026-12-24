@@ -104,7 +104,8 @@ Hovering a pill shows its language, its state, its method and its translator;
 a click opens it again in **Facing text**, where **Save changes** keeps a
 correction.
 
-.. TODO screenshot narrative/facing-text.png: The window Facing text on D.04: the Latin original on the left, the English translation on the right, the Method by hand · from an edition · AI with AI chosen, the box ask for a review ticked and greyed, the Translator line and the buttons Close and Add the translation.
+.. image:: /_static/screens/narrative/facing-text.png
+   :alt: The window Facing text on D.11: the Italian original on the left, the English translation on the right, the Method AI chosen, the box ask for a review ticked and greyed, the Translator line, and the buttons Close and Add the translation.
 
 The same window opens from other places:
 
@@ -156,7 +157,8 @@ verification is a signature, which stays in the graph and leaves with it. The
 by** followed by the name and the date, or **Waits for a person:** followed by
 the reason.
 
-.. TODO screenshot narrative/warnings-to-do.png: The Warnings sheet of the Tabular window with the tabs To do · 2 to verify and Verified · 0, the rows of an AI translation and of a review asked, each with Facing text and Verify.
+.. image:: /_static/screens/narrative/warnings-to-do.png
+   :alt: The Warnings sheet of the Tabular window, magnified, on the tab To do: the row of D.11 says that its English translation was made with AI and is to verify, with the buttons Verify and Facing text.
 
 Realign a translation with the original
 ---------------------------------------

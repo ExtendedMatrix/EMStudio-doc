@@ -22,6 +22,9 @@ Each card says:
   window: Matrix (the units), Graph (all the nodes), HDT (the heritage entity
   and its digital twin).
 
+.. image:: /_static/screens/windows/inspect.jpg
+   :alt: The panel Inspect with the card of Templu Mare: its families of nodes, each with its glyph and how many, the bars of the facets Matrix, Graph and HDT, and under it Candidates for main object.
+
 Under the cards, **Candidates for main object**: the heritage entities the
 graphs propose as the object of the study. A click on a candidate's name shows
 it in the graph. A candidate becomes the object only when you press

@@ -33,7 +33,8 @@ button is in the tab **My space** of the chip's panel. The panel **Publish to
 the node** opens under the button, in three parts. **✕** or **Cancel** closes
 it.
 
-.. TODO screenshot menus/publish-flow.png: the panel Publish to the node with its three parts, What, Who signs and where (the rooms of the node), Licence and embargo, and the buttons Publish and Cancel.
+.. image:: /_static/screens/menus/publish-flow.png
+   :alt: The panel Publish to the node with its three parts: What, Who signs and where, with the request to sign in on the node, and Licence and embargo; the buttons Publish and Cancel.
 
 What
 ^^^^

@@ -43,7 +43,7 @@ ways to begin: **What do you want to do?…**, **Open an em.json**, **Import
 GraphML**, or **First unit**.
 
 .. image:: /_static/screens/workspaces/stratigraphy.jpg
-   :alt: EMStudio with Templu Mare open in the Stratigraphy workspace: the Outliner on the left, the Graph window in Matrix mode in the middle with SU001 selected, the Inspector on the right.
+   :alt: EMStudio with Templu Mare open in the Stratigraphy workspace: the Graph window in Matrix mode on the left and in the middle with SU001 selected, the Tabular window on the sheet Units under it, the Outliner above the Inspector on the right.
 
 #. Choose **Open an em.json**, or ``File ▸ Open…`` (:kbd:`⌘O` on the Mac,
    :kbd:`Ctrl+O` elsewhere).

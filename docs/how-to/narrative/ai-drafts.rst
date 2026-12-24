@@ -94,7 +94,8 @@ The key never enters the ``.em.json`` and cannot be read back from the window:
 you can replace it or remove it with **Remove**. The provider and the model are
 described in :doc:`/reference/settings`.
 
-.. TODO screenshot settings/ai-provider-node.png: Settings ▸ Advanced ▸ AI provider with StratiGraph node (by role), the list Models offered open on Roles of the node and Models, the line on sovereignty under it.
+.. image:: /_static/screens/settings/ai-provider-node.png
+   :alt: Settings, Advanced, AI provider with StratiGraph node (by role) chosen: the list Models offered drawn open, with each task asking its own role, the roles of the node and two models of an example node, and the lines under it on the models found and on sovereignty.
 
 Before the request leaves
 -------------------------

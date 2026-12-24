@@ -28,8 +28,6 @@ Say who signs
 An author can be declared offline: nobody has to confirm it for you to start
 working and saving.
 
-.. TODO screenshot menus/who.png: the chip's panel after UI3, on the tab Me (tabs Me, Where I work, My space with their dots; section Author with Say who signs…, then Node and account); the file in place predates UI3.
-
 .. image:: /_static/screens/menus/who.png
    :alt: The chip's panel with its three tabs, Me, Where I work and My space; the tab Me shows the section Author with the button Say who signs…, and below it the section Node and account.
 

@@ -48,7 +48,8 @@ From the start screen:
 A door of the start screen that has a path of its own also offers
 **Training path for «…»** with the name of the door.
 
-.. TODO screenshot training/training-paths.png: the window Training paths, In the app on the left with one path and its progress, the Catalogue of the training paths on the right with Download and open.
+.. image:: /_static/screens/training/training-paths.png
+   :alt: The window Training paths: In the app on the left with one path and its progress, and the buttons From a file and From an address; the Catalogue of the training paths on the right with Download and open.
 
 EMStudio reads the package and opens the first lesson not yet completed on this
 computer.
@@ -61,7 +62,8 @@ the list of graphs its name is followed by **trial study**. The panel **Training
 the window, with the title of the path. The lesson may arrange the windows it
 needs; your own arrangement comes back when the path closes.
 
-.. TODO screenshot training/lesson-panel.png: a lesson open in the trial study, the Training panel on the right with Lesson 1 of 4, Step 1 of 2, the task, the figure and Hand in, the place to begin glowing on the canvas.
+.. image:: /_static/screens/training/lesson-panel.jpg
+   :alt: A lesson open in the trial study: the Matrix with the lanes of the lesson, the place to begin glowing, and the Training panel on the right with Lesson 1 of 4, Step 1 of 3, the task, its figure and the explanation.
 
 #. Read where you are: **Lesson 1 of 4** with the lesson's title, and a dot for
    each of its steps. Then **Step 1 of 2** and the kind of step: **Gesture**,
