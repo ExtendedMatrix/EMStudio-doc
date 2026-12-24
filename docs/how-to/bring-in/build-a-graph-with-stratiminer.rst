@@ -146,3 +146,5 @@ See also
 - :doc:`/how-to/stratigraphy/check-the-chronology`, to check the epochs of the
   new graph.
 - :doc:`/how-to/narrative/ai-drafts`, for the other use of AI in EMStudio.
+- :doc:`/how-to/rooms/third-party-ai-consent`, for the question EMStudio asks
+  before the text leaves for a third party's service.

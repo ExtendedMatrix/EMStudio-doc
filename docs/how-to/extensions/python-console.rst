@@ -29,7 +29,8 @@ Open the console
    under the active window, or the one this workspace already has comes
    forward. It is a type of window like the others: any area of any workspace
    can become a console from the window type menu of its header, and the
-   **Scripting** workspace has one ready, under the **Script Editor**.
+   **Scripting** workspace has one ready, under the **Script Editor**:
+   ``Window ▸ Scripting workspace`` brings that workspace to the front.
 #. Its head says **Python · em on «…»** with the name of the open study, and
    **beta**. The first line reminds you that ``em`` is imported, that
    ``g`` is ``em.graph``, the graph shown, and that ``sel`` is the selection.
@@ -133,13 +134,6 @@ the history belongs to this computer. :kbd:`Ctrl+R` searches it; :kbd:`Enter`
 takes the line found and :kbd:`Esc` goes back. **Clear** (:kbd:`Ctrl+L`) empties
 the console's lines and keeps the history.
 
-What you get
-------------
-
-Python on the study, with the safety of the rest of EMStudio: every change one
-step of undo, a line in the Log, and an act that records the code that made it,
-so that a script's work can be read and checked like any other.
-
 Write a script
 --------------
 
@@ -156,9 +150,64 @@ folder keeps its scripts in the browser.
   proof: what it would write, nothing applied.
 - **Templates** offers examples from the Python API reference to start from.
 
+Like the console, the Script Editor is marked **beta**.
+
+Ask a language model from a script
+----------------------------------
+
+A script, in the console or in the Script Editor, can ask a language model
+through ``em.ai``, a part of the same ``em`` library. The script has no key and
+no client of its own: EMStudio makes the call, with the provider chosen in
+``Settings… ▸ Advanced``, section **AI provider**, or with the models of the
+StratiGraph node you work with. What a model answers is text in the script; it
+reaches the graph only through an ``em.write`` of the script, one step of undo
+whose act names the model and where it ran. Inside a room, what a model writes
+stays a proposal until a person accepts it. ``em.help()`` and the Python API
+reference list what ``em.ai`` offers; the pages for whoever writes extensions
+are in :doc:`/extending/index`.
+
+When the model the script asks for is a third party's service, reached through
+the node, EMStudio asks you first. The window
+**Send to a third party's service?** names the service, where it runs, the
+node it is asked through and the material of the study still under embargo,
+with **Send** and **Cancel**; **Cancel** is the button already chosen. Nothing
+is sent before your answer, and no script can give it in your place.
+
+#. The first time, the script stops with the node's sentence and the window
+   opens.
+#. Press **Send**. A message says
+   **Yes given for this session: run the script or the command again**: the
+   script does not start again by itself, because it may already have done
+   part of its work.
+#. Run the script again. The call leaves, and your yes is recorded with it.
+
+Your yes holds until this session closes, only for that node, that service and
+that study, and it is asked again if the material under embargo changes.
+**Cancel** sends nothing. With a provider on this computer, or one reached with
+your own key, nothing is asked: the console prints the provider's warning once,
+before the first call of the session. See
+:doc:`/how-to/rooms/third-party-ai-consent` for the same question asked by the
+other AI actions of EMStudio.
+
+A plugin that asks a model declares the permission **models** (see
+:doc:`install-packages-and-plugins`); your own code, in the console and in the
+Script Editor, needs no permission.
+
+What you get
+------------
+
+Python on the study, with the safety of the rest of EMStudio: every change one
+step of undo, a line in the Log, and an act that records the code that made it,
+so that a script's work can be read and checked like any other.
+
+
 See also
 --------
 
 - :doc:`install-packages-and-plugins`, for the plugins, and the development
   folder for a plugin you are writing.
 - :doc:`/how-to/sources/declare-provenance`, to read the chain of an act.
+- :doc:`/how-to/rooms/third-party-ai-consent`, for the yes to a third party's
+  service.
+- :doc:`/extending/em-api`, for the ``em`` library seen by whoever writes
+  extensions.

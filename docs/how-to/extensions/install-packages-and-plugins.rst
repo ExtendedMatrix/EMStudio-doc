@@ -20,6 +20,14 @@ are installed on the computer, not in a study, and EM Tools in Blender uses the
 same ones. A study declares the community packages it uses, as it declares its
 vocabularies.
 
+A package also says whose it is: the profile of a **community**, shared by a
+whole discipline, or the profile of a **project**, agreed by one project or one
+partner for its own work. Both install and work in the same way. The profiles
+of communities also appear on the start screen, under
+**Other communities (installed profiles)**, where each opens the door
+**I bring in data** with that community's materials already ticked (see
+:doc:`/reference/doors`).
+
 The extensions are not the **Third-party tools**, the page below them in the
 Settings: those are programs made by others that EMStudio calls to prepare 3D
 models (gltfpack, Obj2Tiles, Blender…), and they add no vocabulary and no
@@ -132,7 +140,9 @@ The left half of an opened row says what the extension carries, part by part.
   step that is missing, *from extendedmatrix, signed ✓ · one step missing: a
   review of its code*; a code from disk, or from an unsigned repository, says
   **not verified** (see :doc:`repositories-signatures-updates`).
-- **Asks to**: each permission, with the reason the plugin gives.
+- **Asks to**: each permission, with what it lets the plugin do and the reason
+  the plugin gives, for example *models (may send text to the language
+  models)*.
 
 A ● marks a part on this computer, a ○ a part that is not.
 
@@ -212,11 +222,14 @@ Install from disk
    points, combiners, sheets, colour schemes. It ends with
    **No code: read by every tool**.
 #. The panel **Code**, for a plugin, is marked **NOT VERIFIED, from disk**. It
-   lists **Permissions, and why:** (each permission with the reason the plugin
-   gives), **It can:** (for example *read the graph*, *write the graph*),
+   lists **Permissions, and why:** (each permission, what it lets the plugin
+   do, and the reason the plugin gives), **It can:** (for example *read the graph*, *write the graph*),
    **It appears in:** (for example *File ▸ Import*,
    *the context menu of a node*), and the sentence
    **A Python plugin has your user's powers on this machine.**
+   A plugin that asks a language model declares the permission **models**,
+   *may send text to the language models*; without it, its calls to a model
+   are refused.
 #. Answer with one of the buttons:
 
    - **Install everything**: the data and the code, for a mixed package;
@@ -337,10 +350,10 @@ saved on this computer (its own settings and state).
 Load a plugin you are writing
 -----------------------------
 
-With the experimental functions on (``Settings… ▸ Advanced``,
-**Experimental functions**), the page ends with the row
-**Development folder**, marked **beta**. Open it, type or choose a folder of
-this computer and press **Use**: the plugins in its sub-folders load where they
+In the desktop application the page ends with the row
+**Development folder**, marked **beta**: it is there for everyone, with no
+switch to turn on. Open it, type a folder of this computer and press **Use**,
+or press **Choose…** to pick it: the plugins in its sub-folders load where they
 are, without installing and without the trust question, marked
 **development, not verified**. After changing a plugin's files, press **Reload**
 on its line. **Clear** forgets the folder.

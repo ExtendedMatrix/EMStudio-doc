@@ -12,7 +12,7 @@ EMStudio, and Blender can model a proxy for a unit on request. The em.json stays
 the reference of the study; the live link is a convenience between two programs
 on the same computer, or on the same network.
 
-In the section **Where you work** of the chip's menu (the chip at the top right
+In the tab **Where I work** of the chip's menu (the chip at the top right
 of the window) this way of working is called **With an app**.
 The older versions called it *Sidecar*.
 
@@ -33,7 +33,7 @@ Connect EMStudio to Blender
 
 #. Click the label at the left of the status bar, or press :kbd:`⇧⌘L`
    (:kbd:`Ctrl+Shift+L` on Windows and Linux). The chip's menu opens at the
-   section **Where you work**.
+   tab **Where I work**.
 #. Under **Mode**, choose **With an app**.
 #. Under **Synchronised apps**, the line of Blender says **connected**. If it
    says **waiting for it**, EMStudio has not found Blender yet: it asks again
@@ -61,10 +61,12 @@ Work with the two programs
   Space: Blender selects its proxy. Select an object in Blender: EMStudio selects
   its node, and **Zoom to selection** frames it when that switch is on. Several
   objects selected in Blender arrive as a multiple selection.
-- **What arrives from Blender.** When the mode is **With an app**, the section
-  **Where you work** shows **What you accept from Blender**, with three choices:
-  **Everything** (the selection and the changes to the graph, the default),
-  **Selection only**, and **Nothing**. What you choose applies to this window;
+- **What arrives from Blender.** When the mode is **With an app**, the tab
+  **Where I work** shows **What you accept from Blender**, with three buttons:
+  **everything** (the selection and the changes to the graph, the default),
+  **selection** (Blender's selection, not its changes to the graph) and
+  **nothing**. Their tooltips call them **Everything**, **Selection only** and
+  **Nothing**. What you choose applies to this window;
   what EMStudio sends always leaves, and Blender decides what it takes.
 - **A proxy modelled in Blender.** Select a unit. In the **Inspector**, section
   **Proxy**, press **Model the proxy in Blender**. Blender makes a box at its 3D
@@ -175,7 +177,7 @@ are described in :doc:`compose-a-blend`.
 Stop working live
 -----------------
 
-In the section **Where you work** of the chip's menu, under **Mode**, choose
+In the tab **Where I work** of the chip's menu, under **Mode**, choose
 **On this computer**.
 EMStudio stops waiting for Blender, or closes the link, and the graph that came
 from Blender leaves the list: it belongs to Blender. The file you had open stays
