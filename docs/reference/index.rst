@@ -22,6 +22,7 @@ generated from the code: the `EMStudio Python API
    windows
    study-window
    inspect
+   doors
    menus
    settings
    inspector

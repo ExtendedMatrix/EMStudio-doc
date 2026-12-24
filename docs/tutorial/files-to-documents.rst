@@ -22,7 +22,7 @@ scan.
 Bring the files in
 ------------------
 
-#. Choose ``File ▸ Bring in…``. The window **Bring in** asks *What comes into
+#. Choose ``File ▸ Bring in…``. The window **Bring in…** asks *What comes into
    the study?*: choose **Files…** and press **Choose…**.
 
    .. tab-set::
@@ -44,7 +44,7 @@ Bring the files in
    says what the file is (a picture, a 3D model, a tileset, a drawing, a GIS
    layer) and what it becomes in the study: a picture is **a file of the
    document**, a model can be the representation of the place in an epoch.
-#. Under **Document**, leave **New document** selected and write what the
+#. Under **Document:**, leave **New document** selected and write what the
    document is in the field beside it, for example ``Photographs of the
    north wall``. To add the files to a document the study already has, choose it
    in the list instead.
@@ -87,5 +87,8 @@ What next
 
 The how-to guides of :doc:`/how-to/bring-in/index` cover the other ways material
 enters a study: a GraphML matrix, a table read through a mapping, a folder of
-sources read by StratiMiner. :doc:`/how-to/sources/declare-provenance` explains
+sources read by StratiMiner. A list of the sources kept in a spreadsheet comes
+in with ``File ▸ Import ▸ Source list…``: a preview says which documents are
+new, which are already in the study and which differ, before anything is
+written. :doc:`/how-to/sources/declare-provenance` explains
 how to say where each file comes from.

@@ -33,6 +33,11 @@ stratigraphic unit observed in the field; the other shapes are the virtual units
 of a reconstruction and the special finds. ``Help ▸ EM legend`` lists every shape
 and every kind of line, and :doc:`/reference/em-legend` describes them.
 
+The matrix is drawn in black and white, because the shape of a unit already
+says how certain its existence is. The button **Certainty colours** in the
+header of the matrix adds the colours of that certainty; a second click goes
+back to black and white.
+
 #. Click a unit. The **Inspector** on the right shows its name, its description,
    its epoch and its relations.
 #. Press :kbd:`/` and type the name of a unit, for example ``SU004``: the

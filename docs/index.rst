@@ -18,9 +18,10 @@ the other tools of the framework, works live with
 prepares the studies that a StratiGraph node keeps and
 `Heriverse <https://extendedmatrix.org/tools/heriverse/>`_ shows.
 
-The work is organised in seven workspaces, each answering one question about the
+The work is organised in eight workspaces, each answering one question about the
 study:
 
+- **Study setup**: what am I studying, of which heritage, from which sources?
 - **Stratigraphy**: what is there, in what order, and does it hold?
 - **Sources**: where does this datum come from?
 - **Archive**: which files do I have, and what became a document?
@@ -28,6 +29,15 @@ study:
 - **Space**: where is it, and what shape does it have in each epoch?
 - **Sheets**: what does the recording sheet say of this unit?
 - **Scripting**: what can a script do with this graph?
+
+Before the workspaces comes an intention. At the start EMStudio asks **What do
+you want to do today?** and offers seven doors, from *I document my excavation*
+to *Inspect a graph*: each opens the study in the workspace that suits it, with
+the first gesture ready (see :doc:`reference/doors`). The **Study** window
+describes the whole study, its question, its heritage and its authors, and the
+panel **Inspect** tells what a graph holds before you decide what to do with it.
+``Help ▸ Open a training path…`` opens a training path: its lessons open one by
+one in a trial study, apart from your projects.
 
 EMStudio runs as a desktop application on macOS, Windows and Linux, and as a web
 page served by a StratiGraph node. This manual describes both: where a step
@@ -56,8 +66,8 @@ New to EMStudio?
 ----------------
 
 Start with the :ref:`tutorial`: get EMStudio for the desktop or open it on the
-web, walk through the seven workspaces on the study of Templu Mare, make a first
-study, and bring your first files in as documents.
+web, meet the start screen and walk through the eight workspaces on the study of
+Templu Mare, make a first study, and bring your first files in as documents.
 
 Looking for a specific task?
 ----------------------------
@@ -69,8 +79,9 @@ rooms, and Blender and extensions.
 Need the details of a window or a menu?
 ---------------------------------------
 
-Consult the :ref:`reference`: the workspaces, the windows, the menus and their
-shortcuts, the settings, the Inspector, the differences between desktop and web,
+Consult the :ref:`reference`: the workspaces, the windows, the Study window,
+Inspect, the start screen and its doors, the menus and their shortcuts, the
+settings, the Inspector, the differences between desktop and web,
 the EM legend, the ``em.json`` file, the export formats, where EMStudio keeps
 its files, and the changelog.
 
