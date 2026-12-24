@@ -41,9 +41,10 @@ Insert a block
       **Bibliography**, which ask the whole file and are recomputed at every
       opening.
 
-   Then the gestures **Mention a node**, **AI-assisted draft** and
-   **New chapter here**, and last **Or cite a node**: the nodes of the graph by
-   kind, each shown in the way that suits it.
+   Then the gestures **Mention a node**, **AI-assisted draft**,
+   **New chapter here**, **Section** and **Subsection** (a title at this
+   point, see :doc:`write-the-narrative`), and last **Or cite a node**: the
+   nodes of the graph by kind, each shown in the way that suits it.
 #. Choose a kind of block. A second menu, **what it shows**, lists what that
    block can show. For a **3D scene** it groups **The graph**, the **Epochs**,
    the **Containers** and the **Documents that publish models**; a single model

@@ -191,9 +191,10 @@ Matrix: an epoch, an activity, or a horizon of the project's periodization.
    do, under the epoch, and names the activities:
 
    - **Only the epoch** ticks the epoch alone;
-   - **The epoch with its activities as sections** (in a chapter) or **as
-     subsections** (in a section) ticks the epoch and adds a title for each
-     activity, at the end of the chapter or section. Each title takes the name
+   - **The epoch with its activities as** followed by the number of sections
+     (in a chapter) or of subsections (in a section), for example
+     **The epoch with its activities as 6 sections**, ticks the epoch and adds
+     a title for each activity, at the end of the chapter or section. Each title takes the name
      of its activity and already narrates it. An activity that a title of the
      chapter or section already narrates gets no second title;
    - **Cancel** leaves the part as it was.

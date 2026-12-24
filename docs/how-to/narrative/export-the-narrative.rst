@@ -21,9 +21,8 @@ Before you start
   will contain, with a gap marked **does not go out: to be verified** for each
   AI paragraph not validated yet. **Notebook** shows the cells of the Jupyter
   file.
-- The files are made by the s3Dgraphy library through EMStudio's local
-  service. When the service does not answer, EMStudio says so and nothing is
-  written.
+- The files are made by the s3Dgraphy library through EMStudio's bridge. When
+  the bridge does not answer, EMStudio says so and nothing is written.
 
 Export a file
 -------------
@@ -104,6 +103,12 @@ for people who do not use EMStudio. The reader reads a published study, so the
 link is made for a study opened from the Catalog of a node. For a study opened
 from the disk, EMStudio answers **The live reader reads a published study: open
 this one from the Catalog (or publish it) to get its link**.
+
+For a study published on a node, the link opens the node's reader, at an
+address that ends in ``/em/read/`` followed by the study and the story; the
+message **Reader link copied:** shows it. The reader opens the study in
+reading only: whoever has the link reads the story, and nobody writes in it
+from there.
 
 What you get
 ------------
