@@ -3,7 +3,7 @@
 Windows
 =======
 
-*The fifteen types of window, what each answers, its modes, and where it appears.*
+*The seventeen types of window, what each answers, its modes, and where it appears.*
 
 Everything on the EMStudio screen is a **window**: an area of a given type, with a
 header of its own. A workspace is an arrangement of windows (see
@@ -21,7 +21,8 @@ Change the type
    turns the window into another type, in the same place. It offers **Graph**,
    **Narrative**, **Tabular**, **EMtree**, **Outliner**, **Inspector**,
    **Viewer & card**, **Files**, **Shelf**, **Chronology**, **3D scene**,
-   **Study** and **Index**. The **Sheet** and the **Plugin panel** are opened by
+   **Study**, **Index**, and the **Python Console** and the **Script Editor**,
+   both marked *beta*. The **Sheet** and the **Plugin panel** are opened by
    their own workspace and by their plugin.
 
 Change the mode
@@ -85,19 +86,36 @@ The types
 
 Graph
    *What is there, in what order, and does it hold?* The canvas of the study.
-   Modes: **Matrix** (the stratigraphic matrix in epoch swimlanes, laid out
-   automatically), **Graph** (a free layout), **DTC** (the transformation chain of
-   the documentation) and **Graphs paradata** (one node per open graph, with its
-   own paradata and its relations with the other graphs). It opens in **Matrix** in Stratigraphy, Sources, Narrative, Space
-   and Sheets; in Sheets it follows the unit of the sheet with its neighbours. In
-   Archive a Graph window is fixed on the chain of the files and is called
-   **Transformation chain (DTC)**: choose **Graph** in its type menu to give it
-   back its four modes.
+   Modes, in the order of the menu: **Paradata graph** (one node per open
+   graph, with its own paradata and its relations with the other graphs),
+   **Matrix** (the stratigraphic matrix in epoch swimlanes, laid out
+   automatically), **Liquid Graph** (a free layout) and **DTC** (the
+   transformation chain of the documentation). It opens in **Paradata graph**
+   in Study setup, and in **Matrix** in Stratigraphy, Sources, Narrative, Space,
+   Sheets and Scripting; in Sheets it follows the unit of the sheet with its
+   neighbours. In Archive a Graph window is fixed on the chain of the files and
+   is called **Transformation chain (DTC)**: choose **Graph** in its type menu
+   to give it back its four modes.
+
+   In **Matrix** and **Liquid Graph** the first row under the window's bar is
+   **Look as:**, the facets through which the same graph can be looked at:
+   **Matrix** (the units in their epochs), **Graph** (all the nodes, in the
+   Liquid Graph) and **HDT** (the heritage entity and its digital twin). Each
+   facet says how full it is, and when it is still empty, a line under the row
+   says what it needs to begin. Choosing a facet changes what the window draws
+   and keeps the selection; when the selected node is not in the facet, a
+   message says so, and the selection comes back with the facet that shows it.
+   In a narrow window the row becomes a drop-down menu. The same facets are
+   measured, graph by graph, by ``Window ▸ Inspect`` (see :doc:`inspect`), and
+   the doors of the start screen open a graph on the facet they need (see
+   :doc:`doors`).
 
 Outliner
    *What is in the active graph?* The one tree of the study: the open files, their
    graphs, and every dimension of a graph (units, epochs, documents, models). It
-   is the left column of every built-in workspace. A unit may stand in more than
+   is the left column of Sources, Archive, Narrative (under the Index) and
+   Sheets; in Study setup, Stratigraphy and Space it stands on the right, above
+   the Inspector. A unit may stand in more than
    one place of the tree (a document under several epochs, say): the row you
    click stays selected and the list does not scroll, and the unit's other rows
    are marked by a faint dotted underline, their tooltip saying *The unit
@@ -114,6 +132,11 @@ Outliner
    position** and **Unlock position** are too; a locked object has a small
    padlock beside its name. A unit that survives from an earlier epoch has a
    small **⟲** beside its name, whose tooltip says where it was born.
+   The ``⋯`` of a graph's row, or a right click on it, opens the menu of the
+   graph: **Rename** writes the new name on the row itself (:kbd:`Enter` or
+   leaving the field keeps it, :kbd:`Esc` gives back the old one), and
+   **Move to…** and **Gather with…** carry the graph to another file or join
+   it with another graph of the same file.
 
    .. figure:: /_static/screens/windows/outliner-columns.png
       :alt: The Outliner of the Space magnified: under the epoch XX sec, the proxies' rows each end with the isolate, the arrow and the eye; SU002 is selected, SU003 hidden (the eye shut), SU004 not selectable (the arrow an outline), SU020 locked (a padlock beside its name), and small ⟲ signs beside the names of the units that survive from an earlier epoch.
@@ -128,8 +151,9 @@ Outliner
 
 Inspector
    *What is the selection?* The fields of the selected node, section by section
-   (see :ref:`reference-inspector`). It appears in Stratigraphy, Sources, Narrative
-   and Space.
+   (see :ref:`reference-inspector`). It appears in Study setup, Stratigraphy,
+   Sources, Narrative and Space; in Study setup, Stratigraphy and Space it
+   shares the right column with the Outliner, under it.
 
 Viewer & card
    *What does this point at?* The resource the current element points at, shown
@@ -156,8 +180,11 @@ Tabular
    *What do the rows say?* The study as tables. Its modes are sheets, in two
    groups. **Sheets**, which can be edited: **Units**, **Epochs**, **Documents**,
    **Claims**, **Authors**. **Computed views**, read only: **Datings**,
-   **Warnings**, **Models and proxies**, **Resources**, **Interpretations**,
-   **Combiners**. It appears in Space, on the sheet **Models and proxies**.
+   **Warnings**, **Models and proxies**, **To draw**, **Resources**,
+   **Interpretations**, **Combiners**. **To draw** lists the units without a
+   proxy, to draw from their sources: the drawable first, then by the strength
+   of their candidate sources. The Tabular appears in Stratigraphy, on the sheet
+   **Units**, and in Space, on the sheet **Models and proxies**.
 
 3D scene
    *Where is it, and what shape does it have in each epoch?* The representation
@@ -199,13 +226,27 @@ Chronology
 Study
    *What is this graph?* The graph's own facts: its name and identifier, the
    metadata that its nodes inherit, the site position, the study and its
-   cultural context. It is reached by changing the type of a window. Its
-   sections are described in :doc:`study-window`.
+   cultural context. It is the main window of Study setup, and any window can
+   become one by changing its type. Its sections are described in
+   :doc:`study-window`.
 
 EMtree
    *Which graphs are open, with which sources?* The files and graphs open
    together, as one tree. The Outliner has taken its place in the built-in
    workspaces; it is reached by changing the type of a window.
+
+Python Console
+   *What does Python say about this graph?* A Python session on the graph, with
+   the selection as ``sel`` and the graph as ``g``. It is marked *beta*. It
+   stands under the Script Editor in Scripting (see
+   :doc:`/how-to/extensions/python-console`).
+
+Script Editor
+   *What can a script do with this graph?* A script written, opened and saved
+   in the ``scripts/`` folder of the project (in a browser, kept for the
+   project), with **Templates** to start from, and run with **▶ Run Script** in
+   the session of the Python Console, where what it prints appears. It is
+   marked *beta*, and it is the main window of Scripting.
 
 Plugin panel
    *What does this plugin show?* The panel of an installed plugin, drawn by

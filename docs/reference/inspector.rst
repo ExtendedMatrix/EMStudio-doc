@@ -31,6 +31,14 @@ language. A property shows its **Value**; its readable name is in its type,
 **property · Absolute Position**, and the field above is its technical name,
 written once. A model that is a tileset says so in its type too.
 
+A property whose values form a closed list of Extended Matrix, such as the
+nature of a layer, shows its **Value** as a menu, with the values in the
+interface's language. When the value was written at import from the genre of
+the sheet (a USR is a coating, a USM a construction), nobody has chosen it yet,
+and a quiet tag says **Proposed from the genre of the sheet** with the genre in
+brackets. Change the value, or press **Confirm** to keep it as your choice: in
+both cases the tag goes away, and the property carries your editorial stamp.
+
 A unit that has no number yet says so beside its type: **Without number**. It was
 recognised and recorded before anyone assigned its number: from a report, from an
 oral confirmation, while putting old data in order. EMStudio never invents a
@@ -74,6 +82,27 @@ move its content…**. Then its **Phases** with **Add phase**, and **Phase
 bands**, which shows or hides the phases as bands of its swimlane. A phase
 shows the epoch it belongs to, and can be moved, or deleted after choosing where
 its units go.
+
+Sections of a CIDOC entity
+--------------------------
+
+A node that came in as a class of CIDOC CRM or of its family, read from a
+record or a catalogue, and that is not yet a node of Extended Matrix, opens with
+the card **CIDOC entity**: the name of the class, its identifier (such as
+``crm:E57_Material``), **Family:** with the family whose glyph draws it, and the
+definition of the class, as the registry publishes it in English.
+
+Under the definition, **Promote to** offers the types of Extended Matrix that
+implement the class, and **Promote** turns the node into the type chosen. It is
+an act of interpretation: the node keeps its identity, its name and its edges,
+and an edge that the new type does not allow becomes a generic connection; the
+message after the promotion says how many. An epoch asks its **start** and its
+**end** first, because a period read from a catalogue enters the swimlanes only
+when a person dates it. When no type implements the class, the card says so,
+and the node stays a CIDOC entity, drawn with the glyph of its family.
+
+The same card proposes, for a person, the author of the graph who could be the
+same person (see *One person, one node* below).
 
 Sections of a person
 --------------------
@@ -173,6 +202,12 @@ made with an AI stays beside it. In **Connections**, a document has the eye
 beside its name: the name selects it, the eye opens it in the Viewer. Under
 **Data**, **Empty these N fields…** empties at once the fields shown (a second
 click confirms; one undo gives them back).
+
+A new property asks first which term of the vocabulary it is. When the
+vocabulary expects some properties on the type of its unit (the existence of
+a virtual unit, for instance), they come first in the list, under the heading
+**Expected for** followed by the type, each marked *expected*: say them
+explicitly. Nothing is refused when they are not chosen.
 
 A property shows its chain from the reading up, **↑**: its name and value are
 the head's, not said again. A geometry property has no **Position**: its shape
@@ -342,15 +377,15 @@ Each window says whose it is, as the own and inherited values do:
 
 - **declared** on the unit, in plain ink, with **Remove**;
 - **inherited from** a container, in orange, with the container (a click goes
-  there). The container is a functional unit, an activity, a time branch, or
-  an epoch the unit lives in. **Override here…** opens the form with the
+  there). The container is a unit group, an activity, a time branch, or an
+  epoch the unit lives in. **Override here…** opens the form with the
   inherited window, to annotate one of the unit's own over it; it holds for this
   unit only.
 
-The obliteration is best annotated on the **functional unit** (the villa, the
+The obliteration is best annotated on the **unit group** (the villa, the
 temple, the ruin): its members inherit it, every member alive in the window,
 whenever it comes into being. The layer that obliterates is not inside the
-functional unit it obliterates: the destruction layer, or the earth that covers
+unit group it obliterates: the destruction layer, or the earth that covers
 the ruin, is not a member of the ruin.
 
 Every window shows its paradata: who states it (the extractor), on which
@@ -363,7 +398,7 @@ corrected.
 Nothing is derived from the stratigraphy. A physical cover (covers, fills) is
 only a hint, listed under the diary: an obliteration where nothing more recent
 covers, or a unit covered for which nobody annotated anything. A member that
-covers other members of its own functional unit while that unit is obliterated
+covers other members of its own unit group while that group is obliterated
 gets the hint «the layer that obliterates is inside the unit it obliterates:
 remove it?» — a question: the membership is never changed for you. When the
 section is a single line, the hints are in its tooltip. *Is after* is a

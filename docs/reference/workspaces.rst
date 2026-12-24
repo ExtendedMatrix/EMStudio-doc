@@ -3,10 +3,10 @@
 Workspaces
 ==========
 
-*The seven workspaces of EMStudio, their questions and their starting arrangements, and the workspaces you make yourself.*
+*The eight workspaces of EMStudio, their questions and their starting arrangements, and the workspaces you make yourself.*
 
 A **workspace** is an arrangement of windows made for one activity. EMStudio
-comes with seven, in the bar across the top of the window. Each answers one
+comes with eight, in the bar across the top of the window. Each answers one
 question, and its windows are the ones that answer it; the question appears when
 you hold the pointer on the workspace's name. ``Help ▸ Workspaces…`` shows the
 same overview inside the application.
@@ -16,7 +16,7 @@ selection of every window that shows it, in this workspace and in the others.
 :doc:`/explanation/workspaces-are-questions` explains the idea behind the
 arrangement.
 
-The seven workspaces
+The eight workspaces
 --------------------
 
 .. image:: /_static/screens/dialogs/workspaces.png
@@ -29,9 +29,13 @@ The seven workspaces
    * - Workspace
      - Question
      - Windows at the start
+   * - **Study setup**
+     - What am I studying, of which heritage, from which sources?
+     - Study · Graph in **Paradata graph** mode · Outliner above the Inspector
    * - **Stratigraphy**
      - What is there, in what order, and does it hold?
-     - Outliner · Graph in **Matrix** mode · Inspector
+     - Graph in **Matrix** mode above a Tabular on the sheet **Units** ·
+       Outliner above the Inspector
    * - **Sources**
      - Where does this datum come from?
      - Outliner · Viewer & card · Graph in **Matrix** mode · Inspector
@@ -44,8 +48,8 @@ The seven workspaces
        Inspector
    * - **Space**
      - Where is it, and what shape does it have in each epoch?
-     - Outliner · 3D scene · Tabular on the sheet **Models and proxies** · Graph in
-       **Matrix** mode · Inspector
+     - Graph in **Matrix** mode · 3D scene · Tabular on the sheet **Models and
+       proxies** under both · Outliner above the Inspector
    * - **Sheets**
      - What does the recording sheet say of this unit?
      - Outliner · Sheet · 3D scene · Graph in **Matrix** mode · Viewer & card
@@ -53,16 +57,27 @@ The seven workspaces
      - What can a script do with this graph?
      - Script Editor · Python Console · Graph in **Matrix** mode
 
+Study setup
+~~~~~~~~~~~
+
+The first workspace of the bar, the documentary plane of the work: what is
+studied, of which heritage, and from which sources. The **Study** window takes
+the left: the study, the project and the heritage entity, with the way to the
+**Shelf** and to the transformation chain one click away (see
+:doc:`study-window`). In the centre a **Graph** window shows the
+**Paradata graph**: one node per open graph, with its paradata and its relations
+with the other graphs. On the right, the **Outliner** stands above the
+**Inspector**, the column that Stratigraphy and Space share.
+
 Stratigraphy
 ~~~~~~~~~~~~
 
-The workspace where a study opens. The **Outliner** runs down the left side; the
-**Graph** window, in **Matrix** mode, takes the middle; the **Inspector** stands
-on the right. The warnings about the sequence are in the status bar (the ⚠ sign)
-and in the **Warnings** sheet of the Tabular window.
-
-.. image:: /_static/screens/workspaces/stratigraphy.jpg
-   :alt: The Stratigraphy workspace: the Outliner on the left, the Graph window in Matrix mode with SU001 selected, the Inspector on the right showing the unit.
+The workspace where a study opens. The **Graph** window, in **Matrix** mode,
+takes the left and the centre, with a **Tabular** window under it on the sheet
+**Units**. On the right, the **Outliner** stands above the **Inspector**, a
+third of the height for the tree and the rest for the fields of the selection.
+The warnings about the sequence are in the status bar (the ⚠ sign) and in the
+**Warnings** sheet of the Tabular window.
 
 Sources
 ~~~~~~~
@@ -116,15 +131,13 @@ also carries the tools of the page.
 Space
 ~~~~~
 
-The workspace of the places and the shapes. The **Outliner**, on the left, is
-synchronised with the 3D view. The **3D scene** shows the models of an epoch and
-the proxies of its units, with the **Tabular** window under it on the sheet
-**Models and proxies**: what is there and what is missing. A **Graph** window in **Matrix**
-mode and the **Inspector** complete it on the right. A unit picked in the scene
-is the unit of all four windows.
-
-.. image:: /_static/screens/workspaces/space.jpg
-   :alt: The Space workspace: the Outliner with the proxies of the epoch, the 3D scene with the proxies of the temple over the tileset of the 2015 survey, the Tabular window on Models and proxies under it, the Matrix and the Inspector on the right.
+The workspace of the places and the shapes. A **Graph** window in **Matrix**
+mode stands on the left and the **3D scene** in the centre: the scene shows the
+models of an epoch and the proxies of its units. Under both runs the
+**Tabular** window on the sheet **Models and proxies**: what is there and what
+is missing. On the right, the **Outliner**, synchronised with the 3D view,
+stands above the **Inspector**. A unit picked in the scene is the unit of every
+window.
 
 Sheets
 ~~~~~~
@@ -161,10 +174,11 @@ Every workspace can be changed: a window can become another type, an area can be
 divided in two, two areas can be joined (see :doc:`windows`). The workspace keeps
 the arrangement you give it, also after EMStudio is closed and opened again.
 
-One of the seven workspaces, once changed, says so: its name turns to italics,
+One of the eight workspaces, once changed, says so: its name turns to italics,
 with a small ↺ beside it (*reshaped: ↺ restores the space as it comes*). Click the ↺, or right-click the name and choose
 **Reset the arrangement**, to put the workspace back as EMStudio first arranged
-it. The windows you added or moved go away.
+it. The windows you added or moved go away. On a workspace that is still as it
+came, the item is grey and says *This space is as it came: nothing to reset*.
 
 Workspaces of your own
 ----------------------
@@ -172,22 +186,27 @@ Workspaces of your own
 You can add workspaces to the bar, for an arrangement you use often.
 
 New
-   Arrange the current workspace the way you want, then press the **+** at the
-   end of the bar (*New workspace from this arrangement*) and give the new
-   workspace a name. It starts as a copy of the arrangement in front of you.
+   Press the **+** at the end of the bar. Its menu offers two beginnings, and
+   both ask a name for the new workspace. **Copy of this arrangement…** starts
+   from the arrangement in front of you: arrange the current workspace the way
+   you want first. Under **From a model**, **Scripting** starts from the
+   arrangement of the Scripting workspace, the Script Editor above the Python
+   Console beside a Matrix. A workspace made from a model is yours like any
+   other.
 
 Rename
    Double-click the name of a workspace, or right-click it and choose
-   **Rename…**. The seven workspaces of EMStudio can be renamed too: the name you
+   **Rename…**. The eight workspaces of EMStudio can be renamed too: the name you
    give replaces the one of the dictionary on this computer.
 
 Reset
    Right-click the name and choose **Reset the arrangement**.
 
 Remove
-   Right-click the name of a workspace you made and choose **Remove the space**.
-   The message that confirms it has an undo, which brings the workspace back
-   with its arrangement. The seven workspaces of EMStudio stay in the bar.
+   Right-click the name of a workspace you made and choose **Remove the space**,
+   or click the **×** beside its name (*Close this workspace*). The message that
+   confirms it has an undo, which brings the workspace back with its
+   arrangement. The eight workspaces of EMStudio have no × and stay in the bar.
 
 The arrangements are kept by the application on this computer, in the browser's
 storage on the web (see :doc:`file-locations`): they belong to the person working,

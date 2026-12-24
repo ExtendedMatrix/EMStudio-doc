@@ -15,7 +15,7 @@ the menu bar inside the window is the only one.
 
 There is no **Tools** menu any more. Each of its commands lives where it
 serves: in the header of the window it works on, in ``File ▸ Bring in…``, in
-``Edit ▸ Tidy the graph``, in the Settings, in **Window**. The table
+``Edit ▸ Tidy the graph``, in the Settings, in **Window**. The section
 :ref:`menus-where-tools-went` says where each one went, and the command search
 (:kbd:`F3`) finds every command by its name.
 
@@ -79,49 +79,32 @@ the commands that answer what you type. Press :kbd:`F3`, or :kbd:`⌘K`
 Where the commands of Tools went
 --------------------------------
 
-.. list-table::
-   :header-rows: 1
-   :widths: 30 70
-
-   * - It was
-     - It is now
-   * - ``Tools ▸ Add node…``
-     - **Add ▾** in the header of the **Matrix** (the same menu as :kbd:`⇧A`,
-       which still works).
-   * - ``Tools ▸ Check the chronology…``
-     - **Chronology** in the header of the **Matrix** (in the warning colour
-       when the chronology has warnings), and the ▲ of the status bar: its pill
-       counts the warnings of the chronology apart (**▲ n chronology**), the one
-       place where they are counted, and one click opens the check.
-   * - ``Tools ▸ StratiMiner``
-     - ``File ▸ Bring in…``, its fourth choice: **A folder of unstructured
-       sources, with StratiMiner…**
-   * - ``Tools ▸ Read as DosCo…``
-     - ``File ▸ Bring in…``, the choice **A folder read as DosCo…**, and the
-       button of the empty **Shelf**.
-   * - ``Tools ▸ Normalise spellings…``
-     - ``Edit ▸ Tidy the graph ▸ Normalise the edges' spellings…``, beside
-       **Sort the epochs' lanes by date**.
-   * - ``Tools ▸ Colours…``
-     - ``Settings… ▸ Colours`` (it says which Space, and opens its window), and
-       the **Colours ▾** of the Space, as before.
-   * - ``Tools ▸ Vocabularies…``
-     - ``Settings… ▸ Vocabularies``, and **Edit vocabulary…** beside a value
-       term in the Inspector.
-   * - ``Tools ▸ Extensions…``
-     - ``Settings… ▸ Extensions``, as before.
-   * - ``Tools ▸ Plugins``
-     - ``Settings… ▸ Extensions``, the section **Commands of the plugins** under
-       the extensions; the command search finds the commands too.
-   * - ``Tools ▸ Georeferencing…``
-     - ``File ▸ Georeferencing…`` (next to ``Room ▸``), and the **Visibility ▾**
-       of the Space, as before.
-   * - ``Tools ▸ Python console… · beta``
-     - ``Window ▸ Python console… · beta``.
+Four commands of the old **Tools** menu are now in the menu bar:
+``Tools ▸ Normalise spellings…`` is
+``Edit ▸ Tidy the graph ▸ Normalise the edges' spellings…``,
+``Tools ▸ Georeferencing…`` is ``File ▸ Georeferencing…``,
+``Tools ▸ Python console… · beta`` is ``Window ▸ Python console… · beta``, and
+the commands of ``Tools ▸ Plugins`` are in ``Settings… ▸ Extensions``, under
+**Commands of the plugins**. The others live in a window, in
+``File ▸ Bring in…`` or in the Settings: the table
+**Commands no menu draws, and where they are**, near the end of this page, says
+where each one is, as the command search shows it.
 
 The command search calls the Settings *Preferences* when it says where a
 command lives: ``Preferences ▸ Colours`` is the page **Colours** of
 **Settings…**.
+
+The File menu
+-------------
+
+Besides opening, saving and closing, **File** begins with
+**What do you want to do?…**, which opens the doors of the start screen (see
+:doc:`doors`), and holds **New project ▸** (a new EM project, a new object, a
+new collection), **Import ▸ Source list…** and **Import ▸ Mapping editor…**
+beside the import of GraphML and of a table, **External data ▸** for the files
+that live outside the project and for the standard arrangement of its folders,
+and **Room ▸** for creating a room, bringing the study into a new room and
+uploading the cited files to the room's bucket.
 
 The Window menu
 ---------------
@@ -130,6 +113,9 @@ The Window menu
 
 - **Workspaces ▸** lists the workspaces of the bar, the active one marked; a
   click brings one to the front.
+- **Inspect** opens, on the right, one card for each graph loaded: where it
+  comes from, its families of nodes and how full each facet is (see
+  :doc:`inspect`).
 - **Scripting workspace** brings the workspace of the Python console and the
   Script Editor.
 - **Python console… · beta** opens the console (see
@@ -159,15 +145,20 @@ editing (Undo, Redo, Cut, Copy, Paste, Select All), which act on the field being
 typed in.
 
 The **What it does** column repeats the description that EMStudio shows when the
-pointer rests on the command. Three commands of **Help** have none, because their
+pointer rests on the command. Four commands of **Help** have none, because their
 names say it:
 
-- **Workspaces…** opens the table of the seven workspaces, with the question each
+- **Workspaces…** opens the table of the eight workspaces, with the question each
   answers and its windows (see :doc:`workspaces`);
 - **Shortcuts** opens the list of every key and gesture, with a search field
   (see :doc:`shortcuts`);
 - **EM legend** opens the legend of the shapes and lines of the Extended Matrix
-  (see :doc:`em-legend`).
+  (see :doc:`em-legend`);
+- **Python API reference** opens in the browser the reference of the ``em``
+  module of the Python console and of the scripts.
+
+**Open a training path…** opens a training path (a ``.emtraining`` file): its
+lessons open one by one in a trial study, apart from your projects.
 
 Where you work: the mode, the node, the room
 --------------------------------------------
