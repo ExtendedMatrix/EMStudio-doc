@@ -76,6 +76,37 @@ Every change is one step of ``Edit ▸ Undo``, a line in the **Log** on the
 georeference node, and the Space is drawn again. The models are never rewritten:
 only the transformation that carries them into the graph's system changes.
 
+The same card can be reached from the graph itself. In the **Paradata graph**,
+drag the handle of the graph's own node onto the empty canvas: the menu that
+opens offers **Geographic position**. When the graph has no georeference yet,
+EMStudio creates it in the graph's paradata, as one step of undo; then the
+graph's **Inspector** opens on its **Georeferencing** section.
+
+.. _how-to-space-georeference-no-shift:
+
+When the shift is missing
+-------------------------
+
+A survey often comes with real coordinates, millions of metres from the origin
+of its system. Without a shift, the origin of the scene stays at the origin of
+the system, thousands of kilometres from the site, and a tileset that stands on
+the Earth cannot be placed there. EMStudio then draws it at a local centre, for
+the view only: upright and steady, but not where it stands, and without the
+territory.
+
+- The chip of the tileset at the foot of the scene ends with **no shift · local
+  centre**.
+- When the graph declares no system either, the **Log** says it once, with what
+  to do.
+- When the graph declares a system, the line of the tileset's **Position** in
+  the **Inspector** names the tileset and the system, and says the same.
+
+Write **Shift X** and **Shift Y** in the card: the site's coordinates in the
+graph's system, rounded. The files are not changed; once the shift is there,
+the Space places the tileset on the site.
+
+.. TODO screenshot space/no-shift-chip.png: the chip of a tileset at the foot of the 3D scene ending with no shift · local centre
+
 Give every graph the same georeference
 --------------------------------------
 

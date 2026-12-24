@@ -133,6 +133,8 @@ same bytes, those 3D Survey Collection writes. If the folder is stamped, the
 archive is born stamped as derived from it and appears in the chain of its
 provenance; otherwise the section suggests stamping the folder first.
 
+.. _how-to-space-ktx2:
+
 KTX2 compressed textures
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -192,6 +194,33 @@ See what the scene holds
 - When nothing is drawn, a line under **The scene is empty** says why: a category
   switched off, a model hidden from the Outliner, a file missing, units without a
   proxy, a tileset whose root has not arrived.
+
+Smooth the surfaces
+-------------------
+
+A tileset or a model made of large triangles shows its facets in the light.
+EMStudio can draw it smooth without touching the file.
+
+#. Press :kbd:`N` over the **3D scene** to open its sidebar, and choose the
+   **View** tab.
+#. In the **View** section, tick **Smooth surfaces**.
+
+Each point of the tilesets and of the models then takes one direction of the
+light, the mean of the faces around it, instead of one for each triangle. It is
+a way of drawing only: the files do not change. The choice is off unless you
+turn it on, applies to every Space, and is remembered on this computer; while it
+is on, it costs a little memory for each point (12 bytes).
+
+Hide the labels from afar
+-------------------------
+
+Seen from far away, a scene full of labels hides what it labels. In the
+scene's **Overlays**, section **Decorators (on the units' labels)**, the option
+**Hide when far** is on unless you switch it off. Moving away, the mark of a
+reading and its label fade out when their object fills less than a tenth of the
+Space on the screen, and come back as you get closer; the labels of the proxies
+and of the models do the same, when they are on. The selected one stays.
+**All** and **None** of the section leave this option as it is.
 
 .. _how-to-space-compact-view:
 
@@ -268,6 +297,10 @@ line in the **Inspector** says it: **textures enter at 2048 px (set by the
 memory ceiling, 1.00 GB)**, then **decoded away from the interface**. A higher
 ceiling in ``Settings… ▸ Viewers`` lets sharper textures in.
 
+For a survey of several gigabytes, the Space can also be drawn in a thread of
+its own, and the frame rate tells you which thread is drawing: see
+:doc:`keep-a-large-scene-fluid`.
+
 What you get
 ------------
 
@@ -283,5 +316,6 @@ See also
 - :doc:`/how-to/bring-in/porta-dentro`, for the window that brings files in.
 - :doc:`containers-and-epochs`, for a survey made of many models.
 - :doc:`place-objects`, to move a model in the scene.
+- :doc:`keep-a-large-scene-fluid`, for a heavy survey.
 - :doc:`/reference/settings`, section *Viewers*, for the limits of the 3D viewer.
 - :doc:`/reference/desktop-and-web`, for the other differences between the two versions.

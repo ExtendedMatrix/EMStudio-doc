@@ -90,6 +90,13 @@ colour with its epoch or value, and the number of proxies.
 
 - A click on a row isolates those proxies, a second click hides them, a third
   gives them back.
+- Each swatch is a switch: a click hides its class, another shows it again. A
+  right click on a swatch changes its colour. The colour of an epoch belongs to
+  the graph, and changing it is one step of undo; the colour of a value belongs
+  to the view.
+- With **Epochs**, the legend offers under its head the two variants, **Epoch
+  of birth** and **New and survived**, one click away, and the number of units
+  new and survived in the epoch shown.
 - **▾** folds the legend into one line, which says how many values it holds;
   **▸** opens it again.
 - Drag the legend by its head: it goes to the corner of the scene nearest to
@@ -98,6 +105,16 @@ colour with its epoch or value, and the number of proxies.
 - **✎** opens the **Colours** window on the same scheme.
 
 The legend's place and size are kept for each view, on this computer.
+
+The legend takes the form of the room its scene has. In a large scene it shows
+its rows: colour, value and number. In a smaller one only the swatches and
+their numbers remain, and the value is in the tooltip. In a small scene the
+legend waits in one label, **Legend** with the number of its values: a click
+opens it, and its **▾**, **Back to the label**, closes it again. In every form the whole
+value is in the tooltip, and the labels of a measure stay above the legend,
+never under it.
+
+.. TODO screenshot space/legend-forms.png: the legend of the Space in its three forms side by side, the full rows, the swatches with their numbers, and the label Legend (n) of a small scene
 
 Keep a colour scheme
 --------------------

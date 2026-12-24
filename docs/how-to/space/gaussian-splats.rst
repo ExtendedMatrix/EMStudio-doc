@@ -1,7 +1,7 @@
 .. _how-to-space-gaussian-splats:
 
-Gaussian splats as representation models
-========================================
+Use Gaussian splats as representation models
+============================================
 
 *A survey made of fuzzy, coloured points: drawn in the Space as a model, read by the tools with a rule of its own.*
 
@@ -64,8 +64,8 @@ same object, on the east wall of the podium of Templu Mare:
 - a lower threshold takes the haze in front (3–9 cm with 0.15), a higher one
   misses the splat in one point out of three or more.
 
-Every extractor written from a point taken on a splat says how it was taken,
-in two attributes: ``pick_rule`` ``splat_alpha_isosurface`` and
+Every point taken on a splat and kept in the graph says how it was taken, in
+two attributes: ``pick_rule`` ``splat_alpha_isosurface`` and
 ``pick_opacity`` ``0.5``.
 
 The tools on a splat
@@ -103,11 +103,30 @@ Limits
   ``gsl-build-sog``).
 - The *Versions for each use* and the flow of levels of detail of the meshes do
   not apply: a streamed splat chooses its detail by itself, within a budget of
-  three million splats and the memory of the tiles (Preferences).
+  three million splats and the memory of the tiles (``Settings… ▸ Viewers``).
 - A splat's colours are its own: the colour modes of the Space paint the
   proxies; the models' opacity (Overlays) fades a splat too.
 - In the desktop application the splat engine is inside the program (2.5 MB);
   on the web it is fetched with the first splat.
+- A splat is drawn by the interface, never in the Space's thread of its own:
+  when **Draw the Space in a thread of its own (experimental)** is on and a
+  splat enters the scene, the interface takes the Space back, and only the
+  tilesets stay in the other thread (see :doc:`keep-a-large-scene-fluid`).
 - Measured on an Apple M4 Max: 60 frames per second with a tileset of splats of
   270 MB (355 000 splats drawn) beside the study's meshes and tileset; 26 frames
   per second with 3.3 million splats drawn at once.
+
+What you get
+------------
+
+The splat is a representation model of its epoch, published by its document
+and saved with the study, like a mesh or a tileset. The drawing tools and the
+alignment read points on it with the rule above, and say how each point was
+taken.
+
+See also
+--------
+
+- :doc:`load-models-and-tilesets`, for the models and the tilesets of an epoch.
+- :doc:`/how-to/bring-in/porta-dentro`, for the window that brings files in.
+- :doc:`keep-a-large-scene-fluid`, for a heavy scene.
