@@ -13,7 +13,9 @@ two things from it: the **graph**, as a picture or as linked data, and the
 The graph: File ▸ Export
 ------------------------
 
-``File ▸ Export`` holds two formats:
+``File ▸ Export`` holds two formats of the graph, **SVG** and **Turtle (.ttl)**,
+and three commands for what goes out of the study: **Blender scene (.blend)…**,
+**Consolidate for…** and **Print sheets…**.
 
 **SVG**
    ``File ▸ Export ▸ SVG`` writes the active graph window as a vector image: the
@@ -29,8 +31,26 @@ The graph: File ▸ Export
    EM tool uses, through EMStudio's bridge. This is the semantic tier of
    the study (see :doc:`/explanation/two-tier`).
 
-Installed plugins can add their own formats to ``File ▸ Export``, after these two
-(see :doc:`/reference/menus`).
+**Blender scene (.blend)…**
+   Composes a working ``.blend`` for Blender from what the graph cites, without
+   a ``.blend`` to start from (the window **Compose a working .blend from the
+   graph**). You choose a **Working profile**, where the files come from (this
+   computer's disk or the room) and which containers or epochs; each object
+   carries the tags of the graph. The study needs a file on this computer, and
+   the composition runs in the Blender of this computer. The publication
+   profiles (webXR, desktop realtime, preview) compose no ``.blend``: they belong
+   to **Consolidate for…**.
+
+**Consolidate for…**
+   Opens ``Archive ▸ Assets`` for a target (Heriverse, ATON, the web, a phone):
+   for each asset, the versions and textures that the target will load and what
+   remains to do. Nothing is written until an action of the queue runs.
+
+**Print sheets…**
+   Prints the recording sheets of the graph (see below).
+
+Installed plugins can add their own formats to ``File ▸ Export``, after these
+rows (see :doc:`/reference/menus`).
 
 The narrative: Export in the Narrative window
 ---------------------------------------------
@@ -91,6 +111,10 @@ Some windows write files of their own, each where it belongs:
 * **Colour schemes**: the **Colours** window saves the scheme on screen as a
   ``.emc`` file with **Save .emc…**, the colour file that EM Tools for Blender
   reads too.
+* **A pinned version**: ``File ▸ Pin version…`` writes the project as it is now
+  into a file of its own, ``….pinned.em.json``, with the document, its version
+  and its digest: the stable thing that a DOI points at (see
+  :doc:`/reference/emjson`).
 * **The georeference**: the georeferencing card writes the graph's reference
   system and shift as a ``SHIFT.txt`` line with **Export shift.txt**, the form EM
   Tools and 3D Survey Collection read.

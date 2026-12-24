@@ -29,8 +29,13 @@ folders of the bridge are those of the machine where the bridge runs.
 In the page's storage
 ---------------------
 
-**Preferences.** Everything set in **Settings** (the six tabs), the theme, the
-language of the interface and the experimental functions.
+**Preferences.** Everything set in **Settings** (its nine pages), the theme, the
+language of the interface and the experimental functions. The vocabularies and
+the extensions of the **Vocabularies** and **Extensions** pages are installed in
+the bridge's folders (below).
+
+**The start.** **Always open the last study**, the choice of **What do you want
+to do today?**, is kept under ``emstudio.openLast``.
 
 **Workspaces and windows.** The arrangement of each workspace, the workspaces you
 made and the names you gave them, the windows opened in a separate system
@@ -41,6 +46,12 @@ of the Inspector you folded.
 opened and the rooms entered. On the desktop a recent file keeps its path and
 opens again with a click. A file dropped into a browser has no path, so on the
 web it is listed for memory only.
+
+**Training paths.** The lessons completed on this computer, the paths already
+opened, and what a lesson changed in the workspaces, given back when the lesson
+closes (even after EMStudio was closed in the middle of a lesson), under the
+keys ``emstudio.training.progress``, ``emstudio.training.known`` and
+``emstudio.training.before``.
 
 **Signing in.** The identities you signed in with (ORCID, a node) are remembered
 here.
@@ -95,6 +106,11 @@ These folders are created when they are first needed.
      - ``~/.s3dgraphy/profiles``
    * - The **Python console**: the scripts that ran and the history of the commands
      - ``~/.s3dgraphy/console`` and ``~/.s3dgraphy/console_history``
+   * - The local receipts of the calls to a language model made by a script
+       (``em.ai``) without a node, and the yes or no given to a third party's
+       service: the model, where it ran, who called, the tokens, a digest of
+       the prompt, never the prompt itself
+     - ``~/.s3dgraphy/ai/receipts.jsonl``
    * - The folders you allowed EMStudio to read, where Blender is, and the
        other state of the service
      - ``~/.config/emstudio`` (``fs_roots.json``, ``blender.json``)
@@ -127,7 +143,10 @@ A few things are written in the study's own folder, because they belong to it:
   of the project;
 * the local copies freed from the project when the master is safe elsewhere, put
   aside in ``.em_freed`` with the date, rather than deleted;
-* the ``.3tz`` packed from a tileset folder, beside the folder (*desktop only*).
+* the ``.3tz`` packed from a tileset folder, beside the folder (*desktop only*);
+* the proxies drawn in EMStudio, as ``.glb`` files in ``proxies/<code>/`` next
+  to the em.json, one folder for each graph's code. When the code of a graph
+  changes, EMStudio moves its proxy files to the new folder.
 
 .. seealso::
 

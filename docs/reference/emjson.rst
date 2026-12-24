@@ -49,6 +49,35 @@ a **link**, kept in the graph where it starts.
 An older file holding a single graph, written in the flat form of 1.0, opens as a
 container of one graph.
 
+Main study, sub-studies and parallel graphs
+-------------------------------------------
+
+An em.json is one **main study**: a site, a monument, a collection. Its study
+node lives once, in the shelf. A graph of the file may carry a **sub-study** of
+its own, a block of the monument or a piece of the collection, whose study node
+is tied to the main one by the relation *includes study* (``includes_study``,
+from the main study to the sub-study).
+
+A member graph says what it is in its own section, never in the data of a node:
+``graphs.<id>.data.em_kind``. The value ``element`` is a movable thing studied on
+its own, a block, a statue or a find; ``site`` is a site.
+``File ▸ New project ▸ New object…`` writes a file with one graph of kind
+``element``; ``File ▸ New project ▸ New collection…`` writes a file whose header
+says ``"kind": "collection"``, with one graph for each piece, each a sub-study
+of the collection.
+
+In the graph of the monument, a movable thing studied in a graph of its own is
+one special find tied to the root of that graph by a link *equals*. When the
+element lives in **another em.json**, the reference is kept in
+``graphs.<id>.data.external_links``: when that file is not open, EMStudio says
+whether it has a read-only copy of the element or whether the element is
+missing.
+
+The gestures between the graphs of one file, such as **Move to another graph…**,
+**Extract to a parallel graph…**, **Gather with…** and **Share with the other
+graphs…** (for the epochs), keep the identifiers: a relation cut between two
+graphs becomes a link, and one **Undo** puts everything back.
+
 Nodes, edges, paradata
 ----------------------
 
@@ -102,6 +131,12 @@ A third, independent number is the **version of the work**, at the top of the
 file: it counts the revisions of the study itself, with a digest of its content.
 ``File ▸ Pin version…`` freezes the project at that point as a citable snapshot,
 the stable thing that a DOI minted by the Catalog points at.
+
+The header may also keep where the study started from, in ``header.em_path``:
+the choice made in **What do you want to do today?** (the door), the materials
+the study had at the start (its **Starting inventory**), each *to bring* or *brought in*, and the
+facets the study looks through. It is metadata of the container, never a field
+of a node.
 
 A file that uses the types or vocabularies of a community package declares the
 package in the header (its identity and the version the file was written with).

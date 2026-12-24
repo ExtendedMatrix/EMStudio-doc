@@ -10,8 +10,8 @@ every kind of node has a shape, a border and colours, and every relation has a
 line. EMStudio takes all of them from the EM datamodel: the shapes, colours,
 glyphs and lines are data of its visual rules, which the s3Dgraphy library
 publishes and EM Tools for Blender reads as well. A study drawn
-in EMStudio and in Blender therefore speaks the same language. EMStudio 1.6.0-dev.136
-carries the visual rules of EM 1.6.48.
+in EMStudio and in Blender therefore speaks the same language. EMStudio 1.6.0-dev.219
+carries the visual rules of EM 1.6.76.
 
 This page describes that language in words. To see it, EMStudio offers two
 legends.
@@ -49,6 +49,12 @@ In the Matrix, the stratigraphic units are drawn as shapes with a thick
 coloured border and their name over the shape. The shape says what kind of
 unit it is; the colour of the border separates the real from the virtual.
 
+The Matrix is drawn in black and white by default: the shape of a unit already
+says how certain its existence is. The **Certainty colours** button in the
+header of the Matrix brings the coloured borders described below, and a second
+click returns to black and white. Each graph window keeps its own choice. The
+DTC is drawn in colour by default.
+
 * A **stratigraphic unit** (US, or SU) is a rectangle with a dark red border on a
   light fill.
 * A **documentary unit** (USD) is a rounded rectangle with an orange border.
@@ -70,6 +76,13 @@ A stratigraphic unit can carry a **genre**: *masonry* or *coating*. The genre
 does not change the shape or the colours of the unit. It adds a letter in a
 corner of the shape, in the colour of the border: **M** for masonry and **R** for
 coating. The legend of the window lists each genre on its own row.
+
+Some units carry a **sign** in the top right corner of their frame: a small grey
+pictogram that leaves the frame, its colour and its name to the unit. A
+**working unit** (UL) carries a hammer. A **pictorial unit**, a stratigraphic
+unit whose nature of layer, type, definition or construction technique names a
+painted layer, carries a brush. The sign is not drawn when the frame is less
+than 16 pixels high on screen.
 
 Paradata, documents and authorship: glyphs
 ------------------------------------------
@@ -95,6 +108,12 @@ placed in the scene: *reality-based*, *observable*, *asserted* or *symbolic*,
 and *EM-based* for a reconstruction derived from the Extended Matrix. A thick
 black border is a canonical document whose category has not been chosen yet. A
 document without a 3D model, such as an article, has no category and no colour.
+
+A node read from a catalogue as an entity of CIDOC CRM or of one of its
+extensions, and not yet promoted to an EM type, is drawn with the glyph of its
+class, or else with the plate of its family: a hexagon for the CIDOC family and
+DLN, a square for HDT-O. The **Inspector** names its class and offers **Promote
+to** the EM types that the class allows.
 
 A document or a property that a group of paradata reads from outside the group
 is drawn again inside the group, as an **instance** with a badge that says where
@@ -142,10 +161,13 @@ relations *cuts*, *fills*, *overlies*) and those that make them contemporary
 Matrix. The meaning of each relation, in time and in the graph, is declared in
 the connections datamodel; its label is the one both legends show.
 
-The Graph mode: discs
----------------------
+The temporal connector is **is_after**, read «is after». It goes from the more
+recent unit to the older one, and in the Matrix its arrow points down.
 
-The **Graph** mode of a graph window draws the same nodes in another way, for
+The Liquid Graph: discs and plates
+----------------------------------
+
+The **Liquid Graph** view of a graph window draws the same nodes in another way, for
 seeing the shape of the knowledge rather than reading the Matrix. Every node is a
 disc, and the legend of the window explains the discs under **What the discs
 mean**:
@@ -156,7 +178,9 @@ mean**:
 * the **rings** mark a specialisation: an octagon for a special find, a double
   ring for a structural virtual unit, a dashed ring for a non-structural virtual
   unit, and a dashed octagon for a virtual special find;
-* paradata and 3D objects carry their glyph inside the disc;
+* a large disc carries the glyph of its node type inside;
+* an entity of CIDOC CRM or DLN is drawn as its hexagonal plate, and an entity
+  of HDT-O as its square plate, in place of the disc;
 * the larger the disc, the more relations the node has;
 * the epochs and the groups are coloured areas behind their members.
 

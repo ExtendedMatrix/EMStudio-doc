@@ -16,7 +16,7 @@ both. They differ where a browser and a desktop program are different by nature:
 a page in a browser receives the content of a file but never learns where the file
 lives on the disk, it cannot choose a folder through the system's dialog, and it
 saves by downloading. The table below lists every difference of version
-1.6.0-dev.136, grouped by theme.
+1.6.0-dev.219, grouped by theme.
 
 .. list-table::
    :header-rows: 1
@@ -34,6 +34,10 @@ saves by downloading. The table below lists every difference of version
      - The file is written in its place on the disk. A file that came from a
        drop or from a room has no place yet, so the first **Save** asks for one.
      - The em.json is downloaded by the browser.
+   * - **Pin version…**
+     - EMStudio asks where to write the ``….pinned.em.json``, as every export
+       does, and says where it wrote it.
+     - The ``….pinned.em.json`` is downloaded by the browser.
    * - **Save As…**
      - The system's dialog proposes the file's own folder. In another folder,
        EMStudio offers to rewrite the paths of the resources so that they still
@@ -45,6 +49,10 @@ saves by downloading. The table below lists every difference of version
        so, and you can remove it from the list.
      - A file dropped into the browser has no path: drag it in again to reopen
        it. A recent room reopens on both platforms.
+   * - The recent studies of **What do you want to do today?**
+     - A click on a recent study reopens it.
+     - A study opened from the browser is shown in grey, because it cannot be
+       reopened from there. A recent room reopens.
    * - Files given at launch, and files dropped from the system
      - Files opened with EMStudio from the system, and files or folders dropped
        on the window, arrive with their path.
@@ -56,7 +64,7 @@ saves by downloading. The table below lists every difference of version
    * - Choosing a folder in the **Files** window, and **another folder…**
      - The system's folder dialog.
      - EMStudio's own folder selector, or a path that you type.
-   * - **Find missing files…**
+   * - ``External data ▸ Find missing files…``
      - You can add one more folder to the search through the system's dialog,
        and point a missing file at its new place by choosing it.
      - The folder to search is given as a path that you type; a missing file
@@ -69,10 +77,18 @@ saves by downloading. The table below lists every difference of version
        kept as em.json is saved beside the GraphML.
      - The browser hands the file over and the bridge keeps a working copy. A
        GraphML matrix kept as em.json is downloaded under the name you give.
+   * - ``Import ▸ Source list…``, and a source list (.xlsx) dropped on an open
+       graph
+     - The system's dialog returns the .xlsx with its path; a dropped .xlsx
+       arrives with its path too.
+     - EMStudio's own selector opens; a dropped .xlsx arrives as its content,
+       and the bridge reads it.
    * - **Export ▸ Turtle (.ttl)**, the files an extension exports
      - Saved where you choose.
      - Downloaded.
-   * - **Colours…**: the colour schemes of the file
+   * - The colour schemes of the file, in the **Colours** window opened from
+       ``Settings… ▸ Colours`` (**Expel to a folder…**, **Import into the
+       file…**)
      - Written into a folder that you choose, and read from several files at
        once.
      - Written into the browser's downloads, and read through the browser's file
@@ -84,12 +100,18 @@ saves by downloading. The table below lists every difference of version
      - **Print…** prints the preview through the browser's print dialog, which
        also makes the single PDF. When the node makes PDFs, one PDF per sheet is
        downloaded file by file.
+   * - **Open the project folder** (a click on the file's name in the status
+       bar)
+     - The folder opens in the Finder, in the Explorer or in the file manager.
+     - When nothing on this computer can open the folder, EMStudio copies its
+       path to the clipboard and says it.
    * - The title of the window
      - Shows the open file, with a dot when it has unsaved changes.
      - The browser's tab keeps its own title.
-   * - **Open in a new window**
+   * - **Open in a new window**, and ``Window ▸ Detach the active window``
      - The window becomes a window of the system, kept above the main window.
-     - The window becomes a separate browser window.
+     - The window becomes a separate browser window, a pop-up: when the browser
+       blocks it, EMStudio asks you to allow pop-ups for the site.
    * - Signing in to a node (the chip's menu, **Node and account**)
      - The sign-in runs in the system's browser and comes back to the
        application; when it does not, the node's answer is pasted in **Paste
@@ -137,7 +159,11 @@ saves by downloading. The table below lists every difference of version
      - The plugins installed on the node, turned on for the room, run on the
        node; plugins and the console of a computer belong to the desktop
        application.
-   * - **Check for updates…**
+   * - ``Help ▸ Open a training path…``
+     - The same on both: an address, or a file of this computer (**From a
+       file…**). The lessons are checked through the bridge.
+     - The same on both; the file is chosen through the browser's file picker.
+   * - **Check for updates…** (*desktop only*)
      - In **Help** on Windows and Linux, in the **EMStudio** menu on macOS.
        EMStudio compares its version with the published releases, and offers
        **Download** and, where it can, **Install and restart**.

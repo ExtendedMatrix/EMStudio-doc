@@ -126,7 +126,7 @@ Synchronised apps
 Viewers
 -------
 
-3D viewer
+3D viewer (ATON)
    Where the 3D lives: the address of an **ATON server** and the path of the
    **Heriverse app** under it. The **Scene** line shows the address that results.
 
@@ -194,11 +194,43 @@ Advanced
    :alt: Settings, the Advanced tab: the AI provider, the developer option and the experimental functions.
 
 AI provider
-   Who writes the narrative drafts. **Provider** offers **Claude (Anthropic)** and
-   **Echo — local trial, no key**, which writes a fixed draft and needs no network.
-   **Model** may stay empty for the provider's default. The **API key** is pasted
-   and saved with **Save key**, and **Remove** deletes it. The field stays empty
-   after saving: the key can be replaced or removed, and it is never shown again.
+   Who writes the narrative drafts; the same provider serves the other
+   functions of EMStudio that ask a language model. **Provider** offers four
+   choices:
+
+   * **Claude (Anthropic)**, an external service;
+   * **Echo — local trial, no key**, which writes a fixed draft and needs no
+     network;
+   * **OpenAI-compatible model (Ollama, llama.cpp, vLLM…)**, a model on this
+     computer or on a project's server, whose **Server address
+     (OpenAI-compatible)** is written underneath;
+   * **StratiGraph node (by role)**, the node EMStudio is connected to, which
+     chooses the model for each task by its role.
+
+   **Model** may stay empty for the provider's default. For the last two
+   providers, **Models offered** lists the models that the server or the node
+   declares, grouped by role where the node has roles; **Ask again** asks for
+   the list once more, and **Write by hand…** brings back the field. The
+   models of the Qwen family are excluded from StratiGraph, and the page says
+   so as soon as one is chosen.
+
+   A line under the form says what the choice means. Claude is an external
+   service, and what it writes leaves this computer. An OpenAI-compatible model
+   without a node is attributed with the model, the address and «not
+   validated», even when it runs on this computer. Only a node can say that a
+   model is sovereign, and it says who answered each time.
+
+   When the node would pass a task to a service of a third party, EMStudio asks
+   first, in the window **Send to a third party's service?**: it names the
+   service, where it runs and the material under embargo in the study, with
+   who deposited it. **Cancel** is the default. A **Send** holds until the
+   session closes, for that node, that service and that study, and it is asked
+   again if the material under embargo changes.
+
+   The **API key** concerns Claude only, and the fields for it appear only with
+   that provider. It is pasted and saved with **Save key**, and **Remove**
+   deletes it. The field stays empty after saving: the key can be replaced or
+   removed, and it is never shown again.
 
    .. tab-set::
       :sync-group: platform
@@ -221,10 +253,25 @@ Developer
    **Show node UUIDs (inspector)** shows each node's identifier in the
    Inspector. It is off by default.
 
+Functions with a switch of their own
+   Two functions in *beta*, each with its own switch, off by default. **A
+   tileset (3D Tiles) from a textured mesh** adds **Tileset (3D Tiles)** to the
+   destinations of ``Archive ▸ Files ▸ Optimize``: a textured OBJ is cut into
+   tiles, validated, packed and registered as a version of the model, so that
+   the Space loads a large model a piece at a time. **Blender launched from
+   EMStudio** adds the section **Blender (the second way)** to the same
+   window: EMStudio finds the Blender of this computer, asks which add-ons it
+   has and runs it in the background. It needs EMStudio's service on this
+   computer.
+
 Experimental functions
    **Turn on the experimental functions on this machine** opens functions still
    being tried. Under the switch the page names the ones it holds today. It is
    off by default and takes effect after a reload.
+
+   Today it holds one function, **The site and its footprint**: a site becomes
+   a node, the GIS layers hang from it, and its footprint is drawn from the
+   proxies of its units. It is experimental, and may change.
 
 Colours
 -------
@@ -271,8 +318,9 @@ filters **All**, **Installed**, **Updates** and the chips **Data**, **Code**,
 **Data + code**. One row per extension, grouped by repository, with its state
 and one action; opened, **What it contains** and **Where you will find it**,
 with **Show me**. At the foot, the counts, **Update all (…)**, **Clean up…**,
-**Folders** and **How to build an extension**. With the experimental functions
-on, the last row is the **Development folder**.
+**Folders** and **How to build an extension**. The last row is the
+**Development folder**, marked *beta*: the plugins of a folder of this
+computer load where they are, without being installed.
 
 Under the extensions, the section **Commands of the plugins** lists each plugin
 loaded on this computer with its commands and its panels, and the plugins that

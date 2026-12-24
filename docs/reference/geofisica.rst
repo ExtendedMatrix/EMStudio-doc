@@ -5,7 +5,7 @@ The Geofisica package
 
 *What the geophysics package adds to EMStudio: the formats it reads, the import panel, the Space, the tools and the Inspector section.*
 
-**Geofisica** 0.1.0 is a mixed package of the official list of the Extended
+**Geofisica** 0.1.1 is a mixed package of the official list of the Extended
 Matrix: its data are the vocabularies of methods, quantities and anomalies and
 the colour schemes; its code reads stacks, writes them into the graph and draws
 them. The tasks are in :doc:`/how-to/bring-in/bring-in-a-geophysical-stack` and
@@ -23,6 +23,9 @@ them. The tasks are in :doc:`/how-to/bring-in/bring-in-a-geophysical-stack` and
    * - Code
      - module ``geofisica``, for EMStudio and Blender; licence
        GPL-3.0-or-later; it needs the ``em`` API 1.2 or later
+   * - Scope
+     - **community**: its profile belongs to a community of practice, not to a
+       single project
    * - Permission
      - **files**: reads the chosen geophysical stacks and writes their slice
        cache
@@ -77,6 +80,9 @@ Where it appears
 
    * - Where
      - What
+   * - **What do you want to do today?**
+     - the profile, once installed, is listed among **Other communities
+       (installed profiles)**
    * - ``File ▸ Bring in…``, **A folder…**
      - **Geophysical stack**: reads a folder and opens the panel with it
    * - ``File ▸ Bring in…``, **Files…**
