@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"POT-Creation-Date: 2026-12-25 14:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -42,7 +42,7 @@ msgstr ""
 
 msgid ""
 "**Everywhere**: the keys of the whole application, such as saving, the "
-"settings, the chip's panel at **Where I work** and adding a node."
+"settings, the chip's panel at **Where you work** and adding a node."
 msgstr ""
 
 msgid ""
@@ -93,6 +93,12 @@ msgid ""
 msgstr ""
 
 msgid ""
+"The column **Touch** gives the same action with the fingers, on a tablet "
+"or a touch screen, where there is one; a dash means that the action has a"
+" key or a mouse gesture only."
+msgstr ""
+
+msgid ""
 "On the web the browser keeps some keys for itself, for example the one "
 "that closes the tab: the last table, *In the menus*, says which keys the "
 "menus show and which of them the web leaves to the browser."
@@ -110,6 +116,9 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
+msgid "Touch"
+msgstr ""
+
 msgid ":kbd:`⌘N`"
 msgstr ""
 
@@ -117,6 +126,9 @@ msgid ":kbd:`Ctrl+N`"
 msgstr ""
 
 msgid "New graph"
+msgstr ""
+
+msgid "—"
 msgstr ""
 
 msgid ":kbd:`⌘S`"
@@ -134,7 +146,8 @@ msgstr ""
 msgid ":kbd:`Ctrl+Shift+S`"
 msgstr ""
 
-msgid "Save As…"
+#, fuzzy
+msgid "Save as…"
 msgstr "Zapisz jako…"
 
 msgid ":kbd:`⌘,`"
@@ -281,7 +294,13 @@ msgstr ""
 msgid "Pan"
 msgstr ""
 
+msgid "one finger on the empty canvas, or two fingers"
+msgstr ""
+
 msgid "middle button + drag"
+msgstr ""
+
+msgid "two fingers, anywhere"
 msgstr ""
 
 msgid "wheel"
@@ -290,10 +309,16 @@ msgstr ""
 msgid "Zoom at the pointer"
 msgstr ""
 
+msgid "pinch"
+msgstr ""
+
 msgid "click"
 msgstr ""
 
 msgid "Select"
+msgstr ""
+
+msgid "tap"
 msgstr ""
 
 msgid "⇧/⌘ click"
@@ -302,10 +327,22 @@ msgstr ""
 msgid "Add to / remove from the selection"
 msgstr ""
 
+msgid "drag a node"
+msgstr ""
+
+msgid "Move a node (Matrix: change its lane or group)"
+msgstr ""
+
+msgid "tap to select it, then drag it"
+msgstr ""
+
 msgid "drag on the empty canvas"
 msgstr ""
 
 msgid "Select with a rectangle"
+msgstr ""
+
+msgid "long press on the empty canvas, then drag"
 msgstr ""
 
 msgid "double-click"
@@ -314,10 +351,16 @@ msgstr ""
 msgid "Enter a group"
 msgstr ""
 
+msgid "double tap"
+msgstr ""
+
 msgid "drag from the handle"
 msgstr ""
 
 msgid "Connect two nodes"
+msgstr ""
+
+msgid "drag the handle"
 msgstr ""
 
 msgid "⇧/⌥ release"
@@ -350,13 +393,13 @@ msgstr ""
 msgid "The menu of a node or of the empty canvas"
 msgstr ""
 
+msgid "long press"
+msgstr ""
+
 msgid "right click on a lane"
 msgstr ""
 
 msgid "Reflow the lane, new epoch, check the chronology"
-msgstr ""
-
-msgid "long press"
 msgstr ""
 
 msgid "The add menu, on touch"
@@ -435,9 +478,15 @@ msgstr ""
 msgid "Orbit"
 msgstr ""
 
+msgid "one finger"
+msgstr ""
+
 msgid ""
 "Shift + middle drag · Shift + two fingers · Shift + left drag (while the "
 "left does not select)"
+msgstr ""
+
+msgid "two fingers"
 msgstr ""
 
 msgid "right drag (two fingers pressed on a trackpad)"
@@ -822,7 +871,8 @@ msgstr "Plik ▸ Otwórz…"
 msgid "File ▸ Save"
 msgstr "Plik ▸ Zapisz"
 
-msgid "File ▸ Save As…"
+#, fuzzy
+msgid "File ▸ Save as…"
 msgstr "Plik ▸ Zapisz jako…"
 
 msgid ":kbd:`⌥⌘S`"
@@ -905,5 +955,12 @@ msgstr ""
 #~ " application, such as saving, the "
 #~ "settings, the chip's menu at **Where "
 #~ "you work** and adding a node."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Everywhere**: the keys of the whole"
+#~ " application, such as saving, the "
+#~ "settings, the chip's panel at **Where"
+#~ " I work** and adding a node."
 #~ msgstr ""
 

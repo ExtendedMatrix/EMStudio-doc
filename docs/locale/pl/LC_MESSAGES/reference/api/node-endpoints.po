@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.219\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"POT-Creation-Date: 2026-12-25 14:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -53,7 +53,7 @@ msgstr ""
 
 msgid ""
 "Every call carries ``Authorization: Bearer`` with the person's token, "
-"given by the node at sign-in. The routes below start from the node's "
+"given by the node at login. The routes below start from the node's "
 "address (for example ``https://node.example.org/em``)."
 msgstr ""
 
@@ -65,7 +65,7 @@ msgstr ""
 
 msgid ""
 "``/v1/health`` answers whether a node is there; ``/v1/node`` describes "
-"it; ``/v1/auth-config`` says how to sign in; ``/v1/whoami`` says who the "
+"it; ``/v1/auth-config`` says how to log in; ``/v1/whoami`` says who the "
 "token is; ``/v1/handoff/redeem`` turns the link from another editor into "
 "a session (see :doc:`/how-to/rooms/open-in-the-other-editor`)."
 msgstr ""
@@ -226,6 +226,9 @@ msgstr ""
 msgid "``/v1/node``"
 msgstr ""
 
+msgid "``/v1/photogrammetry``"
+msgstr ""
+
 msgid "``/v1/rooms``"
 msgstr ""
 
@@ -321,6 +324,19 @@ msgstr ""
 msgid "``hub.ts``"
 msgstr ""
 
+#, python-brace-format
+msgid "``/v1/rooms/{r}/asset``"
+msgstr ""
+
+msgid "``store-url.ts``"
+msgstr ""
+
+msgid "``/v1/training/catalog``"
+msgstr ""
+
+msgid "``training-door.ts``"
+msgstr ""
+
 msgid "``/v1/vocabularies/catalog.json``"
 msgstr ""
 
@@ -338,4 +354,24 @@ msgstr ""
 
 msgid ":doc:`/how-to/rooms/index`, the rooms step by step."
 msgstr ""
+
+#~ msgid ""
+#~ "Every call carries ``Authorization: Bearer``"
+#~ " with the person's token, given by"
+#~ " the node at sign-in. The "
+#~ "routes below start from the node's "
+#~ "address (for example "
+#~ "``https://node.example.org/em``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``/v1/health`` answers whether a node is"
+#~ " there; ``/v1/node`` describes it; ``/v1"
+#~ "/auth-config`` says how to sign in;"
+#~ " ``/v1/whoami`` says who the token "
+#~ "is; ``/v1/handoff/redeem`` turns the link "
+#~ "from another editor into a session "
+#~ "(see :doc:`/how-to/rooms/open-in-the-"
+#~ "other-editor`)."
+#~ msgstr ""
 

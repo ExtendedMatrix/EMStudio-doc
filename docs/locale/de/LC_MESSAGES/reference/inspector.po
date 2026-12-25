@@ -677,8 +677,9 @@ msgid ""
 "bridge."
 msgstr ""
 
+#, fuzzy
 msgid "Position"
-msgstr ""
+msgstr "Position"
 
 msgid ""
 "Every object with a place in the Space — a model, a tileset, a proxy, a "
