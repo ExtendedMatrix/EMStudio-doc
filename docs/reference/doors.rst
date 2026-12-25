@@ -5,8 +5,7 @@ The start: What do you want to do?
 
 *An intention first, then the windows: the screen that opens EMStudio.*
 
-When EMStudio starts with nothing open, it shows the screen **What do you want
-to do today?**. It asks what you came to do, not which window you need: each
+When EMStudio starts with nothing open, it shows the screen **What do you want to do?**. It asks what you came to do, not which window you need: each
 answer is a **door**, and a door opens the study in the workspace and the facet
 that suit that intention, with one first gesture ready. The graph is the same
 whichever door you take; only the way into it changes.

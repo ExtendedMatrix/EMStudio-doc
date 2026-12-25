@@ -17,7 +17,7 @@ with ``em_api_min`` (see :doc:`/extending/envelope`).
 Where it runs
 -------------
 
-**The Python Console** and **the Script Editor**
+**The Python console** and **the Script Editor**
    Two windows of EMStudio desktop, both marked *beta*. They share one session:
    a name defined in the console is there for the next script, and the other
    way round. The **Scripting** workspace has both ready. The console starts

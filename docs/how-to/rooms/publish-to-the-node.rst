@@ -7,7 +7,7 @@ Publish a study to the node
 
 Publishing is an act of its own, and it has its own flow. It is not a step of
 the chip's panel and it is not the save of a file: ``File ▸ Save`` and
-``File ▸ Save As…`` put a copy on your disk, and need nothing of what follows.
+``File ▸ Save as…`` put a copy on your disk, and need nothing of what follows.
 The flow gathers in one place the three things a publication needs, says what
 is still missing where it belongs, and offers the button that does it.
 
@@ -22,7 +22,7 @@ Before you start
 - Open the study you want to publish (see :doc:`/how-to/files/open-save-recent`),
   or enter the room that holds it (see :doc:`enter-and-share-a-room`).
 - Nothing else is required to open the flow: what is missing (an author, the
-  verification of the ORCID iD, a node, the sign-in, a room) is asked inside it.
+  verification of the ORCID iD, a node, the login, a room) is asked inside it.
   The tooltip of **Publish…** names in advance what is still missing.
 
 Open the flow
@@ -34,7 +34,7 @@ the node** opens under the button, in three parts. **✕** or **Cancel** closes
 it.
 
 .. image:: /_static/screens/menus/publish-flow.png
-   :alt: The panel Publish to the node with its three parts: What, Who signs and where, with the request to sign in on the node, and Licence and embargo; the buttons Publish and Cancel.
+   :alt: The panel Publish to the node with its three parts: What, Who signs and where, with the request to log in to the node, and Licence and embargo; the buttons Publish and Cancel.
 
 What
 ^^^^
@@ -67,8 +67,7 @@ missing:
    **Use this node** makes the node the active one. A node that does not answer
    is named, with **Try again**. Otherwise the line reads **On**, followed by
    the node.
-#. **The sign-in.** If you have not entered the node, press **Enter with
-   ORCID** or **Enter with the node's password**. After the sign-in the flow
+#. **The login.** If you have not logged in to the node, press **Log in with ORCID** or **Log in with the node's password**. After the login the flow
    opens again by itself, with the choices you had made.
 #. **Into which room.** The node lists the rooms you can write in: those where
    you are owner, admin or editor, each with your role. The room you are in
@@ -104,7 +103,7 @@ What you get
   where you have entered, in a room you can write in, with its licences and the
   embargo of this publication chosen.
 - The room and the embargo you chose are kept while the flow is closed, and
-  across a sign-in on the node, until the window is closed. Nothing of them is
+  across a login to the node, until the window is closed. Nothing of them is
   written in the study.
 
 A study published by a node's Catalog is then opened by others to read, and
@@ -114,7 +113,7 @@ cannot be changed in place: whoever wants to work on it creates a room from it
 See also
 --------
 
-- :doc:`sign-in`, for the author, the node and the sign-in.
+- :doc:`sign-in`, for the author, the node and the login.
 - :doc:`bring-a-file-into-a-room` and :doc:`enter-and-share-a-room`, for the
   room the study lives in.
 - :doc:`/how-to/files/pin-a-version`, to fix the version a citation points at.

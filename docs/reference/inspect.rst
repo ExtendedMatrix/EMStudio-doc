@@ -6,8 +6,7 @@ Inspect
 *What a graph holds, before you choose what to do with it.*
 
 ``Window ▸ Inspect`` opens a panel on the right with one card for each graph
-loaded. It is also the door **Inspect a graph** of the start screen, *What do
-you want to do today?* (see :doc:`doors`), and the place to look when a graph
+loaded. It is also the door **Inspect a graph** of the start screen, *What do you want to do?* (see :doc:`doors`), and the place to look when a graph
 arrives from someone else: it reads the graphs, and writes only the object you
 confirm.
 

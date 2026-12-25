@@ -155,7 +155,7 @@ folder), **Space ▸ sidebar (N) ▸ tab «…»** (the tab of its panels, named
 extension unless they name one; or **A window of its own**), **Space ▸ Layers**,
 **Space ▸ toolbar (T)**, **Inspector** (a section, and the kind of node it
 reads), **File ▸ Import** and **File ▸ Export**,
-**Command search (F3) · Preferences ▸ Extensions** (a command of the plugin
+**Command search (F3) · Settings ▸ Extensions ▸ Commands of the plugins** (a command of the plugin
 that no menu draws), **A node's context menu**, **Checks**, **Tabular ▸
 Columns**, **Status bar**, **Narrative ▸ Export**, **Vocabularies** (in the
 Inspector's pickers), and **Python**, the line that runs a command from the

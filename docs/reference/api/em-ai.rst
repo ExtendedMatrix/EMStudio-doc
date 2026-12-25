@@ -7,7 +7,7 @@ em.ai: language models from Python
 roles, the question and what it returns, the round of work, the count, the deposit
 of a result, and the reference of the interface.*
 
-``em.ai`` lets a script in the **Python Console** or the **Script Editor**, or
+``em.ai`` lets a script in the **Python console** or the **Script Editor**, or
 a plugin, ask a language model without a client of its own and without a key.
 s3Dgraphy declares the interface; EMStudio gives it through its bridge. Where
 no host gives it (the command line, EM Tools), ``em.ai.available`` is
@@ -46,7 +46,7 @@ The three sources
 ``em.ai.sources()`` says where the models come from and which source ``ask``
 uses now:
 
-- **a StratiGraph node** EMStudio is connected to and signed in to: every
+- **a StratiGraph node** EMStudio is connected to and logged in to: every
   question goes there, by role, and the node chooses the model (a sovereign
   one first), counts the call and gives its receipt;
 - **an OpenAI-compatible server** (a project's server, vLLM, LiteLLM), at the

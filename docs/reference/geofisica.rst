@@ -80,7 +80,7 @@ Where it appears
 
    * - Where
      - What
-   * - **What do you want to do today?**
+   * - **What do you want to do?**
      - the profile, once installed, is listed among **Other communities
        (installed profiles)**
    * - ``File ▸ Bring in…``, **A folder…**

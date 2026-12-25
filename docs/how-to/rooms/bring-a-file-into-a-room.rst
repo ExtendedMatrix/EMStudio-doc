@@ -17,7 +17,7 @@ Before you start
   The files the graph cites with a relative path are looked for in the folder of
   the ``.em.json``, and in the DosCo folders the file declares.
 - Do the three steps of the chip's panel at the top right: an **Author**, a
-  **Node** that answers, and **Sign in** on it (see :doc:`sign-in`). If one is
+  **Node** that answers, and **Log in** to it (see :doc:`sign-in`). If one is
   missing, the gesture opens the panel at that step and goes on by itself once it
   is done.
 - The files are read where they are on your computer, by EMStudio's local
@@ -83,7 +83,7 @@ What you get
 - What goes up is visible only to the room's participants, unless its resource
   node (or its lot) says otherwise.
 - Your ``.em.json`` on the disk is unchanged. To keep a copy of the room's
-  study on your disk, use ``File ▸ Save As…``.
+  study on your disk, use ``File ▸ Save as…``.
 
 If a room with that name already exists on the node, it is taken up again only
 when you are its owner or an admin, as after **Later**. For anybody else the
@@ -93,8 +93,7 @@ instead, or choose another name.
 Send more files later
 ---------------------
 
-Inside a room, **Resources of the room…**, under **Room** in the tab **Where I
-work** of the chip's panel, opens the same window for the room you are in, for
+Inside a room, **Resources of the room…**, under **Room** in the tab **Where you work** of the chip's panel, opens the same window for the room you are in, for
 its owner and its admins: the files the graph cites that the room already holds
 appear under **Already in the room's storage**, and the others can be sent as
 above.

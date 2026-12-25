@@ -83,8 +83,8 @@ The yes ends with the session. To take it back before then, do one of these:
 
 - close EMStudio, or reload the page in the web version;
 - choose another node, in the chip's panel;
-- leave the node (**Leave this node**, in the tab **Me** of the chip's panel)
-  or sign in as another user (see :doc:`sign-in`).
+- leave the node (**Log out of this node**, in the tab **Me** of the chip's panel)
+  or log in as another user (see :doc:`sign-in`).
 
 At the next request the window asks again.
 

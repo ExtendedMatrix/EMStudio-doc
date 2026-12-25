@@ -14,9 +14,7 @@ with who wrote them and when. The import reads the file as it is (see
 :doc:`read-a-table-through-a-mapping`); this page is about writing it.
 
 The file is edited in the mapping editor of the Import menu, a window titled
-**Mapping editor**. EMStudio has an older window with the same title, the one
-that opens already filled from an auxiliary file in the **EMtree** and from
-StratiMiner: this page describes the one of the Import menu.
+**Mapping editor**. The older window that opens already filled from an auxiliary file in the **EMtree** and from StratiMiner is titled **Read with a mapping**, like the window of the import: this page describes the editor of the Import menu.
 
 Before you start
 ----------------
@@ -33,8 +31,7 @@ Open the editor
 
 Choose ``File ▸ Import ▸ Mapping editor…``. The **Mapping editor** opens in a
 window of its own, which you can move, resize and enlarge to fill the page. The
-same window opens from **Open in the mapping editor** in the **Import with a
-mapping** window, already filled with the mapping and the file being imported.
+same window opens from **Open in the mapping editor** in the **Read with a mapping** window, already filled with the mapping and the file being imported.
 
 .. image:: /_static/screens/windows/mapping-editor.jpg
    :alt: The Mapping editor with the pyArchInit mapping open on the example table: the counts of the connectors at the top, the fields of the source on the left, the arrivals on the right, the connectors between them, the Selected entry panel with the label of the units, and the coverage of the example at the foot.

@@ -41,7 +41,7 @@ of each says its name and what it reads.
    * - Tool
      - Clicks
      - What it reads
-   * - **Spot height** (⌖)
+   * - **Height of a point** (⌖)
      - one click on the model
      - the height of that point
    * - **Impost height** (⊤)

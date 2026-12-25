@@ -19,7 +19,7 @@ Before you start
 - Bring the study into a room (``File ▸ Room ▸ Bring this into a new room…``)
   and stay in that room. The bucket belongs to a room: outside a room the
   command says so and offers to bring the study into one.
-- Sign in on the node. You need to be an editor of the room.
+- Log in to the node. You need to be an editor of the room.
 - The files are read on this computer, through the bridge. A
   file only in the cloud (OneDrive «online only») or missing is listed and
   left as it is.

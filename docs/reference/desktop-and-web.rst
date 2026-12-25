@@ -9,14 +9,14 @@ EMStudio is one application with two ways of reaching it. The **desktop
 application** runs on macOS, Windows and Linux and brings its own local helper,
 the *bridge*, which reads and writes the files of this computer. The **web
 version** is the same editor served by a StratiGraph node at the address
-``/em/studio/`` of that node: you reach it with a browser and sign in to the node.
+``/em/studio/`` of that node: you reach it with a browser and log in to the node.
 
 The windows, the workspaces, the graph and almost every command are the same in
 both. They differ where a browser and a desktop program are different by nature:
 a page in a browser receives the content of a file but never learns where the file
 lives on the disk, it cannot choose a folder through the system's dialog, and it
 saves by downloading. The table below lists every difference of version
-1.6.0-dev.219, grouped by theme.
+1.6.0-dev.220, grouped by theme.
 
 .. list-table::
    :header-rows: 1
@@ -38,7 +38,7 @@ saves by downloading. The table below lists every difference of version
      - EMStudio asks where to write the ``….pinned.em.json``, as every export
        does, and says where it wrote it.
      - The ``….pinned.em.json`` is downloaded by the browser.
-   * - **Save As…**
+   * - **Save as…**
      - The system's dialog proposes the file's own folder. In another folder,
        EMStudio offers to rewrite the paths of the resources so that they still
        point at the same files.
@@ -49,7 +49,7 @@ saves by downloading. The table below lists every difference of version
        so, and you can remove it from the list.
      - A file dropped into the browser has no path: drag it in again to reopen
        it. A recent room reopens on both platforms.
-   * - The recent studies of **What do you want to do today?**
+   * - The recent studies of **What do you want to do?**
      - A click on a recent study reopens it.
      - A study opened from the browser is shown in grey, because it cannot be
        reopened from there. A recent room reopens.
@@ -112,15 +112,15 @@ saves by downloading. The table below lists every difference of version
      - The window becomes a window of the system, kept above the main window.
      - The window becomes a separate browser window, a pop-up: when the browser
        blocks it, EMStudio asks you to allow pop-ups for the site.
-   * - Signing in to a node (the chip's panel, tab **Me**)
-     - The sign-in runs in the system's browser and comes back to the
+   * - Logging in to a node (the chip's panel, tab **Me**)
+     - The login runs in the system's browser and comes back to the
        application; when it does not, the node's answer is pasted in **Paste
-       the node's answer**. EMStudio asks to sign in only when you ask.
-     - The sign-in runs in the same page. EMStudio can renew it quietly.
+       the node's answer**. EMStudio asks to log in only when you ask.
+     - The login runs in the same page. EMStudio can renew it quietly.
    * - **Verify with ORCID**
      - The application goes straight to ORCID.
      - On the node's default configuration, the verification goes through the
-       node's own ORCID sign-in.
+       node's own ORCID login.
    * - The node
      - None until you configure one in **Settings… ▸ Connections**.
      - The node that serves the page, found from the page's own address.

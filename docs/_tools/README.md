@@ -20,11 +20,11 @@ the English dictionary of `i18n.ts`, and the reStructuredText helpers.
 From the root of EMStudio-doc, with the repository's virtual environment:
 
 ```sh
-.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
-.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
-.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219 \
+.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
+.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
+.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220 \
     --s3dgraphy ~/Documents/GitHub/s3Dgraphy
-.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev234
+.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev241
 .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -35,7 +35,7 @@ From the root of EMStudio-doc, with the repository's virtual environment:
 * The generated files are committed: Read the Docs builds them as they are, without
   EMStudio.
 * `api_reference.py` reads s3Dgraphy at the release EMStudio pins in
-  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev234`), unless
+  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev241`), unless
   `--s3dgraphy-ref` names another; `extending.py` takes the same tag with `--ref`.
   The docstrings and the notes of the code are taken as they are, without the ids of
   the MICRO that wrote them; a route of the bridge is described by the first sentence
@@ -84,7 +84,7 @@ labels of each language's block of `i18n.ts`, so that the reader finds the words
 on the screen:
 
 ```sh
-.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
+.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
 ```
 
 It fills only empty strings and marks *fuzzy* those whose context is uncertain.
@@ -109,10 +109,10 @@ pictures may show is a neutral one: no `/tmp`, no person's name.
 ```sh
 # the web build of the version the manual describes (the community build:
 # `npm run build`, not build:lab), and s3Dgraphy at the release the tag pins
-T=v1.6.0-dev.219
+T=v1.6.0-dev.220
 mkdir -p /tmp/emstudio-bench /tmp/s3d-bench
 git -C ~/Documents/GitHub/EMStudio archive $T | tar -x -C /tmp/emstudio-bench
-git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev234 src | tar -x -C /tmp/s3d-bench
+git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev241 src | tar -x -C /tmp/s3d-bench
 cd /tmp/emstudio-bench/frontend && npm ci && npm run build
 npx vite preview --port 5336 --strictPort --host localhost &   # localhost:5336/em/studio/
 

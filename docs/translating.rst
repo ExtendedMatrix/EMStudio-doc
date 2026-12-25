@@ -64,7 +64,7 @@ Update the catalogues after the English has changed
 
    .. code-block:: bash
 
-      .venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219
+      .venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
 
    Give the tag of the version that the manual describes, the same as ``version``
    in ``docs/conf.py``.
@@ -93,7 +93,7 @@ The labels of the interface
 ---------------------------
 
 The manual names every menu, window, workspace, command and field with its English
-label, written in bold or in a menu path such as ``File ▸ Save As…``. A reader of
+label, written in bold or in a menu path such as ``File ▸ Save as…``. A reader of
 another language must find the label of their own interface, letter by letter.
 ``docs/_tools/ui_terms.py`` takes these labels from EMStudio's dictionary,
 ``frontend/src/i18n.ts``, the same that the application draws, and writes them into

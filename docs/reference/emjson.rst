@@ -133,7 +133,7 @@ file: it counts the revisions of the study itself, with a digest of its content.
 the stable thing that a DOI minted by the Catalog points at.
 
 The header may also keep where the study started from, in ``header.em_path``:
-the choice made in **What do you want to do today?** (the door), the materials
+the choice made in **What do you want to do?** (the door), the materials
 the study had at the start (its **Starting inventory**), each *to bring* or *brought in*, and the
 facets the study looks through. It is metadata of the container, never a field
 of a node.

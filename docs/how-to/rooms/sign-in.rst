@@ -1,7 +1,7 @@
 .. _how-to-rooms-sign-in:
 
-Sign in with ORCID and to a node
-================================
+Log in with ORCID and to a node
+===============================
 
 *Declare who you are and reach your StratiGraph node.*
 
@@ -18,9 +18,9 @@ where you are working: **On this computer** with its sign, the application you
 are linked to (**Blender**), or the room with the faces of who is in it. The
 panel has three tabs, each with a dot in its title, green when it is done and
 hollow when something is still to do: **Me** (the author and your account on
-the node), **Where I work** and **My space**. The label at the left of the
+the node), **Where you work** and **My space**. The label at the left of the
 status bar (:kbd:`⇧⌘L` on the Mac, :kbd:`Ctrl+Shift+L` elsewhere) opens the
-same panel on the tab **Where I work**.
+same panel on the tab **Where you work**.
 
 Say who signs
 -------------
@@ -29,7 +29,7 @@ An author can be declared offline: nobody has to confirm it for you to start
 working and saving.
 
 .. image:: /_static/screens/menus/who.png
-   :alt: The chip's panel with its three tabs, Me, Where I work and My space; the tab Me shows the section Author with the button Say who signs…, and below it the section Node and account.
+   :alt: The chip's panel with its three tabs, Me, Where you work and My space; the tab Me shows the section Author with the button Say who signs…, and below it the section Node and account.
 
 #. Open the chip's panel. In the tab **Me**, section **Author**, press **Say who signs…**.
    The panel **Who you are** opens.
@@ -44,7 +44,7 @@ needs a verification. Once verified the ring is solid, and green when a node
 has accredited you.
 
 To change the name later, or to keep several people on one field laptop, use
-**Edit in Settings › Identity**: the **Identity** tab of ``Settings…`` lists the
+**Edit in Settings ▸ Identity**: the **Identity** tab of ``Settings…`` lists the
 identities known on this computer, with **Use** and **Forget** for each (see
 :doc:`/reference/settings`).
 
@@ -62,7 +62,7 @@ Verify the iD with ORCID
       .. tab-item:: Desktop
          :sync: desktop
 
-         ORCID opens in the system's browser. Sign in there; EMStudio comes
+         ORCID opens in the system's browser. Log in there; EMStudio comes
          back by itself and reads your verified iD. If it does not come back,
          the page shows a code: paste it in the field **Paste ORCID's answer**
          of the panel and press **Use it**.
@@ -71,9 +71,9 @@ Verify the iD with ORCID
          :sync: web
 
          In the web version on a node's default configuration, the
-         verification goes through the node's own ORCID sign-in: the line says
+         verification goes through the node's own ORCID login: the line says
          **ORCID, through the node**, followed by the node's name. The page
-         goes to the sign-in and comes back with the iD verified. A web page
+         goes to the login page and comes back with the iD verified. A web page
          with an ORCID client of its own, set in **Settings… ▸ Identity**, goes
          straight to ORCID instead.
 
@@ -127,18 +127,18 @@ node…** opens the same list to add one.
 
 While something is still missing, the tab **Me** says it in one line at its top,
 and marks the section concerned: *To do: say who signs*, *To do: choose a node*,
-or *To do: enter the node …, with ORCID or with the node's password*.
+or *To do: log in to the node … — with ORCID or with the node's password*.
 
-Sign in to the node
--------------------
+Log in to the node
+------------------
 
 #. In the tab **Me**, under **Node and account**, one line says the node,
-   whether it answers and how you entered it (at first **not entered**), with
-   the buttons to enter beside it. **Another node…** below it opens the node
+   whether it answers and how you logged in (at first **not logged in**), with
+   the buttons to log in beside it. **Another node…** below it opens the node
    selector in place.
-#. Press **Enter with ORCID**: the node signs you in through ORCID and accredits
+#. Press **Log in with ORCID**: the node logs you in through ORCID and accredits
    you, so that you may publish on it. Where the node has no internet, press
-   **Enter with the node's password** instead and give your iD and the password
+   **Log in with the node's password** instead and give your iD and the password
    that the node's manager gave you: the node attests who you are, without
    ORCID.
 
@@ -148,37 +148,35 @@ Sign in to the node
       .. tab-item:: Desktop
          :sync: desktop
 
-         The node's sign-in page opens in the system's browser. Sign in there:
+         The node's login page opens in the system's browser. Log in there:
          EMStudio comes back by itself. If it does not, copy the address the
          browser was sent to (it starts with
          ``org.extendedmatrix.emstudio:/oidc-return``) and paste it in the
          field **Paste the node's answer** of the panel **Who you are**, then
-         press **Use it**. The desktop application signs in only when you ask.
+         press **Use it**. The desktop application logs in only when you ask.
 
       .. tab-item:: Web
          :sync: web
 
-         The page goes to the node's sign-in and comes back to where you were,
+         The page goes to the node's login page and comes back to where you were,
          with the study you had open still on it. While the node's session is
          alive, EMStudio renews the access by itself.
 
 #. Back in the panel, the node's line reads **accredited** (with ORCID) or
-   **entered as declared** (with the node's password), followed by the name the
+   **logged in as declared** (with the node's password), followed by the name the
    node knows you by. The tabs **Me** and **My space** get their green dot, and
-   **My space** lists your rooms on the node. Before you enter, **My space** is
-   a single line that says so, with the button to enter.
+   **My space** lists your rooms on the node. Before you log in, **My space** is
+   a single line that says so, with the button to log in.
 
 If the node knows you by another name than the author of this computer, the
 panel says so in one line: in a room, what you do is signed by the node's
 person.
 
-Sign out
---------
+Log out
+-------
 
-**Leave this node**, in the tab **Me**, forgets this session's access and
-closes the room you are in; your identity on this computer stays. **Sign in as
-another user** leaves the node and asks for user and password again. **Sign out
-of this identity**, at the foot of the panel **Who you are**, forgets the author
+**Log out of this node**, in the tab **Me**, forgets this session's access and
+closes the room you are in; your identity on this computer stays. **Log in as another user** logs out of the node and asks for user and password again. **Log out of this identity**, at the foot of the panel **Who you are**, forgets the author
 on this computer; what was already signed keeps its signature.
 
 What you get
@@ -193,9 +191,9 @@ Publishing is not a step of this panel: **Publish…**, at the top right, opens
 its own flow, in three parts: **What** (the study and what is held back as
 study-only), **Who signs, and where** (the node and the room) and **Licence
 and embargo**. When something is missing (nobody signs, the iD is not
-verified, you have not entered the node, no room is chosen) the flow says it in
+verified, you have not logged in to the node, no room is chosen) the flow says it in
 its own place with the button that does it, and goes on from where it was once
-it is done; after a sign-in on the node it opens again by itself. **Publish…**
+it is done; after a login to the node it opens again by itself. **Publish…**
 in the tab **My space** opens the same flow (see :doc:`publish-to-the-node`).
 
 See also

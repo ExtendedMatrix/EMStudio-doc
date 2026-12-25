@@ -50,11 +50,11 @@ citation.**
   others can cite. EMStudio opens it from the Catalog **to read**: a change is
   taken back, **Save** says there is nothing to save, and the published version stays exactly
   as it was cited. New work on it continues in a room, with **Create a room
-  from here**, or, on the desktop, in a copy of your own made with **Save As…**;
+  from here**, or, on the desktop, in a copy of your own made with **Save as…**;
   it may become a new published version in its turn.
 
 One passes from one keeper to another only with an explicit gesture:
-**Bring this into a new room…** turns a file into a room; ``File ▸ Save As…``,
+**Bring this into a new room…** turns a file into a room; ``File ▸ Save as…``,
 inside a room, makes a copy of the room's study on your disk; a node publishes a
 room's study in its Catalog. Each gesture is named, so that there are never two
 copies that both believe they are the original.
@@ -95,12 +95,12 @@ other way round (see :doc:`/how-to/extensions/live-sync-with-em-tools`). This
 tight link belongs to one person's tools, on the same computer or the same
 network; it can stay on while you are in a room.
 
-Where I work
-------------
+Where you work
+--------------
 
 The chip at the top right of the window shows the place you are working in
 beside your name, with its sign: the computer, the application by its name, or
-the room with the faces of who is in it. Its tab **Where I work** offers the
+the room with the faces of who is in it. Its tab **Where you work** offers the
 three places as one choice:
 
 - **On this computer**: the files of your disk, the verb *open*;

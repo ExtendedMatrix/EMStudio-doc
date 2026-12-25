@@ -18,7 +18,7 @@ again by ``docs/_tools/api_reference.py``.
 EMStudio has three layers that a program can reach:
 
 - **EM Python**: the ``em`` module of s3Dgraphy, run inside EMStudio desktop in
-  the **Python Console**, the **Script Editor** and the plugins. It reads the
+  the **Python console**, the **Script Editor** and the plugins. It reads the
   open study and writes it through ``em.write``, one undo step at a time.
   ``em.app`` reaches the application (selection, views, the Space, the
   workspaces), ``em.ai`` the language models.

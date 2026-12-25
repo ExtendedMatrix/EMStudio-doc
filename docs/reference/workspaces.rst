@@ -55,7 +55,7 @@ The eight workspaces
      - Outliner · Sheet · 3D scene · Graph in **Matrix** mode · Viewer & card
    * - **Scripting**
      - What can a script do with this graph?
-     - Script Editor · Python Console · Graph in **Matrix** mode
+     - Script Editor · Python console · Graph in **Matrix** mode
 
 Study setup
 ~~~~~~~~~~~
@@ -167,7 +167,7 @@ Scripting
 ~~~~~~~~~
 
 The workspace of the scripts, the last of the bar. The **Script Editor** takes the
-left, with the **Python Console** under it: a script runs in the console's
+left, with the **Python console** under it: a script runs in the console's
 session, and what it prints goes there. A **Graph** window in **Matrix** mode
 stands on the right. There is no Inspector: a script reads the selection
 (``sel``) and the graph (``g``), and what it writes is one step of undo, seen in
@@ -176,7 +176,7 @@ from the window type menu in any area of any workspace. See
 :doc:`/how-to/extensions/python-console`.
 
 .. image:: /_static/screens/workspaces/scripting.jpg
-   :alt: The Scripting workspace: the Script Editor on the left with an empty untitled.py, the Python Console under it, the Matrix on the right with SU001 selected.
+   :alt: The Scripting workspace: the Script Editor on the left with an empty untitled.py, the Python console under it, the Matrix on the right with SU001 selected.
 
 Change a workspace
 ------------------
@@ -201,8 +201,7 @@ New
    both ask a name for the new workspace. **Copy of this arrangement…** starts
    from the arrangement in front of you: arrange the current workspace the way
    you want first. Under **From a model**, **Scripting** starts from the
-   arrangement of the Scripting workspace, the Script Editor above the Python
-   Console beside a Matrix. A workspace made from a model is yours like any
+   arrangement of the Scripting workspace, the Script Editor above the Python console beside a Matrix. A workspace made from a model is yours like any
    other.
 
 Rename

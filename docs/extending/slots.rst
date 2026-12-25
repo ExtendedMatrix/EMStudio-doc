@@ -161,7 +161,7 @@ the data. What you declare is what the person reads, before installing.
    * - ``statusbar@1``
      - **Status bar**
    * - ``menu.tools@1``
-     - **Command search (F3) · Preferences ▸ Extensions**; **Show me** opens
+     - **Command search (F3) · Settings ▸ Extensions ▸ Commands of the plugins**; **Show me** opens
        the command search on the commands of the extension
    * - ``context.node@1``
      - **A node's context menu**

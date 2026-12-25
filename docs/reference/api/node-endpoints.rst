@@ -21,7 +21,7 @@ the language models of its project. EMStudio reaches it in two ways.
   the bytes are the ones the graph names.
 
 Every call carries ``Authorization: Bearer`` with the person's token, given by
-the node at sign-in. The routes below start from the node's address (for
+the node at login. The routes below start from the node's address (for
 example ``https://node.example.org/em``).
 
 What the calls serve
@@ -29,7 +29,7 @@ What the calls serve
 
 **The node and the person**
    ``/v1/health`` answers whether a node is there; ``/v1/node`` describes it;
-   ``/v1/auth-config`` says how to sign in; ``/v1/whoami`` says who the token
+   ``/v1/auth-config`` says how to log in; ``/v1/whoami`` says who the token
    is; ``/v1/handoff/redeem`` turns the link from another editor into a session
    (see :doc:`/how-to/rooms/open-in-the-other-editor`).
 

@@ -19,7 +19,7 @@ while you are in a room.
 Switch between the desktop and the web
 --------------------------------------
 
-#. Open the chip's panel at the top right and go to the tab **Where I work**,
+#. Open the chip's panel at the top right and go to the tab **Where you work**,
    or click the label at the left of the status bar (:kbd:`⇧⌘L` on the Mac,
    :kbd:`Ctrl+Shift+L` elsewhere), which opens the panel on that tab.
 #. Under **Room**, press **Open this room in…**. EMStudio asks the node how to open the room in the other editor.
@@ -44,7 +44,7 @@ Switch between the desktop and the web
          opens in a new tab and says what to install, and EMStudio says that
          nothing opened.
 
-#. In the other editor, sign in to the node if it asks you to (see
+#. In the other editor, log in to the node if it asks you to (see
    :doc:`sign-in`). It then enters the room.
 
 Both editors can stay in the room at the same time: each is one more presence
@@ -58,11 +58,10 @@ EM Tools for Blender works in rooms too. When Blender is in a room, its command
 **Open in EMStudio** opens EMStudio on the same room, with the unit you chose.
 
 - If EMStudio is already in that room, it stays there and brings that unit
-  forward: nothing is signed in again.
-- If EMStudio is signed in on the node but in another room, or in none, it
+  forward: no need to log in again.
+- If EMStudio is logged in to the node but in another room, or in none, it
   enters the room with the access it already has.
-- Otherwise EMStudio asks you to sign in to the node first: on the desktop the
-  sign-in opens in the system's browser, on the web in the same page. Then it
+- Otherwise EMStudio asks you to log in to the node first: on the desktop the login page opens in the system's browser, on the web in the same page. Then it
   enters the room.
 
 To work on the room in Blender, EM Tools enters it from its own panel, as its manual describes.

@@ -30,8 +30,7 @@ study:
 - **Sheets**: what does the recording sheet say of this unit?
 - **Scripting**: what can a script do with this graph?
 
-Before the workspaces comes an intention. At the start EMStudio asks **What do
-you want to do today?** and offers seven doors, from *I document my excavation*
+Before the workspaces comes an intention. At the start EMStudio asks **What do you want to do?** and offers seven doors, from *I document my excavation*
 to *Inspect a graph*: each opens the study in the workspace that suits it, with
 the first gesture ready (see :doc:`reference/doors`). The **Study** window
 describes the whole study, its question, its heritage and its authors, and the
@@ -72,7 +71,7 @@ Templu Mare, make a first study, and bring your first files in as documents.
 Looking for a specific task?
 ----------------------------
 
-Browse the :ref:`how-to` recipes, grouped by workspace: files and projects,
+Browse the :ref:`how-to` recipes, grouped by task: files and projects,
 bringing material in, stratigraphy, sources, space, sheets, archive, narrative,
 rooms, and Blender and extensions.
 
@@ -107,7 +106,7 @@ Choose your path
 .. admonition:: I work on a project with others
    :class: tip
 
-   Sign in to your StratiGraph node with :doc:`how-to/rooms/sign-in`, then
+   Log in to your StratiGraph node with :doc:`how-to/rooms/sign-in`, then
    :doc:`how-to/rooms/create-a-room` or
    :doc:`how-to/rooms/enter-and-share-a-room`.
    :doc:`explanation/open-enter-create` explains where your work lives.

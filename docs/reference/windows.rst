@@ -21,7 +21,7 @@ Change the type
    turns the window into another type, in the same place. It offers **Graph**,
    **Narrative**, **Tabular**, **EMtree**, **Outliner**, **Inspector**,
    **Viewer & card**, **Files**, **Shelf**, **Chronology**, **3D scene**,
-   **Study**, **Index**, and the **Python Console** and the **Script Editor**,
+   **Study**, **Index**, and the **Python console** and the **Script Editor**,
    both marked *beta*. The **Sheet** and the **Plugin panel** are opened by
    their own workspace and by their plugin.
 
@@ -235,7 +235,7 @@ EMtree
    together, as one tree. The Outliner has taken its place in the built-in
    workspaces; it is reached by changing the type of a window.
 
-Python Console
+Python console
    *What does Python say about this graph?* A Python session on the graph, with
    the selection as ``sel`` and the graph as ``g``. It is marked *beta*. It
    stands under the Script Editor in Scripting (see
@@ -245,7 +245,7 @@ Script Editor
    *What can a script do with this graph?* A script written, opened and saved
    in the ``scripts/`` folder of the project (in a browser, kept for the
    project), with **Templates** to start from, and run with **▶ Run Script** in
-   the session of the Python Console, where what it prints appears. It is
+   the session of the Python console, where what it prints appears. It is
    marked *beta*, and it is the main window of Scripting.
 
 Plugin panel

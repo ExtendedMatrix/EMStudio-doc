@@ -59,7 +59,7 @@ can be brought into a room of the node later (see
 
       The development builds of 1.6 carry the number ``1.6.0`` in the file
       name; the release page says which build it is (for example
-      ``v1.6.0-dev.219``). The macOS build is made for Apple silicon (M1 and
+      ``v1.6.0-dev.220``). The macOS build is made for Apple silicon (M1 and
       later). The files ending in ``.sig``, the ``.app.tar.gz`` archive and
       ``latest.json`` serve the application's own updates: you do not need to
       download them.
@@ -111,15 +111,14 @@ can be brought into a room of the node later (see
       node for the address and for an account. There is nothing to install:
       any recent browser opens it.
 
-      **Sign in and enter a room**
+      **Log in and enter a room**
 
       Online, a study lives in a **room** of the node, where the people of
       the project work on it together. (The web version can also open an
       ``.em.json`` from your computer; it gives it back to you as a
       download.) Open the address in the browser, then the chip at the top right of
       the window. Its panel leads you through the steps: you declare who signs,
-      you sign in to the node with **Enter with ORCID** or **Enter with the
-      node's password**, and you choose the room in the tab **My space**,
+      you log in to the node with **Log in with ORCID** or **Log in with the node's password**, and you choose the room in the tab **My space**,
       under **Rooms on this node** (see :doc:`/how-to/rooms/sign-in` and
       :doc:`/how-to/rooms/enter-and-share-a-room`).
 

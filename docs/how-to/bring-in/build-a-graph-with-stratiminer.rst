@@ -112,13 +112,13 @@ Turn the table into a graph
          The chosen workbook is copied to the bridge, and the field
          receives the path of that copy.
 
-#. Press **Transform into em.json**. The **Mapping editor** opens with the table
+#. Press **Transform into em.json**. The window **Read with a mapping** opens with the table
    as its source, read as **None: an EM table**, with **A new graph** and
    **Written into the graph** chosen. A line at the top says that the rows are
    **StratiMiner's proposals**.
 #. Press **Apply**.
 
-This **Mapping editor** reads the table as it is, with no mapping. It is a
+This window reads the table as it is, with no mapping. It is a
 different window from the editor of a mapping file, ``File ▸ Import ▸ Mapping
 editor…``, which writes the mapping a table is read through (see
 :doc:`edit-a-mapping-file`).
@@ -131,7 +131,7 @@ named after the workbook. The **Log** sums up what the table produced and lists
 its warnings. The data drafted by AI stay among the warnings of the graph until
 a person verifies them, so the review continues inside EMStudio.
 
-Save the graph with ``File ▸ Save As…`` to give it its em.json. The source folder
+Save the graph with ``File ▸ Save as…`` to give it its em.json. The source folder
 and the table stay where they are, and you can run StratiMiner again on a
 corrected table.
 

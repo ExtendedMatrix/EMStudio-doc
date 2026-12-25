@@ -10,6 +10,8 @@ of Help ▸ Shortcuts), the English labels of ``frontend/src/i18n.ts``
 The key map writes keys as the Mac draws them; the Windows and Linux column
 turns ⌘ into Ctrl, ⌥ into Alt, ⇧ into Shift and ⌃ into Ctrl, as the key map's
 own comment says. A gesture is a sentence of the app, the same on every platform.
+The column Touch is the row's ``touch`` (from 1.6.0-dev.220, an ``@touch.*`` key),
+a dash when the row has none, as Help ▸ Shortcuts draws it (``touchText``).
 """
 
 import argparse
@@ -21,7 +23,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from emsource import Source, banner, english_labels, list_table, rst_kbd, rst_text, write  # noqa: E402
 from menus import NAMES, PLATFORMS, drawn, keys_for, load_menus  # noqa: E402
 
-ROW = re.compile(r'\{ id: "([^"]+)", keys: "([^"]+)", scope: "([^"]+)" \}')
+ROW = re.compile(r'\{ id: "([^"]+)", keys: "([^"]+)", scope: "([^"]+)"(?:, touch: "([^"]+)")? \}')
+ANY_ROW = re.compile(r'^\s*\{ id: "', re.M)
 SCOPES = re.compile(r'export type KeyScope = ([^;]+);')
 
 
@@ -54,10 +57,14 @@ def main():
     rows = ROW.findall(keymap)
     if not rows:
         raise SystemExit('keymap.ts: no rows read')
+    if len(rows) != len(ANY_ROW.findall(keymap)):
+        raise SystemExit(f'keymap.ts: {len(ANY_ROW.findall(keymap))} rows, {len(rows)} read: '
+                         'a row in a shape this reader does not know')
+    has_touch = any(r[3] for r in rows)
     order = re.findall(r'"(\w+)"', SCOPES.search(keymap).group(1))
     # the order of the sections: as the rows come, then any scope left
     seen = []
-    for _, _, scope in rows:
+    for _, _, scope, _ in rows:
         if scope not in seen:
             seen.append(scope)
     seen += [s for s in order if s not in seen and any(r[2] == s for r in rows)]
@@ -67,16 +74,23 @@ def main():
         head = en[f'keys.scope.{scope}']
         out.append(f'{head}\n{"-" * len(head)}\n\n')
         table = []
-        for rid, keys, sc in rows:
+        for rid, keys, sc, touch in rows:
             if sc != scope:
                 continue
             what = rst_text(en[f'keys.{rid}'])
             if keys.startswith('@'):
                 words = rst_text(en[keys[1:]])
-                table.append([words, words, what])
+                row = [words, words, what]
             else:
-                table.append([rst_kbd(keys), rst_kbd(to_win(keys)), what])
-        out.append(list_table(['macOS', 'Windows, Linux', 'Action'], table, [22, 26, 52]) + '\n')
+                row = [rst_kbd(keys), rst_kbd(to_win(keys)), what]
+            if has_touch:
+                row.append(rst_text(en[touch[1:]] if touch.startswith('@') else touch) if touch else '—')
+            table.append(row)
+        if has_touch:
+            out.append(list_table(['macOS', 'Windows, Linux', 'Action', en['shortcuts.colTouch']],
+                                  table, [20, 22, 38, 20]) + '\n')
+        else:
+            out.append(list_table(['macOS', 'Windows, Linux', 'Action'], table, [22, 26, 52]) + '\n')
 
     # the menus' accelerators, as the menus draw them
     head = 'In the menus'

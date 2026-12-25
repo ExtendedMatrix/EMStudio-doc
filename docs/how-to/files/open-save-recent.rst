@@ -79,7 +79,7 @@ Save
 
          The file is written in its place on the disk. A graph that has no file
          yet, or a file that came from a drop in the browser or from a room, has
-         no place on the disk: the first **Save** asks for one, as **Save As…**
+         no place on the disk: the first **Save** asks for one, as **Save as…**
          does. The title of the window shows the name of the file and a dot while
          changes are unsaved.
 
@@ -93,15 +93,15 @@ Save
 Save writes the file of the active graph with all its graphs. ``File ▸ Save all``
 (:kbd:`⌥⌘S`, :kbd:`Ctrl+Alt+S`) writes every open file that has unsaved changes,
 one after the other. A graph without a file is left out, and a message tells you
-how many such graphs remain: give each one a file with **Save As…**.
+how many such graphs remain: give each one a file with **Save as…**.
 
 A study that lives in a room has nothing to save: every change is already in the
-room. **Save As…** writes a copy of it on this computer.
+room. **Save as…** writes a copy of it on this computer.
 
 Save under another name or in another folder
 --------------------------------------------
 
-#. Choose ``File ▸ Save As…`` (:kbd:`⇧⌘S`, :kbd:`Ctrl+Shift+S`).
+#. Choose ``File ▸ Save as…`` (:kbd:`⇧⌘S`, :kbd:`Ctrl+Shift+S`).
 
    .. tab-set::
       :sync-group: platform
@@ -114,7 +114,7 @@ Save under another name or in another folder
 
          In another folder, the paths of the resources would no longer reach
          their files, because EMStudio writes them relative to the ``.em.json``.
-         The dialog **Save As… — another folder** says how many paths are
+         The dialog **Save as… — another folder** says how many paths are
          concerned and offers three answers:
 
          * **Rewrite the paths**, followed by their number, so that each path

@@ -11,7 +11,7 @@ is in the Extended Matrix (which column identifies a unit, which one describes
 it, which one names another unit it relates to), and EMStudio reads the table
 through it.
 
-The import happens in a small window, **Import with a mapping**. You choose the
+The import happens in a small window, **Read with a mapping**. You choose the
 file, EMStudio proposes the mapping that covers most of its fields, and you say
 where the result goes. The mapping itself is written and discussed elsewhere, in
 the mapping editor of the Import menu (see :doc:`edit-a-mapping-file`). The
@@ -37,11 +37,11 @@ offers it as a destination.
 Open the window
 ---------------
 
-Choose ``File ▸ Import ▸ Table with a mapping…``. The **Import with a mapping**
+Choose ``File ▸ Import ▸ Table with a mapping…``. The **Read with a mapping**
 window opens over the workspace.
 
 .. image:: /_static/screens/dialogs/import-with-a-mapping.png
-   :alt: The Import with a mapping window with a pyArchInit database chosen and its table us_table: the proposed mapping with its version, Where it goes, the Site code with the labels it makes, the summary of the rows and fields covered, and Open in the mapping editor.
+   :alt: The Read with a mapping window with a pyArchInit database chosen and its table us_table: the proposed mapping with its version, Where it goes, the Site code with the labels it makes, the summary of the rows and fields covered, and Open in the mapping editor.
 
 1 · Choose the file
 -------------------
@@ -164,7 +164,7 @@ Two things are said after the import:
 - When two different rows compose the same label, the window lists those
   labels. The rows stay two distinct units: nothing is renumbered.
 
-The older mapping editor, the one that asks what to read, how to read it and
+The older window with the same title, **Read with a mapping**, the one that asks what to read, how to read it and
 where it enters, still opens already filled from two places: from an auxiliary
 file of a graph in the **EMtree**, and from StratiMiner's **Transform into
 em.json** (see :doc:`build-a-graph-with-stratiminer`).

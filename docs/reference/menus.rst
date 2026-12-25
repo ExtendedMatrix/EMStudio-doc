@@ -89,10 +89,6 @@ the commands of ``Tools ▸ Plugins`` are in ``Settings… ▸ Extensions``, und
 **Commands no menu draws, and where they are**, near the end of this page, says
 where each one is, as the command search shows it.
 
-The command search calls the Settings *Preferences* when it says where a
-command lives: ``Preferences ▸ Colours`` is the page **Colours** of
-**Settings…**.
-
 The File menu
 -------------
 
@@ -159,15 +155,15 @@ names say it:
 **Open a training path…** opens a training path (a ``.emtraining`` file): its
 lessons open one by one in a trial study, apart from your projects.
 
-Where I work: the mode, the node, the room
-------------------------------------------
+Where you work: the mode, the node, the room
+--------------------------------------------
 
 .. image:: /_static/screens/menus/who.png
    :alt: The chip's panel open under the identity chip at the top right.
 
 The way you are working (a file of this computer, a live link with another
 application, a room of a node) is not a menu of the bar. It has one place, the
-tab **Where I work** of the chip's panel, the chip at the top right of the
+tab **Where you work** of the chip's panel, the chip at the top right of the
 window, which also shows the place beside your name: click the label at the
 left of the status bar, or press :kbd:`⇧⌘L` (:kbd:`Ctrl+Shift+L`), and the
 panel opens on that tab. Under **Mode** it offers one choice among three,

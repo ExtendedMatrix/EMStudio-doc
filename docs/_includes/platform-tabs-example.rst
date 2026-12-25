@@ -5,7 +5,7 @@
    exclude_patterns). Decision 2 of the manual: one text for both; the tabs
    appear only where the steps really diverge (choosing a folder, reopening a
    recent file, the project folder, a .3tz tileset, printing sheets, the AI key,
-   signing in, finding nodes). Where the steps are the same, write them once,
+   logging in, finding nodes). Where the steps are the same, write them once,
    without tabs.
 
    Rules:

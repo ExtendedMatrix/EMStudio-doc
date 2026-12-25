@@ -94,7 +94,7 @@ Save
 
       The study is written back to its ``.em.json``, in the same place. To
       keep the original untouched and write a new file, choose
-      ``File ▸ Save As…`` instead.
+      ``File ▸ Save as…`` instead.
 
    .. tab-item:: Web
       :sync: web

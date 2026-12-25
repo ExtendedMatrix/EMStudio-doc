@@ -97,7 +97,7 @@ chosen in the centre; you can also drag the files onto a tab.
 
 - **Stamp** says where a file comes from. The stamp and the chain it writes are
   described in :doc:`/how-to/sources/declare-provenance`.
-- **Optimise** makes versions of a model for a use (see
+- **Optimize** makes versions of a model for a use (see
   :doc:`versions-for-each-use`) and packs a tileset as a ``.3tz`` (see
   :doc:`/how-to/space/load-models-and-tilesets`).
 - **Room** uploads the files to the room you are in (see below).
@@ -140,7 +140,7 @@ of **Settings…** (see :doc:`/how-to/rooms/sign-in`).
    files). The files join the room's delivery.
 #. In the mode menu, choose **In the room**. Under
    **The delivery — signed before dragging**, check the delivery: the
-   **Depositor** is you, taken from your sign-in; write the
+   **Depositor** is you, taken from your login; write the
    **Author (who made it)**, or press **It was me**; choose the **Licence**
    (the button **Use** followed by a licence offers the StratiGraph default);
    fill **Embargo until** and **Why** when the bytes must wait; give a

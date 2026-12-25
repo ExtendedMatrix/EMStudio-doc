@@ -34,8 +34,7 @@ language of the interface and the experimental functions. The vocabularies and
 the extensions of the **Vocabularies** and **Extensions** pages are installed in
 the bridge's folders (below).
 
-**The start.** **Always open the last study**, the choice of **What do you want
-to do today?**, is kept under ``emstudio.openLast``.
+**The start.** **Always open the last study**, the choice of **What do you want to do?**, is kept under ``emstudio.openLast``.
 
 **Workspaces and windows.** The arrangement of each workspace, the workspaces you
 made and the names you gave them, the windows opened in a separate system
@@ -53,7 +52,7 @@ closes (even after EMStudio was closed in the middle of a lesson), under the
 keys ``emstudio.training.progress``, ``emstudio.training.known`` and
 ``emstudio.training.before``.
 
-**Signing in.** The identities you signed in with (ORCID, a node) are remembered
+**Logging in.** The identities you logged in with (ORCID, a node) are remembered
 here.
 
 **The tile cache of the 3D scene.** The tiles of a 3D tileset already seen are

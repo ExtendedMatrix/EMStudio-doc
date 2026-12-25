@@ -28,7 +28,7 @@ Before you start
 - The ways that need Blender are in *beta*, behind a switch of their own, off
   by default: **Blender launched from EMStudio** in ``Settings… ▸ Advanced``,
   under **Functions with a switch of their own**, or the same switch in the
-  **Optimise** tab, section **Blender (the second way)**, where it reads
+  **Optimize** tab, section **Blender (the second way)**, where it reads
   **Use Blender for what only Blender does well**. Switched on, EMStudio looks
   for the Blender of this computer, asks it what it has (EM Tools, 3D Survey
   Collection) and says what is missing. It needs the bridge on this computer.
@@ -37,10 +37,10 @@ Make a version of one model
 ---------------------------
 
 .. image:: /_static/screens/windows/files-optimise.png
-   :alt: The Files window on the folder proxies with SU001.glb chosen and the tab Optimise open: Variants of a model with its five destinations, the engine gltfpack, and the button Optimise 1 model → 1 variant.
+   :alt: The Files window on the folder proxies with SU001.glb chosen and the tab Optimize open: Variants of a model with its five destinations, the engine gltfpack, and the button Optimize 1 model → 1 variant.
 
 #. In the **Files** window, mode **Disk**, choose one or more models (``.glb``,
-   ``.gltf`` or ``.obj``) and open the **Optimise** tab of the tools panel.
+   ``.gltf`` or ``.obj``) and open the **Optimize** tab of the tools panel.
 #. Under **Variants of a model**, choose the destination: **Preview / catalogue**,
    **Mobile webXR**, **webXR (ATON / Heriverse)**, **3D printing** or
    **Desktop realtime (Blender, Unreal)**. The tab says how the geometry, the
@@ -49,7 +49,7 @@ Make a version of one model
    overwritten. **Desktop realtime (Blender, Unreal)** runs in Blender with
    3D Survey Collection: it needs the Blender switch on (see *Before you
    start*); otherwise choose the engine gltfpack to make the variant now.
-#. Click **Optimise 1 model → 1 variant** (or the same button with your number
+#. Click **Optimize 1 model → 1 variant** (or the same button with your number
    of models). A chip follows the job; a click, then a second one, cancels it.
 
 The version is registered in the graph as a version of its asset, with its step

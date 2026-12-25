@@ -99,7 +99,7 @@ Other documents
 
 The same Viewer reads other kinds of documents. On a text, select a passage and
 press **Read the selected passage**. On a 3D model, the tools read a measure:
-**Spot height**, **Impost height**, **Bedding plane (3 points)**,
+**Height of a point**, **Impost height**, **Bedding plane (3 points)**,
 **Bedding plane (a face)**, **Line** and **Polyline**. On a PDF the tools are
 shown and turned off: EMStudio does not trace on the pages of a PDF yet.
 

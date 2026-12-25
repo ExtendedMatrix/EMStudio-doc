@@ -108,7 +108,7 @@ Limits
 - In the desktop application the splat engine is inside the program (2.5 MB);
   on the web it is fetched with the first splat.
 - A splat is drawn by the interface, never in the Space's thread of its own:
-  when **Draw the Space in a thread of its own (experimental)** is on and a
+  when **Draw the Space in a thread of its own** is on and a
   splat enters the scene, the interface takes the Space back, and only the
   tilesets stay in the other thread (see :doc:`keep-a-large-scene-fluid`).
 - Measured on an Apple M4 Max: 60 frames per second with a tileset of splats of

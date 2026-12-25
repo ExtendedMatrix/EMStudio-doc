@@ -1,7 +1,7 @@
 .. _how-to-files-find-missing-files:
 
-Find missing files and collect resources
-========================================
+Find missing files and collect the files from outside
+=====================================================
 
 *Relink the files a study points at and gather them in one place.*
 
@@ -101,17 +101,17 @@ button **Find here…**.
       Choose the file in EMStudio's own selector, among the folders the bridge
       serves, and click **Choose the file**.
 
-Collect resources
------------------
+Collect the files from outside
+------------------------------
 
 .. image:: /_static/screens/dialogs/collect-resources.png
-   :alt: The Collect resources window: the folders for 3D models and for documents, the count of files outside the project, and the list of files to copy.
+   :alt: The window Collect the files from outside: the folders for 3D models and for documents, the count of files outside the project, and the list of files to copy.
 
 A study may name files outside its folder: a model on another disk, a
 ``.blend`` kept elsewhere, an ``onedrive://`` path. To make the folder of the
 study complete, so that it can be copied, archived or sent as it is:
 
-#. Choose ``File ▸ External data ▸ Collect the files from outside…``. The window **Collect resources** names
+#. Choose ``File ▸ External data ▸ Collect the files from outside…``. The window **Collect the files from outside** names
    the folder of the study and lists the files that lie outside it, in groups:
    **In OneDrive (named from the OneDrive folder, onedrive://…)**,
    **Elsewhere on this computer**, **A .blend

@@ -81,7 +81,7 @@ Identity (ORCID)
    signature of the current author. Write the **ORCID iD**, and if you wish a
    **Name** and a **Surname**, then choose **Declare** to work at once, offline.
    **Verify with ORCID** confirms the identity with ORCID; verifying it is what
-   unlocks publishing as that person. **Sign out · forget this identity** removes
+   unlocks publishing as that person. **Log out · forget this identity** removes
    it from this computer.
 
    The closed **Advanced** box holds the **ORCID client id (public)** and the
@@ -98,7 +98,7 @@ StratiGraph nodes
    edited, tested and removed. **Add a node…** opens the node selector, where you
    write a node's address and test it: EMStudio says whether the address answers,
    whether it is a StratiGraph node, which version it runs and which ways of
-   signing in it offers. You choose a node, sign in and pick its rooms from the
+   logging in it offers. You choose a node, log in and pick its rooms from the
    chip at the top right of the window.
 
 .. image:: /_static/screens/settings/connections.png
@@ -114,7 +114,7 @@ Orphan assets
 Synchronised apps
    The live link with a tool on this machine or on your network. The chosen tool
    is the host and EMStudio connects to it. **Sync with** offers
-   **Blender · EMtools** (the live link with EM Tools); the other entries are
+   **Blender · EM Tools** (the live link with EM Tools); the other entries are
    marked *soon* and cannot be chosen. **Protocol** (local or secure), **Host / IP**
    and **Port** compose the **Address** shown underneath.
    **Blender's graph** says what Blender's graph is here: **The file in
@@ -156,7 +156,7 @@ Big 3D assets
    already seen on this machine, so that a tileset does not come again over the
    network; 0 turns it off, and **Empty the tile cache** clears it.
 
-   **Draw the Space in a thread of its own (experimental)** moves the drawing
+   **Draw the Space in a thread of its own** moves the drawing
    of the Space out of the interface: a worker downloads, decodes and draws the
    tilesets, and draws the models, the proxies, the sketches, the gizmo and
    the grid with them, so that the graph and the tables stay fluid while a
@@ -255,7 +255,7 @@ Developer
 Functions with a switch of their own
    Two functions in *beta*, each with its own switch, off by default. **A
    tileset (3D Tiles) from a textured mesh** adds **Tileset (3D Tiles)** to the
-   destinations of ``Archive ▸ Files ▸ Optimise``: a textured OBJ is cut into
+   destinations of ``Archive ▸ Files ▸ Optimize``: a textured OBJ is cut into
    tiles, validated, packed and registered as a version of the model, so that
    the Space loads a large model a piece at a time. **Blender launched from
    EMStudio** adds the section **Blender (the second way)** to the same
@@ -349,7 +349,7 @@ with ⓘ for its licence and source), **Used for**, **On this computer** (what i
 installed, or what would be), and the action: **Download and install**,
 update, remove. The tools are:
 
-* **gltfpack**, which makes the light variants of a model in **Optimise**;
+* **gltfpack**, which makes the light variants of a model in **Optimize**;
 * **Obj2Tiles**, which turns a textured mesh into a 3D Tiles tileset;
 * **3d-tiles-validator**, which checks every tileset against the
   specification before it enters the graph;

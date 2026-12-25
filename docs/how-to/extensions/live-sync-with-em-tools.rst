@@ -12,7 +12,7 @@ EMStudio, and Blender can model a proxy for a unit on request. The em.json stays
 the reference of the study; the live link is a convenience between two programs
 on the same computer, or on the same network.
 
-In the tab **Where I work** of the chip's panel (the chip at the top right
+In the tab **Where you work** of the chip's panel (the chip at the top right
 of the window) this way of working is called **With an app**.
 The older versions called it *Sidecar*.
 
@@ -24,7 +24,7 @@ Before you start
 - In Blender, in the tab **EM ▸ Where you work**, press **Work with EMStudio**.
   EM Tools then keeps a connection open, and EMStudio connects to it.
 - The address EMStudio uses is in ``Settings… ▸ Connections``, section
-  **Synchronised apps**: **Sync with** is **Blender · EMtools**, and
+  **Synchronised apps**: **Sync with** is **Blender · EM Tools**, and
   **Protocol**, **Host / IP** and **Port** compose the **Address** shown
   underneath (see :doc:`/reference/settings`).
 
@@ -33,7 +33,7 @@ Connect EMStudio to Blender
 
 #. Click the label at the left of the status bar, or press :kbd:`⇧⌘L`
    (:kbd:`Ctrl+Shift+L` on Windows and Linux). The chip's panel opens at the
-   tab **Where I work**.
+   tab **Where you work**.
 #. Under **Mode**, choose **With an app**.
 #. Under **Synchronised apps**, the line of Blender says **connected**. If it
    says **waiting for it**, EMStudio has not found Blender yet: it asks again
@@ -62,7 +62,7 @@ Work with the two programs
   its node, and **Zoom to selection** frames it when that switch is on. Several
   objects selected in Blender arrive as a multiple selection.
 - **What arrives from Blender.** When the mode is **With an app**, the tab
-  **Where I work** shows **What you accept from Blender**, with three buttons:
+  **Where you work** shows **What you accept from Blender**, with three buttons:
   **everything** (the selection and the changes to the graph, the default),
   **selection** (Blender's selection, not its changes to the graph) and
   **nothing**. Their tooltips call them **Everything**, **Selection only** and
@@ -77,7 +77,7 @@ Work with the two programs
   **Import geometry in Blender**: Blender imports its mesh, and what it creates
   comes back into the graph.
 - **A node shown in Blender.** In the **Inspector**, section **Open with…**,
-  **Blender / EMtools · select it** selects the node's object in Blender.
+  **Blender / EM Tools · select it** selects the node's object in Blender.
 
 The two commands that ask Blender to model need its consent. If the button is
 greyed out, its tooltip says why: either EMStudio is not connected, or, in
@@ -177,7 +177,7 @@ are described in :doc:`compose-a-blend`.
 Stop working live
 -----------------
 
-In the tab **Where I work** of the chip's panel, under **Mode**, choose
+In the tab **Where you work** of the chip's panel, under **Mode**, choose
 **On this computer**.
 EMStudio stops waiting for Blender, or closes the link, and the graph that came
 from Blender leaves the list: it belongs to Blender. The file you had open stays

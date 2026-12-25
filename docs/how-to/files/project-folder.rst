@@ -3,7 +3,7 @@
 Work with a project folder
 ==========================
 
-*Create, open, reorder and close an EM project folder.*
+*Create, open, arrange and close an EM project folder.*
 
 An EM project is a folder. Its heart is the ``.em.json`` of the study, kept in
 the sub-folder ``EM``; around it sit the documents of the dossier, the 3D survey,
@@ -59,7 +59,7 @@ Create a project
 
 EMStudio makes a folder with that name and the standard tree inside it. The
 **Files** window moves to the new folder. The project holds no study yet: start
-one with ``File ▸ New`` and save it with ``File ▸ Save As…`` in the folder
+one with ``File ▸ New`` and save it with ``File ▸ Save as…`` in the folder
 ``EM`` of the project (see :doc:`open-save-recent`).
 
 With no document open, the **Files** window offers the same command as
@@ -97,21 +97,20 @@ A folder without any ``.em.json`` is not an EM project, and a message says so.
 You may pick the folder ``EM`` itself: EMStudio takes the folder above it as the
 project.
 
-Reorder a folder by the standard
+Arrange a folder by the standard
 --------------------------------
 
 An existing folder, filled before the standard tree existed, can be put in order.
 
 #. Open the study of the project.
-#. Choose ``File ▸ External data ▸ Arrange the project's folders by the standard…``. The dialog **Reorder … by the EM
-   standard** lists, line by line, the folders to make and the files to move.
+#. Choose ``File ▸ External data ▸ Arrange the project's folders by the standard…``. The dialog **Arrange the folders of … by the EM standard** lists, line by line, the folders to make and the files to move.
    Nothing is overwritten and nothing is deleted.
 #. A ``.tif`` file can be a georeferenced layer or a scanned document. When
    EMStudio cannot tell which, its line offers a choice: **GIS/**, **EM/DosCo/**
    or **leave it**.
-#. Click **Reorder**.
+#. Click **Arrange**.
 
-The message **Reordered** says how many files moved and how many folders were
+The message **Arranged** says how many files moved and how many folders were
 made. Its **Undo** puts the moved files back where they were; the folders made
 stay, empty. A file whose destination already exists stays where it is. A folder
 already in the standard tree has nothing to move, and a message says so.

@@ -51,7 +51,7 @@ save it here and the draft starts by itself**.
       validated», even when it runs on this computer.
 
    **StratiGraph node (by role)**
-      The node EMStudio is connected to, with your sign-in (see
+      The node EMStudio is connected to, with your login (see
       :doc:`/how-to/rooms/sign-in`). The node chooses the model for each task
       by its role, sovereign models first, and says who answered: a draft asks
       the role *long reasoning*, a translation the role *translation*.

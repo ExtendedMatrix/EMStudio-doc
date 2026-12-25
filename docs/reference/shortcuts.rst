@@ -16,7 +16,7 @@ A key acts on the part of the window that has the focus, and the tables are
 grouped the same way.
 
 - **Everywhere**: the keys of the whole application, such as saving, the
-  settings, the chip's panel at **Where I work** and adding a node.
+  settings, the chip's panel at **Where you work** and adding a node.
 - **On the graph**: the keys of a Graph window (the matrix, the free graph, the
   DTC) and of the Outliner. They act on the canvas and on the Outliner, and leave
   a field you are typing in, or a focused button, alone.
@@ -43,6 +43,10 @@ The keys are given as the Mac shows them and as Windows and Linux show them: ⌘
 A gesture (a click, a drag, the wheel) is described in words and is the same on
 every platform; where its description names ⌘ or ⌥, read :kbd:`Ctrl` or
 :kbd:`Alt` on Windows and Linux.
+
+The column **Touch** gives the same action with the fingers, on a tablet or a
+touch screen, where there is one; a dash means that the action has a key or a
+mouse gesture only.
 
 On the web the browser keeps some keys for itself, for example the one that
 closes the tab: the last table, *In the menus*, says which keys the menus show

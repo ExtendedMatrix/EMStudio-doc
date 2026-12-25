@@ -12,8 +12,8 @@ there, for everyone in the room, under your name. The verbs are explained in
 Before you start
 ----------------
 
-Sign in to your node, as described in :doc:`sign-in`. The rooms of a node are
-listed only to someone who is signed in on it.
+Log in to your node, as described in :doc:`sign-in`. The rooms of a node are
+listed only to someone who is logged in to it.
 
 Enter a room
 ------------
@@ -26,22 +26,21 @@ Enter a room
 #. Click the name of the room. EMStudio enters it and opens its graph.
 
 The status bar now reads **Room**, followed by the name of the room and of the
-node. The tab **Where I work** of the chip's panel shows the room with your
+node. The tab **Where you work** of the chip's panel shows the room with your
 role, and the commands described below.
 
 There are other ways into a room:
 
 - ``File ▸ Open Recent`` lists the rooms you entered, beside the files; a room
   reopens on the desktop and on the web alike.
-- Under **Mode**, in the tab **Where I work**, **In a room** enters again
-  the last room you were in on the active node. If you have not entered the node
-  yet, the chip's panel opens on the tab **Me**, at the node's line: enter with ORCID or
+- Under **Mode**, in the tab **Where you work**, **In a room** enters again
+  the last room you were in on the active node. If you have not logged in to the node
+  yet, the chip's panel opens on the tab **Me**, at the node's line: log in with ORCID or
   with the node's password, and the room opens by itself on the way back. If the
   node does not answer, EMStudio says so and you stay where you were; closing
   the panel changes nothing either.
 - A link from the node's own pages, or from EM Tools, opens EMStudio on that
-  room. If you are not signed in on that node, EMStudio asks
-  you to sign in first and then enters (see :doc:`open-in-the-other-editor`).
+  room. If you are not logged in to that node, EMStudio asks you to log in first and then enters (see :doc:`open-in-the-other-editor`).
 
 Work in the room
 ----------------
@@ -52,7 +51,7 @@ others: the room refuses the edits, and EMStudio says **read-only**. An
 **owner** is the one who created it.
 
 What you change reaches everyone in the room and carries your name. The others
-are shown as **presence**: in the tab **Where I work**, the line **◍**
+are shown as **presence**: in the tab **Where you work**, the line **◍**
 followed by the number of people **in the room** lists, when you hover it, who
 is there and how many nodes each one has selected; the nodes they select are
 marked on your canvas. Another person's selection never moves yours.
@@ -70,7 +69,7 @@ Invite people
 
 The owner and the admins of a room manage who is in it.
 
-#. In the tab **Where I work** of the chip's panel, under **Room**, press
+#. In the tab **Where you work** of the chip's panel, under **Room**, press
    **Share with…** (or **Room settings…**). The room's panel opens inside the
    chip's panel, with the room's name, **yours** or the name of its owner, and **Your
    role**.
@@ -99,7 +98,7 @@ Leave the room
 room stays on the node, and you can enter it again from the tab **My space** or from
 ``File ▸ Open Recent``.
 
-To keep a copy of the room's study on your disk, choose ``File ▸ Save As…``
+To keep a copy of the room's study on your disk, choose ``File ▸ Save as…``
 while you are in the room (see :doc:`/how-to/files/open-save-recent`). The copy
 is a file of yours; the room goes on as it is.
 

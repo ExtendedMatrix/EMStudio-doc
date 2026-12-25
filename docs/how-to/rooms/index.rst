@@ -3,7 +3,7 @@
 Rooms
 =====
 
-Working online: signing in to a node, creating a room or bringing a study into one, entering it and sharing it, opening it in the other editor, publishing a study, and saying yes to a third party's service.
+Working online: logging in to a node, creating a room or bringing a study into one, entering it and sharing it, opening it in the other editor, publishing a study, and saying yes to a third party's service.
 
 A room is reached by other tools too, not only by the editors: whoever connects
 another program to a room finds its requests in the `REST door of a room

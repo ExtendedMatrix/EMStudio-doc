@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the API reference of the manual from the code of one version.
 
-    .venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.219 \\
+    .venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220 \\
         --s3dgraphy ~/Documents/GitHub/s3Dgraphy
 
 What a script, a plugin or another program can ask of EMStudio lives in two

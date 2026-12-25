@@ -102,7 +102,7 @@ story is read with its blocks resolved at every opening and its 3D navigable,
 for people who do not use EMStudio. The reader reads a published study, so the
 link is made for a study opened from the Catalog of a node. For a study opened
 from the disk, EMStudio answers **The live reader reads a published study: open
-this one from the Catalog (or publish it) to get its link**.
+this one from the node's catalogue (or publish it) to get its link**.
 
 For a study published on a node, the link opens the node's reader, at an
 address that ends in ``/em/read/`` followed by the study and the story; the

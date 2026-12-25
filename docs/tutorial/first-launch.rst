@@ -24,7 +24,7 @@ The start screen
 ----------------
 
 When EMStudio starts with nothing open, the first thing it shows is the screen
-**What do you want to do today?**. It asks for an intention rather than a
+**What do you want to do?**. It asks for an intention rather than a
 window: seven doors, such as **I document my excavation**, **I reconstruct** or
 **I work with sources**, each opening the study in the workspace that suits it
 with the first gesture ready. On the right, **Recent** lists the studies opened
@@ -138,7 +138,7 @@ it, small windows follow the same unit: its proxy in the scene, its neighbours i
 the matrix, and its photographs and documents below.
 
 **Scripting.** The **Script Editor** on the left holds a Python script, the
-**Python Console** under it runs it and shows what it prints, and the matrix on
+**Python console** under it runs it and shows what it prints, and the matrix on
 the right shows what the script changed. There is no Inspector here: a script
 reads the selection and the graph, and what it writes is one step of undo, seen
 in the matrix beside it (see :doc:`/how-to/extensions/python-console`).
@@ -183,7 +183,7 @@ At the bottom of the window, the status bar says where you are working. Its
 label on the left reads **On this computer** for a file of your disk, or the name
 of the room and of the node when you are in a room; click it (or press
 :kbd:`⇧⌘L`, :kbd:`Ctrl+Shift+L`) to open the chip's panel at the
-tab **Where I work**.
+tab **Where you work**.
 
 What next
 ---------

@@ -4,7 +4,7 @@ Changelog
 =========
 
 This manual follows the **1.6** line of EMStudio, and this version of the manual
-describes EMStudio 1.6.0-dev.219. The page tells what the 1.6 line has brought,
+describes EMStudio 1.6.0-dev.220. The page tells what the 1.6 line has brought,
 grouped by theme rather than release by release. The complete list of changes,
 with the date and the reason of each one, is kept in the CHANGELOG file of the
 EMStudio repository. That file starts on 16 October 2026; the earlier work of the
@@ -214,7 +214,7 @@ Sources: documents, images and readings
   role, recorded as documents or placed in the **Space**.
 - The thumbnails come from a cache shared with EM Tools, so the same picture is
   prepared only once on your computer.
-- On a 3D model you can take a spot height, an impost height, a bedding plane, a
+- On a 3D model you can take the height of a point, an impost height, a bedding plane, a
   line, a polyline or an alignment, and each reading becomes an extractor of the
   document. **Interpretation**
   turns a reading into the source of a property.
@@ -275,8 +275,8 @@ Archive: files, stamps and optimisation
 - The **Files** window is organised as in Blender: the places on the left (the
   standard tree of the project, favourites, recent folders), the files in the
   centre with search, filters and thumbnails, and four tabs of tools on the right:
-  **Stamp**, **Optimise**, **Room** and **Info**.
-- **Optimise** makes lighter variants of a model for the web, for mobile devices,
+  **Stamp**, **Optimize**, **Room** and **Info**.
+- **Optimize** makes lighter variants of a model for the web, for mobile devices,
   for Heriverse and ATON, and for print. Each variant is recorded as a version of
   its model and is stamped as derived from it.
 - A tileset is packed as a single .3tz file, which is also recorded in the
@@ -341,7 +341,7 @@ Rooms, identity and the node
   its outline: dashed when the name is declared, solid when ORCID has verified it,
   and with the node's mark when a node has accredited it.
 - The chip opens one panel in three tabs: **Me**, for the author and the
-  sign-in by ORCID or by the node's password; **Where I work**, on this
+  login by ORCID or by the node's password; **Where you work**, on this
   computer, with an application such as Blender, or in a room; and
   **My space**, for your rooms on the node.
 - **Publish…** opens a flow of its own, **Publish to the node**.
@@ -376,8 +376,8 @@ Python and scripts
 ~~~~~~~~~~~~~~~~~~
 
 - **Scripting** is a workspace of its own, with the **Script Editor**, the
-  **Python Console** and the **Matrix**.
-- The **Python Console** and the **Script Editor** are windows, marked beta, that
+  **Python console** and the **Matrix**.
+- The **Python console** and the **Script Editor** are windows, marked beta, that
   can be chosen in any area of any workspace.
 - A script begins with ``import em``, as the **Python API reference** in the
   **Help** menu shows, and every change it makes to the graph is one step of

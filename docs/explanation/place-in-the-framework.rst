@@ -44,7 +44,7 @@ laboratory, an excavation, a museum. It keeps the work that is shared.
 - **The Catalog.** The studies the node publishes, fixed and citable, with the
   reader page that shows a study's narrative to people who do not use EMStudio.
   The reader lives at the address ``/em/read/`` of the node.
-- **Identity.** The node signs you in through ORCID and knows your role in each
+- **Identity.** The node logs you in through ORCID and knows your role in each
   room.
 - **EMStudio as a service.** The node serves EMStudio itself, at the address
   ``/em/studio/`` of the node. The web version is this page: the same program
@@ -59,7 +59,7 @@ laboratory, an excavation, a museum. It keeps the work that is shared.
   When a model runs on a service of a third party, the material leaves only
   after the person says yes (see :doc:`extensions-and-trust`).
 
-The desktop application works with a node too: you sign in from the chip at the
+The desktop application works with a node too: you log in from the chip at the
 top right of the window, and the rooms of the node are then one click away.
 Without a node, EMStudio is complete on its own, on the files of your disk.
 

@@ -5,8 +5,9 @@
 How-to Guides
 =============
 
-Task-oriented recipes, grouped by workspace. Each guide assumes basic familiarity
-with EMStudio (see :ref:`tutorial`) and helps you reach one objective.
+Task-oriented recipes, grouped by task rather than by workspace: some groups,
+such as files, rooms or extensions, serve every workspace. Each guide assumes
+basic familiarity with EMStudio (see :ref:`tutorial`) and helps you reach one objective.
 
 When a guide names a command you cannot find, press :kbd:`F3` and type its
 name, in English or in Italian: the command search runs it and says where it
@@ -32,7 +33,7 @@ lives (see :ref:`menus-command-search`).
   each use, consolidation for a target.
 - :doc:`narrative/index`: write the story, show the graph in it, draft with AI,
   translate the texts of the graph, export.
-- :doc:`rooms/index`: sign in, create a room, bring a file into a room, enter and
+- :doc:`rooms/index`: log in, create a room, bring a file into a room, enter and
   share it, open it in the other editor, publish a study to the node, say yes to
   a third party's service.
 - :doc:`extensions/index`: live work with EM Tools in Blender, a .blend from the

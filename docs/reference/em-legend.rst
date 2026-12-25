@@ -10,7 +10,7 @@ every kind of node has a shape, a border and colours, and every relation has a
 line. EMStudio takes all of them from the EM datamodel: the shapes, colours,
 glyphs and lines are data of its visual rules, which the s3Dgraphy library
 publishes and EM Tools for Blender reads as well. A study drawn
-in EMStudio and in Blender therefore speaks the same language. EMStudio 1.6.0-dev.219
+in EMStudio and in Blender therefore speaks the same language. EMStudio 1.6.0-dev.220
 carries the visual rules of EM 1.6.76.
 
 This page describes that language in words. To see it, EMStudio offers two
