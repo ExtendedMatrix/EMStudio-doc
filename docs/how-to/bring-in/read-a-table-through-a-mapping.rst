@@ -61,7 +61,7 @@ window opens over the workspace.
       .. tab-item:: Web
          :sync: web
 
-         **Choose…** takes a file from your computer: the service keeps a copy
+         **Choose…** takes a file from your computer: the bridge keeps a copy
          of it and reads that. The mapping records the shape of the file, not
          its location, so a mapping that reads the copy applies to the original
          later.

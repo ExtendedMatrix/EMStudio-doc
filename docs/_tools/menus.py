@@ -315,10 +315,10 @@ def main():
         out.append(list_table(['Command', 'Where it is', 'What it does'], homes, [24, 34, 42]) + '\n')
     out.append(title('Mode'))
     out.append('The mode, the node and the room are no longer a menu of the top bar: their '
-               f'one place is the section **{rst_text(en["who.sect.where"])}** of the chip\'s menu, '
+               f'one place is the tab **{rst_text(en["who.tab.where"])}** of the chip\'s panel, '
                f'opened by the left label of the status bar '
                f'({rst_kbd(next(r for r in keymap_rows(src) if r[0] == "where")[1])}). '
-               'In a room that menu also uses the two gestures below, which stay in the '
+               'In a room that panel also uses the two gestures below, which stay in the '
                'page, hidden; their labels and tooltips are these.\n\n')
     out.append(mode_table(page, en))
     write(a.out, ''.join(out))

@@ -12,7 +12,7 @@ EMStudio, and Blender can model a proxy for a unit on request. The em.json stays
 the reference of the study; the live link is a convenience between two programs
 on the same computer, or on the same network.
 
-In the tab **Where I work** of the chip's menu (the chip at the top right
+In the tab **Where I work** of the chip's panel (the chip at the top right
 of the window) this way of working is called **With an app**.
 The older versions called it *Sidecar*.
 
@@ -32,7 +32,7 @@ Connect EMStudio to Blender
 ---------------------------
 
 #. Click the label at the left of the status bar, or press :kbd:`⇧⌘L`
-   (:kbd:`Ctrl+Shift+L` on Windows and Linux). The chip's menu opens at the
+   (:kbd:`Ctrl+Shift+L` on Windows and Linux). The chip's panel opens at the
    tab **Where I work**.
 #. Under **Mode**, choose **With an app**.
 #. Under **Synchronised apps**, the line of Blender says **connected**. If it
@@ -177,7 +177,7 @@ are described in :doc:`compose-a-blend`.
 Stop working live
 -----------------
 
-In the tab **Where I work** of the chip's menu, under **Mode**, choose
+In the tab **Where I work** of the chip's panel, under **Mode**, choose
 **On this computer**.
 EMStudio stops waiting for Blender, or closes the link, and the graph that came
 from Blender leaves the list: it belongs to Blender. The file you had open stays

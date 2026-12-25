@@ -6,8 +6,7 @@ Bring in a geophysical stack
 *Bring the slices and sections of a GPR, ERT or magnetometric survey into a study as documents, and see them in the Space under a depth cursor.*
 
 A geophysical survey gives a **stack**: a folder of slices at increasing depth,
-sometimes with vertical sections beside them. EMStudio does not read stacks by
-itself. The **Geofisica** package does: a mixed package, with a vocabulary of
+sometimes with vertical sections beside them. The **Geofisica** package reads stacks: a mixed package, with a vocabulary of
 methods, quantities and anomalies, and the code that reads the folder, writes it
 into the graph and draws it in the Space. What each part becomes in the graph is
 explained in :doc:`/explanation/slice-as-document`; the fields and the formats

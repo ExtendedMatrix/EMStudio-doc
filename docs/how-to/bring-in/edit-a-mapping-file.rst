@@ -72,7 +72,7 @@ The bar at the top of the window has three buttons.
       :sync: web
 
       **Open…**, **New from an example…** and **+ example** take a file from
-      your computer: the service keeps a copy of it and reads that.
+      your computer: the bridge keeps a copy of it and reads that.
 
 Beside the buttons stand the path of the file, or **(not saved yet)**, the
 version of the mapping, and a dot while there are changes not saved.
@@ -164,7 +164,7 @@ the relation makes, with its reading:
 
 - **is_after**, read «is after»: the unit that states the relation is the more
   recent;
-- «is before»: the arc of the Matrix runs from the other unit;
+- «is before» (the source's wording): the Matrix writes **is_after** from the other unit;
 - «same time»: the two units have no order in the Matrix;
 - «no arc in the Matrix», when the relation does not order the units.
 

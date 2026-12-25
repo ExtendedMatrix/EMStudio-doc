@@ -118,7 +118,7 @@ The same window opens from other places:
 How the AI is asked
 ~~~~~~~~~~~~~~~~~~~
 
-**Propose with AI** uses the provider of the preferences, the same one that
+**Propose with AI** uses the provider chosen in ``Settings… ▸ Advanced ▸ AI provider``, the same one that
 writes the narrative drafts, and the request passes through EMStudio's bridge.
 With **StratiGraph node (by role)** the node is asked for the role
 *translation* and chooses the model. If no provider is ready, EMStudio opens
@@ -165,8 +165,7 @@ Realign a translation with the original
 
 When the original is changed after a translation, the translation no longer
 says what the original says. Its pill takes the sign **↻**, and beside it the
-row offers **↻ Realign**. No signature closes this state: only a translation
-brought in line with the new text does.
+row offers **↻ Realign**. Only a translation brought in line with the new text closes this state.
 
 #. Press **↻ Realign**. **Facing text** opens with
    **The original that was translated** above **The original today**, and the

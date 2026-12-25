@@ -65,8 +65,7 @@ EM Tools for Blender works in rooms too. When Blender is in a room, its command
   sign-in opens in the system's browser, on the web in the same page. Then it
   enters the room.
 
-EMStudio has no command that opens the room in Blender: EM Tools enters the
-room from its own panel, as its manual describes.
+To work on the room in Blender, EM Tools enters it from its own panel, as its manual describes.
 
 What you get
 ------------

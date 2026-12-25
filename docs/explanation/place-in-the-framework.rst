@@ -71,7 +71,7 @@ proxies of the units are modelled, the representation models are prepared and
 the reconstruction is built in 3D. EMStudio and EM Tools work together in two
 ways.
 
-- **Live.** With the mode **With an app** of the chip's menu, EMStudio and
+- **Live.** With the mode **With an app** of the chip's panel, EMStudio and
   Blender share the study as you work: selecting a unit in one selects it in the
   other (see :doc:`/how-to/extensions/live-sync-with-em-tools`). EMStudio is
   the master of the graph: the file open in EMStudio is the study, and Blender

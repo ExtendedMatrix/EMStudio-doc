@@ -81,8 +81,7 @@ Some units carry a **sign** in the top right corner of their frame: a small grey
 pictogram that leaves the frame, its colour and its name to the unit. A
 **working unit** (UL) carries a hammer. A **pictorial unit**, a stratigraphic
 unit whose nature of layer, type, definition or construction technique names a
-painted layer, carries a brush. The sign is not drawn when the frame is less
-than 16 pixels high on screen.
+painted layer, carries a brush. The sign is drawn when the frame is at least 16 pixels high on screen.
 
 Paradata, documents and authorship: glyphs
 ------------------------------------------
@@ -120,10 +119,10 @@ is drawn again inside the group, as an **instance** with a badge that says where
 it comes from. The instance is only a way of drawing: the data hold one node, and
 a click on the instance reaches it.
 
-Digital-twin chain: glyphs by kind
-----------------------------------
+Transformation chain: glyphs by kind
+------------------------------------
 
-In the chain of the digital twin (the DTC), each step, capture, output and device
+In the digital transformation chain (the DTC), each step, capture, output and device
 has a glyph of its own, chosen by its **kind**: for example photogrammetry,
 texturing, decimation, georeferencing and tiling among the processes; photo,
 laser scanner, topographic and GNSS survey among the captures; point cloud,
@@ -167,7 +166,7 @@ recent unit to the older one, and in the Matrix its arrow points down.
 The Liquid Graph: discs and plates
 ----------------------------------
 
-The **Liquid Graph** view of a graph window draws the same nodes in another way, for
+The **Liquid Graph** mode of a graph window draws the same nodes in another way, for
 seeing the shape of the knowledge rather than reading the Matrix. Every node is a
 disc, and the legend of the window explains the discs under **What the discs
 mean**:

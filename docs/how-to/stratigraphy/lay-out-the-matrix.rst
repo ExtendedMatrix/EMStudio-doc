@@ -38,8 +38,7 @@ while you click it for a fresh arrangement that leaves out the places given by
 hand: the message is **New layout**. Hold :kbd:`⌥` (:kbd:`Alt`) to lay out
 reducing the crossings, as below.
 
-The Matrix's ``⋯`` menu no longer repeats the layout: the icon and its arrow are
-the only place of these commands in the bar (see :ref:`reference-windows`, *The
+In the Matrix the icon and its arrow are the only place of these commands in the bar (see :ref:`reference-windows`, *The
 header*).
 
 The layout always arranges the whole graph, also when a filter hides part of it

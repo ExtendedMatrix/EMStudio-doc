@@ -111,7 +111,7 @@ tab, where the proxy comes from:
   stands for the unit, to be improved elsewhere — for example in Blender. It is
   still called a **proxy**; its paradata says it has no document, and the unit's
   state of the proxy becomes **to refine**: the Inspector says so in one line, and
-  the Tabular view **To draw** lists it among the proxies to refine.
+  the **To draw** sheet of the **Tabular** window lists it among the proxies to refine.
 
 The mode can be changed in the **Item** tab until the sketch is associated.
 

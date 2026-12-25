@@ -64,7 +64,7 @@ The same window type can serve several questions. A **Graph** window in
 **Matrix** mode appears in six of the eight workspaces, because the sequence is
 the backbone of every question. In **Study setup** the Graph shows the
 **Paradata graph**, because there the question is about the study and its
-sources. In **Archive** the Graph stays on its **DTC** tab, because there the
+sources. In **Archive** the Graph stays in **DTC** mode, because there the
 question is about files.
 
 Arrangements are yours

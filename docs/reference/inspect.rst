@@ -32,4 +32,4 @@ it in the graph. A candidate becomes the object only when you press
 candidate is marked **main object**, and the frame of the **Study setup** shows
 it. When the graph has no study yet, EMStudio creates it first.
 
-**Guide ↗** opens this page. The panel closes with **×** or ``Escape``.
+**Guide ↗** opens this page. The panel closes with **×** or :kbd:`Esc`.

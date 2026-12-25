@@ -539,7 +539,7 @@ These commands are not drawn in any menu: they live where they serve. The comman
 Mode
 ----
 
-The mode, the node and the room are no longer a menu of the top bar: their one place is the section **Where you work** of the chip's menu, opened by the left label of the status bar (:kbd:`⇧⌘L`). In a room that menu also uses the two gestures below, which stay in the page, hidden; their labels and tooltips are these.
+The mode, the node and the room are no longer a menu of the top bar: their one place is the tab **Where I work** of the chip's panel, opened by the left label of the status bar (:kbd:`⇧⌘L`). In a room that panel also uses the two gestures below, which stay in the page, hidden; their labels and tooltips are these.
 
 .. list-table::
    :header-rows: 1

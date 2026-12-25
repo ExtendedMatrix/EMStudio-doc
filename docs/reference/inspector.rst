@@ -458,7 +458,7 @@ In the same form two buttons look for sources for you:
   own extractors cite, and the models of an epoch in which the unit exists that
   cover the area of its neighbours (or whose area cannot be read here, a
   tileset for instance). Every proposal is *to verify*, with its reason.
-- **Look with the AI** sends the AI set in the Preferences the descriptions,
+- **Look with the AI** sends the AI provider set in the Settings the descriptions,
   documents and models of the graph, and receives sources and a description,
   each with its reason and the model's name.
 

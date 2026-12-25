@@ -17,7 +17,7 @@ Before you start
 
 You need EMStudio (see :doc:`get-emstudio`) and the file of the study, an
 ``.em.json``. On the web, the study is in a room of your node: enter it from
-the chip's menu at the top right (see :doc:`/how-to/rooms/enter-and-share-a-room`)
+the chip's panel at the top right (see :doc:`/how-to/rooms/enter-and-share-a-room`)
 and skip the first section.
 
 The start screen
@@ -119,7 +119,7 @@ documents; select a document in the Outliner and the Inspector shows its fields.
 the Outliner becomes the index of the **Documents and files**: each document
 with the files the graph knows for it. The **Files** window shows the disk (or,
 in a room, the room's store), the **Shelf** below it holds the list of resources
-the study works from, and on the right a **Graph** window on its **DTC** tab,
+the study works from, and on the right a **Graph** window in **DTC** mode,
 titled **Transformation chain (DTC)**, draws how each file was produced. There
 is no Inspector here: a file is not yet a node of the graph.
 
@@ -182,7 +182,7 @@ The status bar
 At the bottom of the window, the status bar says where you are working. Its
 label on the left reads **On this computer** for a file of your disk, or the name
 of the room and of the node when you are in a room; click it (or press
-:kbd:`⇧⌘L`, :kbd:`Ctrl+Shift+L`) to open the chip's menu at the
+:kbd:`⇧⌘L`, :kbd:`Ctrl+Shift+L`) to open the chip's panel at the
 tab **Where I work**.
 
 What next

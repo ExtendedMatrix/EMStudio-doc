@@ -65,7 +65,7 @@ Read the page
 .. image:: /_static/screens/settings/extensions.png
    :alt: Settings, the Extensions page: the official repository in the selector, the filters, and the row of Geofisica opened, installed from the official repository: What it contains lists its four colour ramps with their stops, Where you will find it has Show me on every line.
 
-The head of the page gives the title, the **selector of the repositories** and
+The head of the page gives the title, the selector of the repositories and
 **Install from disk…**. The selector shows the address of the repository in use,
 the official one always first, marked **official**, and **+ N more** for the
 others; it opens the panel **Repositories** (see
@@ -76,7 +76,7 @@ Under it, **Search extensions** finds by name and by line; **All**,
 **Code** and **Data + code** keep one kind.
 
 The extensions are grouped by the repository they come from (for the official
-one, **OFFICIAL REPOSITORY**, with its key and the time it was checked), then
+one, **Official repository**, with its key and the time it was checked), then
 **On this computer** for those installed from disk. What a repository offers and
 this computer does not have is a row of the same list, marked
 **Not installed**.
@@ -319,8 +319,7 @@ Each change a plugin writes is one step of ``Edit ▸ Undo``, with its line in t
 Log, and the act records in its chain which plugin made it. A file that an
 exporter returns is saved where you choose.
 
-The plugins of this computer run in the desktop application, through its local
-service. The web version does not load them; inside a room it offers the
+The plugins of this computer run in the desktop application, through the bridge, its local service. The web version does not load them; inside a room it offers the
 plugins of the node instead (see below).
 
 Enable, disable and remove

@@ -62,8 +62,7 @@ Confirm the authors, the date and the code
 ------------------------------------------
 
 While nobody has written them, the graph's authors and the newest date of the
-file are proposed in orange, marked **to confirm**. A proposal is never written
-into the graph by itself.
+file are proposed in orange, marked **to confirm**. A proposal enters the graph when you confirm it.
 
 #. In the section **The study, its place, its heritage**, read **Author(s)**
    and **Date**.

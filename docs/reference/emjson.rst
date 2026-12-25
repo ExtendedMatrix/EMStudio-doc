@@ -37,7 +37,7 @@ their data and never by their name:
 * the **shelf**, what the study shares among its graphs: authors, licences,
   documents used by more than one graph;
 * the **documentation**, how the digital objects were made: the acquisitions, the
-  transformations and the resources they concern (the chain of the digital twin);
+  transformations and the resources they concern (the digital transformation chain, DTC);
 * the **periodizations**, the shared measures of time, each with its horizons (a
   label, a start, an end, a colour).
 

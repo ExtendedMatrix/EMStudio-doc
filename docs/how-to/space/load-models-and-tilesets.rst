@@ -169,8 +169,7 @@ See what the scene holds
 
 - The line above the scene sums up the epoch shown: its name, how many of its
   units have a proxy and how many models it has, for example **64 of 108 units in
-  this epoch have a 3D proxy · 87 models**. The units without a proxy are not a
-  fault: they have no shape yet. A click on the line opens the epoch in every
+  this epoch have a 3D proxy · 87 models**. The units without a proxy are those with no shape yet. A click on the line opens the epoch in every
   **Outliner**, where the epoch's **Models**, **Proxies**, **RMDoc** and **RMSF**
   are listed, and **Without proxy** gathers the units that have no shape yet.
 - Only when something does not load, the line adds a warning in red, for

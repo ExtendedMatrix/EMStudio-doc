@@ -5,8 +5,7 @@ Enter a room and share it
 
 *Enter a room of your node, work in it with the others, and invite the people of the project.*
 
-A room keeps its study on the node. Entering it does not download a file: you
-attach to the room, receive its graph, and from then on what you edit is written
+A room keeps its study on the node. Entering it attaches you to the room: you receive its graph, and from then on what you edit is written
 there, for everyone in the room, under your name. The verbs are explained in
 :doc:`/explanation/open-enter-create`.
 
@@ -128,7 +127,7 @@ of the node's name or of one of its addresses. A photograph of the room is
 therefore shown as a picture in the **Inspector** and in the **Viewer & card**
 window, as a photograph on the disk would be. A GeoJSON plan of the room is
 drawn in the **Space** workspace, reprojected into the study's reference system like
-any plan. EMStudio's local service keeps a copy of it by its digest, so a
+any plan. EMStudio's bridge keeps a copy of it by its digest, so a
 second opening sends no bytes again.
 
 What you get
@@ -142,7 +141,7 @@ See also
 
 - :doc:`create-a-room` and :doc:`bring-a-file-into-a-room`, to make a room.
 - :doc:`open-in-the-other-editor`, to open the same room elsewhere.
-- :doc:`/reference/menus`, for the panel of the status bar.
+- :doc:`/reference/menus`, for the chip's panel.
 - :doc:`/explanation/open-enter-create`, on the three verbs.
 - The `REST door of a room <https://docs.stratigraph-eccch.eu/projects/node/en/latest/REST-API.html>`__, in the StratiGraph Server manual, for
   whoever connects another tool to a room.

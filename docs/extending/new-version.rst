@@ -74,8 +74,7 @@ What the people who use the package see
 ---------------------------------------
 
 - **New data sit beside the old ones.** No study changes the version it
-  declares by itself: when a newer version is installed, the Extensions
-  window says that the open file uses an older one and offers
+  declares by itself: when a newer version is installed, the Extensions page says that the open file uses an older one and offers
   **Update the declaration to …**; for a major version, **What changes…**
   shows the notes first, and **Keep the old one** leaves the file as it is.
 - **New code replaces the old one** on the computer, and the older versions

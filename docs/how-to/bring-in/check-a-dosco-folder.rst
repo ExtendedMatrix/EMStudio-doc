@@ -17,8 +17,7 @@ Before you start
 
 Open the graph that will receive the documents: the folder is always read
 against the active graph. Without one, EMStudio answers **Open a graph first:
-the files of a DosCo become its documents**. The folder is read by EMStudio's
-service: on the desktop the service of this computer, on the web the node's.
+the files of a DosCo become its documents**. The folder is read by the bridge: on the desktop the one of this computer, on the web the node's.
 
 Choose the folder
 -----------------
@@ -62,17 +61,20 @@ the row of its first file; a role is chosen for each model.
 #. Press **Bring in**. With a row still without a date the window stays open,
    and says how many documents still need one.
 
-The new documents enter the active graph in one step of ``Edit ▸ Undo``, and a
-message says how many files were read, how many documents are new and how many
-were already there. When every file of the folder already has its document, the
-message says so and nothing is written.
-
 Copy a file to the room's server
 --------------------------------
 
 A file of this computer can be copied to the room's server from the **Files**
 window of the **Archive** workspace, with **Copy on the server** (see
 :doc:`/how-to/archive/storage`).
+
+What you get
+------------
+
+The new documents enter the active graph in one step of ``Edit ▸ Undo``, and a
+message says how many files were read, how many documents are new and how many
+were already there. When every file of the folder already has its document, the
+message says so and nothing is written.
 
 See also
 --------

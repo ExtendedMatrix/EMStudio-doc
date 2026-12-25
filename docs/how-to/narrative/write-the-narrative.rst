@@ -204,8 +204,7 @@ Matrix: an epoch, an activity, or a horizon of the project's periodization.
    for a subsection the epoch is ticked alone.
 #. While you write, what the part narrates shows as chips under its title. A
    click on a chip takes the Matrix to that epoch or activity; a horizon's
-   chip takes it to the oldest epoch that falls in the horizon. In **Read**,
-   **Print** and the exported files the chips do not appear.
+   chip takes it to the oldest epoch that falls in the horizon. The chips appear only in **Write**.
 #. Press **I sign** to sign the chapter with your identity. A signature needs
    an identity: if none is declared, EMStudio opens the panel **Who you are**
    (see :doc:`/how-to/rooms/sign-in`).

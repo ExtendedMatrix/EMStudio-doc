@@ -6,8 +6,7 @@ What the validator says
 *Every sentence of the validator and of the tools around it, with its code
 and its level, as the library writes them.*
 
-The EM tools validate a package with one implementation: the Extensions
-window shows its words before installing, ``python -m s3dgraphy.extensions
+The EM tools validate a package with one implementation: the Extensions page of the Settings shows its words before installing, ``python -m s3dgraphy.extensions
 validate`` prints them, the repositories run them on every proposal. Each
 problem has a **code**, a **level** and a sentence in English and Italian
 (``--lang it``); the place where it was found (a file, a key) is written in

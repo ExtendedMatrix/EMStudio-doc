@@ -257,6 +257,12 @@ def placeholders(s):
     return re.sub(r'\{([a-z_]+)(?:![rs])?\}', r'‹\1›', s)
 
 
+def unlinked(rst):
+    """A scheme followed by an ellipsis is a pattern, not an address: the escape
+    keeps docutils (and linkcheck) from reading it as a link."""
+    return re.sub(r'\b(https?|file)://…', r'\1\\://…', rst)
+
+
 #: the comments that group the codes in the source → the headings a reader
 #: sees (a comment not listed here stops the script: name its group)
 GROUPS = [
@@ -276,7 +282,7 @@ GROUPS = [
     ('Installing and activating', 'Installing and activating'),
     ('Installing by parts', 'Installing by parts'),
     ('W14', 'The commands of a plugin, their slots, the descriptor'),
-    ('MICRO-GEO09', 'Readers of «Porta dentro…»: folders, claims, a panel'),
+    ('MICRO-GEO09', 'Readers of «Bring in…»: folders, claims, a panel'),
     ('X5', 'Sections, columns, the status bar, tools, panels'),
     ('X3', 'Updates, versions side by side, removal, wheels'),
     ('W15a', 'The development folder'),
@@ -317,7 +323,7 @@ def messages_page(lib):
         for c in cs:
             en = placeholders(msgs[c][0])
             lvl = ' / '.join(sorted(levels.get(c, set()))) or '—'
-            rows.append([code(c), lvl, rst_text(en)])
+            rows.append([code(c), lvl, unlinked(rst_text(en))])
         out.append(list_table(['Code', 'Level', 'What it says'], rows, [26, 12, 62]))
     return ''.join(out)
 
@@ -370,7 +376,7 @@ IT_WORDS = {
     'Installing and activating': 'Installare e attivare',
     'Installing by parts': 'Installare per parti',
     'The commands of a plugin, their slots, the descriptor': 'I comandi di un plugin, i loro slot, il descrittore',
-    'Readers of «Porta dentro…»: folders, claims, a panel': 'I lettori di «Porta dentro…»: cartelle, rivendicazioni, un pannello',
+    'Readers of «Bring in…»: folders, claims, a panel': 'I lettori di «Porta dentro…»: cartelle, rivendicazioni, un pannello',
     'Sections, columns, the status bar, tools, panels': 'Sezioni, colonne, la barra di stato, strumenti, pannelli',
     'Updates, versions side by side, removal, wheels': 'Aggiornamenti, versioni affiancate, rimozione, wheel',
     'The development folder': 'La cartella di sviluppo',
@@ -380,7 +386,7 @@ IT_WORDS = {
 
 def fill_it(lib, po_path):
     msgs, _ = messages(lib)
-    en_to_it = {rst_text(placeholders(en)): rst_text(placeholders(it)) for en, it in msgs.values()}
+    en_to_it = {unlinked(rst_text(placeholders(en))): unlinked(rst_text(placeholders(it))) for en, it in msgs.values()}
     en_to_it.update(IT_WORDS)
     for c in msgs:
         en_to_it[code(c)] = code(c)

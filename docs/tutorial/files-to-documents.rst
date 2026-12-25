@@ -76,7 +76,7 @@ back.
 Other ways in
 -------------
 
-``File ▸ Bring in…`` is one of several doors to the same window. You also
+``File ▸ Bring in…`` is one of several ways into the same window. You also
 reach it by dropping a file on the **3D scene**, with the **+** in the bar of the
 Space, and from a selection of files in the **Files** window of the
 **Archive** workspace. A study file (an ``.em.json`` or a GraphML) is not brought

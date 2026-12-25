@@ -9,8 +9,7 @@ A tileset of several gigabytes, with textures of 8192 pixels, asks a lot of the
 computer: its tiles are downloaded, decoded and sent to the graphics card while
 you work on the Matrix beside it. EMStudio gives four levers to keep the whole
 page fluid: a thread of its own for the Space, the memory ceilings, compressed
-textures, and the frame rate to see what is happening. None of them changes the
-files or the graph: they change how this computer draws.
+textures, and the frame rate to see what is happening. They change only how this computer draws; the files and the graph stay as they are.
 
 Before you start
 ----------------

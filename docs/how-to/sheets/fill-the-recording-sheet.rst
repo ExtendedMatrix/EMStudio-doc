@@ -43,8 +43,7 @@ family the sheets describe, by epoch as elsewhere: no documents, authors, models
 or paradata. A line at its head says so, for example **Stratigraphic units —
 116**. **Show all** gives that window every dimension of the graph again (the
 line then says **Every dimension of the graph**), and **Units only** brings the
-units alone back; each Outliner remembers its choice. The Outliners of the other
-workspaces are not changed, and a document or a model selected elsewhere opens
+units alone back; each Outliner remembers its choice. The Outliners of the other workspaces keep their own choice, and a document or a model selected elsewhere opens
 no row here.
 
 Read the head and the boxes

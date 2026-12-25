@@ -119,7 +119,7 @@ What you get
 
 - Next to each stamped file, its stamp, which travels with the file: whoever
   receives the file can check it. The **Shelf** keeps a copy of each stamp.
-- A chain that the **Transformation chain (DTC)** window draws from the disk,
+- A chain that the **Transformation chain (DTC)**, the Graph window in DTC mode, draws from the disk,
   and that a **Graph** window in **DTC** mode draws for the whole study.
 - Rights that the StratiGraph node applies when it serves the bytes: while the
   embargo runs, the file goes only to those who work on the study, and the
@@ -138,5 +138,6 @@ See also
 - :doc:`documents-and-media` ties the stamped files to the units they show.
 - :doc:`/how-to/bring-in/porta-dentro` brings stamped files into the study as
   documents.
-- :doc:`/reference/windows` describes the **Files** window and the
+- :doc:`/reference/windows` describes the **Files** window and the **Graph**
+  window in **DTC** mode, which the Archive holds as the
   **Transformation chain (DTC)**.

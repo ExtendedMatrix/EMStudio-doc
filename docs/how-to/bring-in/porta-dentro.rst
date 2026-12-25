@@ -20,8 +20,7 @@ one EMStudio answers **Open a document first**. A study file (an ``.em.json`` or
 a GraphML) never goes through this window: it opens as a graph (see
 :doc:`import-graphml`).
 
-A list of the sources in a spreadsheet does not go through this window either.
-An ``.xlsx`` file dropped on a window of an open graph, other than the
+A list of the sources in a spreadsheet has its own way in: an ``.xlsx`` file dropped on a window of an open graph, other than the
 **3D scene**, is read as a list of the sources, with its own preview (see
 :doc:`import-a-source-list`).
 

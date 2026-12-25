@@ -123,8 +123,6 @@ Some words are names and are written the same in every language:
   US, USV, USM, SF, VSF and the others of :doc:`/reference/em-legend`;
 * DTC, HDT, ORCID, IIIF, CRS, EPSG;
 * ``em.json`` and every other name of a file, folder or extension;
-* *Porta dentro*, the proper name of the gesture that brings files in as
-  documents, written in italics the first time on a page;
 * the names of the programs and places of the framework: EMStudio, EM Tools,
   s3Dgraphy, StratiGraph, Heriverse, Blender, Tropy, StratiMiner, and the Catalog
   of a node;

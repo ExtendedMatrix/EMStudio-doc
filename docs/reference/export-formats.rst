@@ -44,7 +44,7 @@ and three commands for what goes out of the study: **Blender scene (.blend)…**
 **Consolidate for…**
    Opens ``Archive ▸ Assets`` for a target (Heriverse, ATON, the web, a phone):
    for each asset, the versions and textures that the target will load and what
-   remains to do. Nothing is written until an action of the queue runs.
+   remains to do. The versions are written when an action of the queue runs.
 
 **Print sheets…**
    Prints the recording sheets of the graph (see below).

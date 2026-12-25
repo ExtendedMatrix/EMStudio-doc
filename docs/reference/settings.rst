@@ -238,8 +238,7 @@ AI provider
       .. tab-item:: Desktop
          :sync: desktop
 
-         The key goes into the system keychain and is passed to EMStudio's local
-         service, which restarts to receive it. While a draft is being written,
+         The key goes into the system keychain and is passed to the bridge, EMStudio's local service, which restarts to receive it. While a draft is being written,
          saving waits for it to finish.
 
       .. tab-item:: Web
@@ -256,13 +255,12 @@ Developer
 Functions with a switch of their own
    Two functions in *beta*, each with its own switch, off by default. **A
    tileset (3D Tiles) from a textured mesh** adds **Tileset (3D Tiles)** to the
-   destinations of ``Archive ▸ Files ▸ Optimize``: a textured OBJ is cut into
+   destinations of ``Archive ▸ Files ▸ Optimise``: a textured OBJ is cut into
    tiles, validated, packed and registered as a version of the model, so that
    the Space loads a large model a piece at a time. **Blender launched from
    EMStudio** adds the section **Blender (the second way)** to the same
    window: EMStudio finds the Blender of this computer, asks which add-ons it
-   has and runs it in the background. It needs EMStudio's service on this
-   computer.
+   has and runs it in the background. It needs the bridge on this computer.
 
 Experimental functions
    **Turn on the experimental functions on this machine** opens functions still
@@ -351,7 +349,7 @@ with ⓘ for its licence and source), **Used for**, **On this computer** (what i
 installed, or what would be), and the action: **Download and install**,
 update, remove. The tools are:
 
-* **gltfpack**, which makes the light variants of a model in Ottimizza;
+* **gltfpack**, which makes the light variants of a model in **Optimise**;
 * **Obj2Tiles**, which turns a textured mesh into a 3D Tiles tileset;
 * **3d-tiles-validator**, which checks every tileset against the
   specification before it enters the graph;

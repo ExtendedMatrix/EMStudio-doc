@@ -22,7 +22,7 @@ The three verbs
    A room is a study that lives on a node. Entering it attaches you to the
    room where the study already is: you receive its graph, and from then on what you
    write is written there, for every member, under your name. The rooms of a
-   node are listed in the chip's menu, under **My space**.
+   node are listed in the chip's panel, under **My space**.
 
 **Create** a room.
    ``File ▸ Room ▸ Create a room…`` makes a new, empty room on your node;
@@ -48,7 +48,7 @@ citation.**
   the people, the *owner* created it.
 - A **published study** is a version that a node's Catalog has fixed and that
   others can cite. EMStudio opens it from the Catalog **to read**: a change is
-  taken back, **Save** does not save, and the published version stays exactly
+  taken back, **Save** says there is nothing to save, and the published version stays exactly
   as it was cited. New work on it continues in a room, with **Create a room
   from here**, or, on the desktop, in a copy of your own made with **Save As…**;
   it may become a new published version in its turn.
@@ -95,8 +95,8 @@ other way round (see :doc:`/how-to/extensions/live-sync-with-em-tools`). This
 tight link belongs to one person's tools, on the same computer or the same
 network; it can stay on while you are in a room.
 
-Where you work
---------------
+Where I work
+------------
 
 The chip at the top right of the window shows the place you are working in
 beside your name, with its sign: the computer, the application by its name, or

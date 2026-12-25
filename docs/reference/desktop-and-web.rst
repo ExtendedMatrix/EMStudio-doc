@@ -112,7 +112,7 @@ saves by downloading. The table below lists every difference of version
      - The window becomes a window of the system, kept above the main window.
      - The window becomes a separate browser window, a pop-up: when the browser
        blocks it, EMStudio asks you to allow pop-ups for the site.
-   * - Signing in to a node (the chip's menu, **Node and account**)
+   * - Signing in to a node (the chip's panel, tab **Me**)
      - The sign-in runs in the system's browser and comes back to the
        application; when it does not, the node's answer is pasted in **Paste
        the node's answer**. EMStudio asks to sign in only when you ask.
@@ -138,8 +138,7 @@ saves by downloading. The table below lists every difference of version
      - Kept by the bridge for the session.
    * - **Pack this tileset into a .3tz**
      - Available.
-     - Available in the **Files** window for a folder served by the helper
-       service, which writes the archive. A tileset of your own computer is
+     - Available in the **Files** window for a folder served by the bridge, which writes the archive. A tileset of your own computer is
        packed in the desktop application.
    * - The hardware profile of the **Space** (**Use of this device**)
      - Read as *desktop* on a machine with a graphics card: the scene loads the

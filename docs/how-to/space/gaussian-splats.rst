@@ -27,13 +27,12 @@ What EMStudio reads
   ``tileset.json`` or packed in a ``.3tz``: it is a tileset like the others,
   refined by the distance, and its tiles are splats.
 
-The splat engine is loaded with the first splat drawn, never before: a study
-without splats does not pay for it.
+The splat engine is loaded with the first splat drawn, so only a study with splats loads it.
 
 Add a splat to a study
 ----------------------
 
-Drop the file on the Space, or use **File ▸ Bring in…** (see
+Drop the file on the Space, or use ``File ▸ Bring in…`` (see
 :ref:`how-to-bring-in-porta-dentro`): ``.ply``, ``.spz``, ``.sog``, ``.rad``,
 ``.lcc2`` and a ``lod-meta.json`` are models, to be made the representation
 model of an epoch (RM) or a model of a document (RMDoc), as a mesh is. A

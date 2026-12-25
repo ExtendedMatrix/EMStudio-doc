@@ -113,3 +113,10 @@ What you get
    speaks for its file before trusting it, and says in the Log when it does
    not; until the server is fixed, such a file arrives with its record but
    without a stamp of its own.
+
+See also
+--------
+
+- :doc:`storage`, for where the files of a study are kept.
+- :doc:`/how-to/rooms/bring-a-file-into-a-room`, to bring a file into a room.
+- :doc:`consolidate-for-a-target`, to prepare the files for a destination.

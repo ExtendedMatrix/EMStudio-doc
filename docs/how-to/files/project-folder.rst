@@ -152,5 +152,4 @@ See also
 
 * :doc:`/reference/windows`, the **Files** window and its modes.
 * :doc:`/reference/desktop-and-web`, the folder dialogs of the two platforms.
-* :doc:`/how-to/bring-in/check-a-dosco-folder`, reading a DosCo folder against
-  the documents of the graph.
+* :doc:`/how-to/bring-in/check-a-dosco-folder`, bringing in a DosCo folder, where each file with an EM id becomes the document of that id.

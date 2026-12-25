@@ -13,8 +13,7 @@ them too, together with the **EMStudio** menu of the Mac; its **Window** menu
 adds the Mac's own Minimize, Zoom and Enter Full Screen. On Windows and Linux
 the menu bar inside the window is the only one.
 
-There is no **Tools** menu any more. Each of its commands lives where it
-serves: in the header of the window it works on, in ``File ▸ Bring in…``, in
+The commands of the former **Tools** menu each live where they serve: in the header of the window it works on, in ``File ▸ Bring in…``, in
 ``Edit ▸ Tidy the graph``, in the Settings, in **Window**. The section
 :ref:`menus-where-tools-went` says where each one went, and the command search
 (:kbd:`F3`) finds every command by its name.
@@ -160,8 +159,8 @@ names say it:
 **Open a training path…** opens a training path (a ``.emtraining`` file): its
 lessons open one by one in a trial study, apart from your projects.
 
-Where you work: the mode, the node, the room
---------------------------------------------
+Where I work: the mode, the node, the room
+------------------------------------------
 
 .. image:: /_static/screens/menus/who.png
    :alt: The chip's panel open under the identity chip at the top right.
@@ -183,13 +182,11 @@ which correspond to the three verbs of this manual (see
 
 Each choice leaves the place you were in, whatever its state: a room without
 network, or an app that is waited for, is left like a connected one. **With an
-app** while the application is off waits for it, and the chip says *waiting for
-Blender*, not *Blender*. **In a room** never asks for a token: it goes through
-the access to the node, in the tab **Me** (see
+app** while the application is off waits for it, and the chip says *waiting for Blender…*, not *Blender*. **In a room** goes through the access to the node, in the tab **Me** (see
 :doc:`/how-to/rooms/enter-and-share-a-room`).
 
 Under the choice the tab shows only what the chosen place needs. On this
-computer, **The local service**: which EMStudio service answers, its address,
+computer, **The local service** (the bridge): which EMStudio service answers, its address,
 its level and the version of s3Dgraphy, or that nobody answers at that address
 (the label at the left of the status bar says it too, in its tooltip). With an
 app, **Synchronised apps**: the applications linked to EMStudio, with **Find**

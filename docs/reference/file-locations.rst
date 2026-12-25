@@ -18,7 +18,7 @@ Two places hold the machine's part:
 
 * the **page's storage**, kept by the web view of the desktop application or by
   the browser: preferences, arrangements, recent files, the tile cache;
-* the folders of EMStudio's **local service** (the bridge, the Python process
+* the folders of EMStudio's **bridge** (its local service, the Python process
   that reads and writes files, runs the s3Dgraphy library and makes the exports):
   vocabularies, extensions, plugins, the console, the caches of geographic data.
 
@@ -29,7 +29,7 @@ folders of the bridge are those of the machine where the bridge runs.
 In the page's storage
 ---------------------
 
-**Preferences.** Everything set in **Settings** (its nine pages), the theme, the
+**Settings.** Everything set in **Settings…** (its nine pages), the theme, the
 language of the interface and the experimental functions. The vocabularies and
 the extensions of the **Vocabularies** and **Extensions** pages are installed in
 the bridge's folders (below).
@@ -59,7 +59,7 @@ here.
 **The tile cache of the 3D scene.** The tiles of a 3D tileset already seen are
 kept on disk, in the browser's cache storage, so that a tileset does not come
 again over the network at every return; the least used go first. Its ceiling is
-**Tile cache on disk (MB)** in ``Settings ▸ Viewers`` (1024 MB at first; 0 turns
+**Tile cache on disk (MB)** in ``Settings… ▸ Viewers`` (1024 MB at first; 0 turns
 it off), with **Empty the tile cache** beside it. A page opened from an insecure
 address has no cache storage: there every tile comes from the network.
 
@@ -111,8 +111,7 @@ These folders are created when they are first needed.
        service: the model, where it ran, who called, the tokens, a digest of
        the prompt, never the prompt itself
      - ``~/.s3dgraphy/ai/receipts.jsonl``
-   * - The folders you allowed EMStudio to read, where Blender is, and the
-       other state of the service
+   * - The folders you allowed EMStudio to read, where Blender is, and the other state of the bridge
      - ``~/.config/emstudio`` (``fs_roots.json``, ``blender.json``)
    * - The **geographic data** of the map and the globe: the tiles fetched online
        and the globe minimum downloaded for offline use

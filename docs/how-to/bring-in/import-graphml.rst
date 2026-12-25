@@ -94,6 +94,5 @@ See also
 --------
 
 - :doc:`/how-to/files/open-save-recent`, for saving and reopening the em.json.
-- :doc:`check-a-dosco-folder`, to check the DosCo folder that came with the
-  matrix against the documents of the graph.
+- :doc:`check-a-dosco-folder`, to bring in the DosCo folder that came with the matrix as documents of the graph.
 - :doc:`/reference/emjson`, for what the em.json holds.

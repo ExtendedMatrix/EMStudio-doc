@@ -29,8 +29,7 @@ Before you start
 How the areal follows the model
 -------------------------------
 
-The areal is not a new surface laid over the model: it is the model's own
-triangles inside the contour. Those wholly inside are kept as they are; those
+The areal is the model's own triangles inside the contour. Those wholly inside are kept as they are; those
 the contour crosses are cut along it, so the border runs **on** the model,
 broken wherever it crosses an edge of the mesh, and never stretches straight
 over a relief. Nothing is simplified: an areal on a detailed survey has as many

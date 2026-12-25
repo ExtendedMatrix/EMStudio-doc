@@ -547,7 +547,7 @@ The repositories of this computer
      - What it says
    * - ``repo_url_bad``
      - refusal
-     - ‹url›: not the address of a repository (https://…/index.json, file://…, or a folder)
+     - ‹url›: not the address of a repository (https\://…/index.json, file\://…, or a folder)
    * - ``repo_name_bad``
      - refusal
      - ‹name›: a repository's name is lower-case letters, digits, - and \_ (and not a reserved word)
@@ -764,8 +764,8 @@ The commands of a plugin, their slots, the descriptor
      - error
      - [[code.commands]] ‹id›: a reader (door.reader) declares accept = [".ext", …]
 
-Readers of «Porta dentro…»: folders, claims, a panel
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Readers of «Bring in…»: folders, claims, a panel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1

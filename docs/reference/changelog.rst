@@ -232,7 +232,7 @@ The **Space** has become a place to work in, with the gestures of Blender.
 - A click selects the proxy under the pointer, Alt and a click select the model,
   and a double click flies towards the point, which becomes the centre of the
   view.
-- The scene has no list of its own: its rows are in the **Outliner**. **Colours**
+- The rows of the scene are in the **Outliner**. **Colours**
   and **Visibility ▾** stand at the left of its bar, **Globe**, **Plan** and
   **Site** in the column under the gizmo, and the hardware profile in the line
   above the scene.
@@ -265,7 +265,7 @@ The **Space** has become a place to work in, with the gestures of Blender.
   the detail instead of loading and dropping tiles in a cycle.
 - The pictures of the tiles are decoded in the background and sent to the
   graphics card a little at each frame, so the view stays fluid.
-- In ``Settings ▸ Connections``, **Blender's graph** makes the file in EMStudio
+- In ``Settings… ▸ Connections``, **Blender's graph** makes the file in EMStudio
   the master by default: Blender sends its proxies into the graph, and a mirror
   of Blender's graph remains an option.
 

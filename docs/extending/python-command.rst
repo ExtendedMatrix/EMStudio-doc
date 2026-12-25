@@ -23,8 +23,7 @@ Before you start
 ----------------
 
 - The package of :doc:`first-package`, installed in EMStudio.
-- EMStudio for the desktop: the code of the plugins runs in its local
-  service, and the web version does not load the plugins of a computer.
+- EMStudio for the desktop: the code of the plugins runs in the bridge, EMStudio's local service, and the web version does not load the plugins of a computer.
 - A few lines of Python are enough to follow; the reference of the library
   is :doc:`em-api`, and every name of ``em`` is in the `EMStudio Python API
   <https://docs.extendedmatrix.org/projects/emstudio-python-api/en/latest/>`__.

@@ -95,6 +95,14 @@ is linked and no second one is made. The document moves to **With files**.
 cannot be dropped: a folder is a resource of its own (see
 :doc:`/how-to/sources/declare-provenance`).
 
+What you get
+------------
+
+The **Outliner** of the **Archive** shows, under each document, the files the
+graph knows of and the state of each stamp. A file dropped on a document
+becomes one of its resources, stamped with its sha256, in one step that
+**Undo** takes back.
+
 Why Sources and the Archive say the same thing
 ----------------------------------------------
 
@@ -105,3 +113,11 @@ document by the same three roads, and both say
 **10 models and 1 tileset linked · 11 of 11 files stamped**. The count is of the
 files linked by the document, its models and their containers; the files of a
 set and the versions are in the **Outliner**, under the file they belong to.
+
+See also
+--------
+
+- :doc:`storage`, for where the files of a study are kept.
+- :doc:`the-shelf`, for the files of a document in the Shelf.
+- :doc:`/how-to/sources/declare-provenance`, for the resources and their
+  transformation chain.

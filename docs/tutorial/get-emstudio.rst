@@ -117,9 +117,9 @@ can be brought into a room of the node later (see
       the project work on it together. (The web version can also open an
       ``.em.json`` from your computer; it gives it back to you as a
       download.) Open the address in the browser, then the chip at the top right of
-      the window. Its menu leads you through the steps: you declare who signs,
+      the window. Its panel leads you through the steps: you declare who signs,
       you sign in to the node with **Enter with ORCID** or **Enter with the
-      node's password**, and you choose the room in the section **My space**,
+      node's password**, and you choose the room in the tab **My space**,
       under **Rooms on this node** (see :doc:`/how-to/rooms/sign-in` and
       :doc:`/how-to/rooms/enter-and-share-a-room`).
 

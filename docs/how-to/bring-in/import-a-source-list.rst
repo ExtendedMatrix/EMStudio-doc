@@ -85,7 +85,7 @@ Read the list
          :sync: web
 
          EMStudio's own file picker opens, inside the page. A file dropped from
-         the computer is sent to EMStudio's service as it is: the preview then
+         the computer is sent to the bridge as it is: the preview then
          cannot see the DosCo folder beside it, and says so. To see the DosCo,
          choose the file from the menu.
 

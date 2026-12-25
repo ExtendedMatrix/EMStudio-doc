@@ -23,8 +23,7 @@ its key must be set in ``Settings… ▸ Advanced``, under **AI provider** (see
 
 StratiMiner uses the provider chosen there, not the model. The model chosen in
 **Model (empty = the provider's default)** or in the list **Models offered**
-writes the narrative drafts; for the extraction, EMStudio's service asks the
-provider for its model for that harder task. When the provider is a StratiGraph node, the node chooses the model
+writes the narrative drafts; for the extraction, the bridge asks the provider for its model for that harder task. When the provider is a StratiGraph node, the node chooses the model
 by its role.
 
 Open StratiMiner
@@ -62,14 +61,13 @@ Draft the table with AI
          :sync: web
 
          Press **…** to choose the folder: the browser gives only its name.
-         Complete the field with the full path of the folder as EMStudio's
-         service sees it.
+         Complete the field with the full path of the folder as the bridge sees it.
 
 #. In **Output language**, write the language the table should be written in,
    or leave the field empty to keep the language of each source.
 #. Choose one of the two ways.
 
-   - **Generate em_data.xlsx (AI)**: EMStudio's service sends the sources to the
+   - **Generate em_data.xlsx (AI)**: the bridge sends the sources to the
      AI model and writes the workbook. It reads text files, and PDFs that carry a
      text layer; it always lists the files it could not read, and why. A scanned
      PDF without text is reported as such.
@@ -111,7 +109,7 @@ Turn the table into a graph
       .. tab-item:: Web
          :sync: web
 
-         The chosen workbook is copied to EMStudio's service, and the field
+         The chosen workbook is copied to the bridge, and the field
          receives the path of that copy.
 
 #. Press **Transform into em.json**. The **Mapping editor** opens with the table

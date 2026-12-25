@@ -16,7 +16,7 @@ Before you start
 - Have the path at hand: a ``.emtraining`` file on this computer, or its
   address, for example a link given by your course. A path of the catalogue
   needs no preparation.
-- The checks of the lessons go through EMStudio's local service. When it does
+- The checks of the lessons go through EMStudio's bridge. When it does
   not answer, the panel says so, and the lesson waits for it.
 
 Open a path
