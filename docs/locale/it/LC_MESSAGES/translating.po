@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 12:25+0100\n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -255,13 +255,6 @@ msgid "``em.json`` and every other name of a file, folder or extension;"
 msgstr "``em.json`` e ogni altro nome di file, cartella o estensione;"
 
 msgid ""
-"*Porta dentro*, the proper name of the gesture that brings files in as "
-"documents, written in italics the first time on a page;"
-msgstr ""
-"*Porta dentro*, il nome proprio del gesto che porta i file dentro come "
-"documenti, in corsivo la prima volta in una pagina;"
-
-msgid ""
 "the names of the programs and places of the framework: EMStudio, EM "
 "Tools, s3Dgraphy, StratiGraph, Heriverse, Blender, Tropy, StratiMiner, "
 "and the Catalog of a node;"
@@ -369,4 +362,130 @@ msgstr ""
 "the Docs costruisce allora ogni lingua dalle stesse sorgenti e mostra le "
 "lingue nel menu delle versioni; la build legge la lingua dal progetto, "
 "quindi nel repository non cambia nulla."
+
+msgid ""
+"The name of a project cannot be changed once it exists, so every language"
+" takes its name from the same pattern and keeps it: ``EMStudio-doc`` for "
+"the English source, ``EMStudio-doc-<language>`` for each translation. The"
+" languages of the interface have their names reserved here, whether or "
+"not they are published yet:"
+msgstr ""
+"Il nome di un progetto non si può cambiare una volta che esiste, quindi "
+"ogni lingua prende il suo nome dallo stesso schema e lo tiene: "
+"``EMStudio-doc`` per la fonte inglese, ``EMStudio-doc-<language>`` per "
+"ogni traduzione. Le lingue dell'interfaccia hanno qui i loro nomi "
+"riservati, che siano già pubblicate o no:"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Project on Read the Docs"
+msgstr "Progetto su Read the Docs"
+
+msgid "Address"
+msgstr "Indirizzo"
+
+msgid "English (source)"
+msgstr "Inglese (fonte)"
+
+msgid "``EMStudio-doc``"
+msgstr "``EMStudio-doc``"
+
+msgid "https://docs.extendedmatrix.org/projects/emstudio-doc/en/1.6/"
+msgstr "https://docs.extendedmatrix.org/projects/emstudio-doc/en/1.6/"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "``EMStudio-doc-it``"
+msgstr "``EMStudio-doc-it``"
+
+msgid "https://docs.extendedmatrix.org/projects/emstudio-doc/it/1.6/"
+msgstr "https://docs.extendedmatrix.org/projects/emstudio-doc/it/1.6/"
+
+msgid "German"
+msgstr "Tedesco"
+
+msgid "``EMStudio-doc-de``"
+msgstr "``EMStudio-doc-de``"
+
+msgid "not published yet"
+msgstr "non ancora pubblicata"
+
+msgid "Greek"
+msgstr "Greco"
+
+msgid "``EMStudio-doc-el``"
+msgstr "``EMStudio-doc-el``"
+
+msgid "Hebrew"
+msgstr "Ebraico"
+
+msgid "``EMStudio-doc-he``"
+msgstr "``EMStudio-doc-he``"
+
+msgid "Spanish"
+msgstr "Spagnolo"
+
+msgid "``EMStudio-doc-es``"
+msgstr "``EMStudio-doc-es``"
+
+msgid "Polish"
+msgstr "Polacco"
+
+msgid "``EMStudio-doc-pl``"
+msgstr "``EMStudio-doc-pl``"
+
+msgid "Romanian"
+msgstr "Rumeno"
+
+msgid "``EMStudio-doc-ro``"
+msgstr "``EMStudio-doc-ro``"
+
+msgid "French"
+msgstr "Francese"
+
+msgid "``EMStudio-doc-fr``"
+msgstr "``EMStudio-doc-fr``"
+
+msgid ""
+"A language is published when its catalogues are complete enough to be "
+"read: an incomplete one would show its finished paragraphs beside English"
+" ones, which is honest on a page in progress and confusing on a published"
+" manual."
+msgstr ""
+"Una lingua si pubblica quando i suoi cataloghi sono abbastanza completi "
+"da poter essere letti: una incompleta mostrerebbe i suoi paragrafi finiti"
+" accanto a quelli inglesi, il che è onesto su una pagina in lavorazione e"
+" confonde in un manuale pubblicato."
+
+msgid ""
+"Since 19 November 2026 the manual builds by itself. The Read the Docs "
+"application is installed on the ExtendedMatrix organisation, so a push on"
+" the branch ``1.6`` builds the English manual and the Italian one, each "
+"in its own project, in their HTML, PDF and EPUB forms. "
+"``.readthedocs.yaml`` asks the build to stop at the first warning, so a "
+"broken reference holds the publication back instead of reaching the page."
+" A build can still be started by hand from the project's page when one is"
+" needed without a commit."
+msgstr ""
+"Dal 19 novembre 2026 il manuale si costruisce da sé. L'applicazione di "
+"Read the Docs è installata sull'organizzazione ExtendedMatrix, così un "
+"push sul ramo ``1.6`` costruisce il manuale inglese e quello italiano, "
+"ciascuno nel suo progetto, nelle forme HTML, PDF ed EPUB. "
+"``.readthedocs.yaml`` chiede alla build di fermarsi al primo avviso, così"
+" un riferimento rotto trattiene la pubblicazione invece di arrivare sulla"
+" pagina. Una build si può ancora avviare a mano dalla pagina del progetto"
+" quando ne serve una senza un commit."
+
+#~ msgid ""
+#~ "*Porta dentro*, the proper name of "
+#~ "the gesture that brings files in "
+#~ "as documents, written in italics the "
+#~ "first time on a page;"
+#~ msgstr ""
+#~ "*Porta dentro*, il nome proprio del "
+#~ "gesto che porta i file dentro come"
+#~ " documenti, in corsivo la prima volta"
+#~ " in una pagina;"
 

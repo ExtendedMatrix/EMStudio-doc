@@ -1,0 +1,1742 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The REST API of the bridge"
+msgstr "La REST API del bridge"
+
+msgid ""
+"*The local helper of EMStudio desktop: what it is, who may call it, how "
+"it says its version, and every route it answers, grouped by what it "
+"serves.*"
+msgstr ""
+"*Il servizio locale di EMStudio desktop: che cos'è, chi può chiamarlo, "
+"come dice la sua versione, e ogni rotta a cui risponde, raggruppate "
+"secondo ciò a cui servono.*"
+
+msgid ""
+"The **bridge** is the program that EMStudio desktop starts beside its "
+"window and stops with it. It does what a page in a browser cannot do by "
+"itself: it reads and writes the files of this computer, runs s3Dgraphy on"
+" the study the page holds (checks, imports, exports, the changes computed"
+" by the library), prepares models and tilesets, talks to Blender, keeps "
+"the keys of the language models, and hosts EM Python. The page talks to "
+"it over HTTP on ``http://localhost``; on the desktop the port is the "
+"application's own (``8765``, or the next free one)."
+msgstr ""
+"Il **bridge** è il programma che EMStudio desktop avvia accanto alla sua "
+"finestra e chiude insieme a essa. Fa ciò che una pagina in un browser non"
+" può fare da sola: legge e scrive i file di questo computer, esegue "
+"s3Dgraphy sullo studio che la pagina tiene (verifiche, importazioni, "
+"esportazioni, i cambiamenti calcolati dalla libreria), prepara modelli e "
+"tileset, parla con Blender, custodisce le chiavi dei modelli linguistici "
+"e ospita EM Python. La pagina gli parla in HTTP su ``http://localhost``; "
+"sul desktop la porta è quella dell'applicazione (``8765``, o la prima "
+"libera dopo di essa)."
+
+msgid ""
+"The bridge holds no study of its own. The page sends the study (its "
+"em.json) with each request that needs it, and a route that changes the "
+"graph answers with the change, which the page applies as one undo step. "
+"The Python session is the only exception: it keeps a copy of the study "
+"tied to the page's revision (see :doc:`em-python`)."
+msgstr ""
+"Il bridge non tiene uno studio proprio. La pagina manda lo studio (il suo"
+" em.json) con ogni richiesta che ne ha bisogno, e una rotta che cambia il"
+" grafo risponde con il cambiamento, che la pagina applica come un solo "
+"passo di annullamento. La sessione Python è la sola eccezione: tiene una "
+"copia dello studio legata alla revisione della pagina (vedi :doc:`em-"
+"python`)."
+
+msgid "Desktop and web"
+msgstr "Desktop e web"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid ""
+"The application starts its own bridge, gives it the secret of the Python "
+"routes, and finds it on its port. When the bridge is not there yet, the "
+"functions that need it wait for it while it starts."
+msgstr ""
+"L'applicazione avvia il proprio bridge, gli dà il segreto delle rotte "
+"Python e lo trova sulla sua porta. Quando il bridge non c'è ancora, le "
+"funzioni che ne hanno bisogno lo aspettano mentre si avvia."
+
+msgid "Web"
+msgstr "Web"
+
+msgid ""
+"The page looks for a bridge at the address given to it by whoever serves "
+"it, or by the ``bridge`` parameter of its address, and otherwise at "
+"``http://localhost:8765``. The functions that need the files of the "
+"computer, or Python, work only when a bridge answers; the Python routes "
+"stay closed without the secret that only the desktop application gives."
+msgstr ""
+"La pagina cerca un bridge all'indirizzo che le dà chi la serve, o nel "
+"parametro ``bridge`` del suo indirizzo, e altrimenti su "
+"``http://localhost:8765``. Le funzioni che hanno bisogno dei file del "
+"computer, o di Python, funzionano solo quando un bridge risponde; le "
+"rotte Python restano chiuse senza il segreto che solo l'applicazione "
+"desktop dà."
+
+msgid "The gates"
+msgstr "I cancelli"
+
+msgid ""
+"Three gates stand in front of the routes. The column *Gate* of the tables"
+" says which one applies."
+msgstr ""
+"Tre cancelli stanno davanti alle rotte. La colonna *Cancello* delle "
+"tabelle dice quale si applica."
+
+msgid "``origin``"
+msgstr "``origine``"
+
+msgid ""
+"The bridge answers only EMStudio: a page served from ``http://localhost``"
+" or the desktop application. A request from another site is refused with "
+"403. A local program that sends no ``Origin`` (``curl``, a script) is let"
+" through."
+msgstr ""
+"Il bridge risponde solo a EMStudio: una pagina servita da "
+"``http://localhost`` o l'applicazione desktop. Una richiesta da un altro "
+"sito è rifiutata con 403. Un programma locale che non manda ``Origin`` "
+"(``curl``, uno script) passa."
+
+msgid "``files``"
+msgstr "``file``"
+
+msgid ""
+"The routes that read or write the disk ask more: the origin of EMStudio, "
+"or a browser's own statement that the request comes from the same site. A"
+" request without either, ``curl`` included, is refused. They reach only "
+"the folders the bridge serves (those granted on this computer, and the "
+"folders of the studies opened in this session), unless the bridge was "
+"started on the whole disk; ``/health`` says which."
+msgstr ""
+"Le rotte che leggono o scrivono il disco chiedono di più: l'origine di "
+"EMStudio, o la dichiarazione del browser stesso che la richiesta viene "
+"dallo stesso sito. Una richiesta senza l'una né l'altra, ``curl`` "
+"compreso, è rifiutata. Raggiungono solo le cartelle che il bridge serve "
+"(quelle concesse su questo computer, e le cartelle degli studi aperti in "
+"questa sessione), a meno che il bridge sia stato avviato sull'intero "
+"disco; ``/health`` dice quale dei due."
+
+msgid "``secret``"
+msgstr "``segreto``"
+
+msgid ""
+"The Python routes (``/py/…``) execute code: every request carries "
+"``Authorization: Bearer`` with the secret the desktop application gave "
+"the bridge when it started. A bridge started without a secret keeps them "
+"closed (503). The person's yes to a third party's service reaches the "
+"bridge only with the same secret."
+msgstr ""
+"Le rotte Python (``/py/…``) eseguono codice: ogni richiesta porta "
+"``Authorization: Bearer`` con il segreto che l'applicazione desktop ha "
+"dato al bridge quando l'ha avviato. Un bridge avviato senza segreto le "
+"tiene chiuse (503). Il sì della persona a un servizio di terzi arriva al "
+"bridge solo con lo stesso segreto."
+
+msgid "The version of the bridge"
+msgstr "La versione del bridge"
+
+msgid ""
+"``GET /health`` says who answers: ``service`` (``em_bridge``), its level "
+"``bridge_level``, the s3Dgraphy it imported (``s3dgraphy``: version and "
+"folder), since when it runs (``started_at``) and its process (``pid``), "
+"whether it is the desktop's own (``sidecar``), the scope of the files it "
+"serves (``fs_scope``: ``roots`` or ``whole-disk``), and whether its "
+"Python routes are open (``py.secret``)."
+msgstr ""
+"``GET /health`` dice chi risponde: ``service`` (``em_bridge``), il suo "
+"livello ``bridge_level``, lo s3Dgraphy che ha importato (``s3dgraphy``: "
+"versione e cartella), da quando è in esecuzione (``started_at``) e il suo"
+" processo (``pid``), se è quello del desktop (``sidecar``), l'ambito dei "
+"file che serve (``fs_scope``: ``roots`` o ``whole-disk``), e se le sue "
+"rotte Python sono aperte (``py.secret``)."
+
+#, python-brace-format
+msgid ""
+"The **level** is a whole number that grows each time the routes change. "
+"The page knows the level it expects; when the bridge that answers has "
+"another, it writes it in the Log with the bridge's address, process and "
+"start, and shows a notice: **The bridge that answers is of a different "
+"version ({have} instead of {wanted}): close the em-bridge processes and "
+"reopen EMStudio**. A script that calls the bridge can read the same field"
+" and refuse to go on. The column *Since level* of the tables gives the "
+"level each route came with, where the code records it."
+msgstr ""
+"Il **livello** è un numero intero che cresce ogni volta che le rotte "
+"cambiano. La pagina conosce il livello che si aspetta; quando il bridge "
+"che risponde ne ha un altro, lo scrive nel Log con l'indirizzo, il "
+"processo e l'avvio del bridge, e mostra un avviso: **Il bridge che "
+"risponde è di una versione diversa ({have} invece di {wanted}): chiudi i "
+"processi em-bridge e riapri EMStudio**. Uno script che chiama il bridge "
+"può leggere lo stesso campo e rifiutarsi di proseguire. La colonna *Dal "
+"livello* delle tabelle dà il livello con cui è arrivata ogni rotta, dove "
+"il codice lo registra."
+
+msgid "Requests and answers"
+msgstr "Richieste e risposte"
+
+msgid ""
+"``GET`` routes take their values in the query string; ``POST`` routes "
+"take a JSON body, and the study, when they need it, as ``doc``."
+msgstr ""
+"Le rotte ``GET`` prendono i loro valori nella query string; le rotte "
+"``POST`` prendono un corpo JSON, e lo studio, quando ne hanno bisogno, "
+"come ``doc``."
+
+msgid ""
+"Every answer is JSON (pictures, thumbnails and files excepted). A success"
+" says ``\"ok\": true`` with the fields of the route; a refusal says "
+"``\"ok\": false`` and ``error``, the sentence to show, with an HTTP "
+"status: 400 for a request that lacks something, 403 for a gate, 404 for "
+"what is not there, 409 for a conflict, 501 when the s3Dgraphy in use "
+"lacks the function."
+msgstr ""
+"Ogni risposta è JSON (tranne immagini, miniature e file). Un successo "
+"dice ``\"ok\": true`` con i campi della rotta; un rifiuto dice ``\"ok\": "
+"false`` ed ``error``, la frase da mostrare, con uno stato HTTP: 400 per "
+"una richiesta a cui manca qualcosa, 403 per un cancello, 404 per ciò che "
+"non c'è, 409 per un conflitto, 501 quando lo s3Dgraphy in uso non ha la "
+"funzione."
+
+msgid ""
+"A 409 from a route of the language models carries, as ``consent``, the "
+"question to put to the person before a service of a third party is asked."
+msgstr ""
+"Un 409 da una rotta dei modelli linguistici porta, come ``consent``, la "
+"domanda da porre alla persona prima di interrogare un servizio di terzi."
+
+msgid ""
+"A route that changes the graph answers with ``delta``: the nodes and "
+"edges to add, change and remove, which the page applies as one step, with"
+" the provenance node the library wrote for the act."
+msgstr ""
+"Una rotta che cambia il grafo risponde con ``delta``: i nodi e gli archi "
+"da aggiungere, cambiare e togliere, che la pagina applica come un solo "
+"passo, con il nodo di provenienza che la libreria ha scritto per l'atto."
+
+msgid "The routes"
+msgstr "Le rotte"
+
+msgid ""
+"The tables list the routes of this version, grouped by what they serve. "
+"*What the code says* is the first sentence of the note the code keeps "
+"beside each route."
+msgstr ""
+"Le tabelle elencano le rotte di questa versione, raggruppate secondo ciò "
+"a cui servono. *Che cosa dice il codice* è la prima frase della nota che "
+"il codice tiene accanto a ogni rotta."
+
+msgid ""
+"Bridge level of this version: **114** (``BRIDGE_LEVEL`` of the bridge; "
+"the Python session follows it, ``LEVEL`` = 114; the page expects 114). "
+"241 routes."
+msgstr ""
+"Livello del bridge di questa versione: **114** (``BRIDGE_LEVEL`` del "
+"bridge; la sessione Python lo segue, ``LEVEL`` = 114; la pagina si "
+"aspetta 114). 241 rotte."
+
+msgid "The bridge itself"
+msgstr "Il bridge stesso"
+
+msgid "Method"
+msgstr "Metodo"
+
+msgid "Route"
+msgstr "Rotta"
+
+msgid "Gate"
+msgstr "Cancello"
+
+msgid "Since level"
+msgstr "Dal livello"
+
+msgid "What the code says"
+msgstr "Che cosa dice il codice"
+
+msgid "``GET``"
+msgstr "``GET``"
+
+msgid "``/health``"
+msgstr "``/health``"
+
+msgid "origin"
+msgstr "origine"
+
+msgid "—"
+msgstr "—"
+
+msgid ""
+"The SCOPE travels with the health probe: \"can this bridge see my whole "
+"disk?\" must be answerable without reading its argv DEV30 U9 · …and WHICH"
+" bridge this is."
+msgstr ""
+"L'AMBITO viaggia con la sonda di salute: «questo bridge vede tutto il mio"
+" disco?» deve avere risposta senza leggere il suo argv DEV30 U9 · …e "
+"QUALE bridge è questo."
+
+msgid "``/machine/memory``"
+msgstr "``/machine/memory``"
+
+msgid "62"
+msgstr "62"
+
+msgid ""
+"The guard of memory: what this machine has in all and free now, before a "
+"page loads a model"
+msgstr ""
+"La guardia della memoria: quanta ne ha questa macchina in tutto e quanta "
+"ora libera, prima che una pagina carichi un modello"
+
+msgid "``POST``"
+msgstr "``POST``"
+
+msgid "``/node/personal``"
+msgstr "``/node/personal``"
+
+msgid ""
+"where each file is, with s3dgraphy's ONE resolver; the standard tree of a"
+" project"
+msgstr ""
+"dove sta ogni file, con l'UNICO risolutore di s3dgraphy; l'albero "
+"standard di un progetto"
+
+msgid "``/nodes``"
+msgstr "``/nodes``"
+
+msgid "Python and plugins"
+msgstr "Python e plugin"
+
+msgid "``/py/checks``"
+msgstr "``/py/checks``"
+
+msgid "secret"
+msgstr "segreto"
+
+msgid "83"
+msgstr "83"
+
+#, python-brace-format
+msgid ""
+"{session, revision, ack?, doc?} → the run's answer + ``issues`` (the "
+"``check@1`` commands, read-only)"
+msgstr ""
+"{session, revision, ack?, doc?} → la risposta dell'esecuzione + "
+"``issues`` (i comandi ``check@1``, in sola lettura)"
+
+msgid "``/py/close``"
+msgstr "``/py/close``"
+
+msgid "81"
+msgstr "81"
+
+#, python-brace-format
+msgid "{session}"
+msgstr "{session}"
+
+msgid "``/py/complete``"
+msgstr "``/py/complete``"
+
+#, python-brace-format
+msgid "{session, text} → {ok, matches, items, tail, signature?}"
+msgstr "{session, text} → {ok, matches, items, tail, signature?}"
+
+msgid "``/py/compute``"
+msgstr "``/py/compute``"
+
+msgid "88"
+msgstr "88"
+
+#, python-brace-format
+msgid ""
+"{session, revision, ack?, doc?, items: [{key, plugin, command, slot, "
+"slots}]} → the run's answer + ``result.values``: the values of phase 2, "
+"each a READ-ONLY command through the contract, in the shape its slot "
+"draws (``em.plugins.compute``); a command that …"
+msgstr ""
+"{session, revision, ack?, doc?, items: [{key, plugin, command, slot, "
+"slots}]} → la risposta dell'esecuzione + ``result.values``: i valori "
+"della fase 2, ciascuno un comando in SOLA LETTURA attraverso il "
+"contratto, nella forma che il suo slot disegna (``em.plugins.compute``); "
+"un comando che …"
+
+msgid "``/py/events``"
+msgstr "``/py/events``"
+
+#, python-brace-format
+msgid ""
+"{session, revision, ack?, doc?, event, payload} → the run's answer, or "
+"{status: \"none\"} with no listener"
+msgstr ""
+"{session, revision, ack?, doc?, event, payload} → la risposta "
+"dell'esecuzione, o {status: \"none\"} senza ascoltatori"
+
+msgid "``/py/history``"
+msgstr "``/py/history``"
+
+msgid "82"
+msgstr "82"
+
+#, python-brace-format
+msgid "{limit?} → {ok, entries: [{code, at, dry_run}], path}"
+msgstr "{limit?} → {ok, entries: [{code, at, dry_run}], path}"
+
+msgid "``/py/invoke``"
+msgstr "``/py/invoke``"
+
+#, python-brace-format
+msgid ""
+"{session, revision, ack?, doc?, plugin, command, slots} → the run's "
+"answer + ``result: {value?, file?}``: a plugin's command through the "
+"contract (the four refusals), its writes AS THE PLUGIN (its declared "
+"capabilities), each one step"
+msgstr ""
+"{session, revision, ack?, doc?, plugin, command, slots} → la risposta "
+"dell'esecuzione + ``result: {value?, file?}``: un comando di un plugin "
+"attraverso il contratto (i quattro rifiuti), le sue scritture COME IL "
+"PLUGIN (le sue capacità dichiarate), ciascuna un passo"
+
+msgid "``/py/layer-image``"
+msgstr "``/py/layer-image``"
+
+msgid "90"
+msgstr "90"
+
+msgid ""
+"?plugin=&path= → the bytes of a picture of a plugin's layer of the Space:"
+" ONLY a file under the plugin's own data folder (``plugins-data/<id>/``, "
+"the real path checked: a link out of it refused), a PNG, a JPEG, a WebP "
+"or a ``.stamp.json`` beside one (served, …"
+msgstr ""
+"?plugin=&path= → i byte di un'immagine di un livello di un plugin nello "
+"Spazio: SOLO un file dentro la cartella dati del plugin stesso "
+"(``plugins-data/<id>/``, verificato il percorso reale: un collegamento "
+"che ne esce è rifiutato), un PNG, un JPEG, un WebP o un ``.stamp.json`` "
+"accanto a uno di essi (servito, …"
+
+msgid "``/py/plugins``"
+msgstr "``/py/plugins``"
+
+#, python-brace-format
+msgid "{lang?} → {ok, plugins: [...], listeners, slots} {lang?, dev?}"
+msgstr "{lang?} → {ok, plugins: [...], listeners, slots} {lang?, dev?}"
+
+msgid "``/py/plugins/dev``"
+msgstr "``/py/plugins/dev``"
+
+msgid "84"
+msgstr "84"
+
+#, python-brace-format
+msgid ""
+"{dir: str|null, dev: true, lang?} → as /py/plugins, the development "
+"folder of this machine set (null clears it); 403 without ``dev`` (the "
+"switch is the page's), 400 not a folder"
+msgstr ""
+"{dir: str|null, dev: true, lang?} → come /py/plugins, impostata la "
+"cartella di sviluppo di questa macchina (null la toglie); 403 senza "
+"``dev`` (l'interruttore è della pagina), 400 se non è una cartella"
+
+msgid "``/py/plugins/reload``"
+msgstr "``/py/plugins/reload``"
+
+#, python-brace-format
+msgid ""
+"{plugin, dev: true, lang?} → as /py/plugins, a plugin of the development "
+"folder read again (its modules forgotten)"
+msgstr ""
+"{plugin, dev: true, lang?} → come /py/plugins, un plugin della cartella "
+"di sviluppo letto di nuovo (i suoi moduli dimenticati)"
+
+msgid "``/py/resume``"
+msgstr "``/py/resume``"
+
+#, python-brace-format
+msgid ""
+"{session, run, answer?} — the answer to a request that waits (``pick``, "
+"``camera``), or nothing: «how is it going»"
+msgstr ""
+"{session, run, answer?} — la risposta a una richiesta che aspetta "
+"(``pick``, ``camera``), o niente: «come va»"
+
+msgid "``/py/run``"
+msgstr "``/py/run``"
+
+#, python-brace-format
+msgid ""
+"{session, revision, ack?, doc?, code, dry_run?, selection?, lang?} → the "
+"run's answer"
+msgstr ""
+"{session, revision, ack?, doc?, code, dry_run?, selection?, lang?} → la "
+"risposta dell'esecuzione"
+
+msgid "``/py/session``"
+msgstr "``/py/session``"
+
+#, python-brace-format
+msgid ""
+"{doc, revision, author, lang, declared, selection} → {ok, session, "
+"revision, em_api, host, caller, listeners}"
+msgstr ""
+"{doc, revision, author, lang, declared, selection} → {ok, session, "
+"revision, em_api, host, caller, listeners}"
+
+msgid "Extensions and profiles"
+msgstr "Estensioni e profili"
+
+msgid "``/extensions/available``"
+msgstr "``/extensions/available``"
+
+msgid "85"
+msgstr "85"
+
+msgid "``/extensions/clean``"
+msgstr "``/extensions/clean``"
+
+msgid "86"
+msgstr "86"
+
+msgid "``/extensions/disable``"
+msgstr "``/extensions/disable``"
+
+msgid "78"
+msgstr "78"
+
+msgid "``/extensions/enable``"
+msgstr "``/extensions/enable``"
+
+msgid "``/extensions/install``"
+msgstr "``/extensions/install``"
+
+msgid "80"
+msgstr "80"
+
+msgid "``/extensions/install-code``"
+msgstr "``/extensions/install-code``"
+
+msgid "``/extensions/installed``"
+msgstr "``/extensions/installed``"
+
+msgid "``/extensions/leftovers``"
+msgstr "``/extensions/leftovers``"
+
+msgid "``/extensions/online``"
+msgstr "``/extensions/online``"
+
+msgid "``/extensions/preview``"
+msgstr "``/extensions/preview``"
+
+msgid "``/extensions/prune``"
+msgstr "``/extensions/prune``"
+
+msgid "``/extensions/removal-plan``"
+msgstr "``/extensions/removal-plan``"
+
+msgid "``/extensions/remove``"
+msgstr "``/extensions/remove``"
+
+msgid "``/extensions/repos``"
+msgstr "``/extensions/repos``"
+
+msgid "``/extensions/repos/add``"
+msgstr "``/extensions/repos/add``"
+
+msgid "``/extensions/repos/install``"
+msgstr "``/extensions/repos/install``"
+
+msgid "``/extensions/repos/preview``"
+msgstr "``/extensions/repos/preview``"
+
+msgid "``/extensions/repos/remove``"
+msgstr "``/extensions/repos/remove``"
+
+msgid "``/extensions/repos/sync``"
+msgstr "``/extensions/repos/sync``"
+
+msgid "``/extensions/repos/update``"
+msgstr "``/extensions/repos/update``"
+
+msgid "``/extensions/update-all``"
+msgstr "``/extensions/update-all``"
+
+msgid "``/extensions/updates``"
+msgstr "``/extensions/updates``"
+
+msgid "Updates, versions side by side, clean removal"
+msgstr "Aggiornamenti, versioni affiancate, rimozione pulita"
+
+msgid "``/extensions/use``"
+msgstr "``/extensions/use``"
+
+msgid "``/extensions/versions``"
+msgstr "``/extensions/versions``"
+
+msgid "``/profiles/installed``"
+msgstr "``/profiles/installed``"
+
+msgid "``/profiles/overlay``"
+msgstr "``/profiles/overlay``"
+
+msgid "``/profiles/redeclare``"
+msgstr "``/profiles/redeclare``"
+
+msgid "Vocabularies and authorities"
+msgstr "Vocabolari e autorità"
+
+msgid "``/orcid-name``"
+msgstr "``/orcid-name``"
+
+msgid "101"
+msgstr "101"
+
+msgid ""
+"The name of an ORCID iD for the dashboard of a study: offline first (the "
+"local authorities' cache), the public registry once; no name = the page "
+"keeps the iD the registry only with «Consenti l'accesso in rete» "
+"(Strumenti ▸ Estensioni, off by default): off = …"
+msgstr ""
+"Il nome di un ORCID iD per il cruscotto di uno studio: prima offline (la "
+"cache delle autorità locali), poi il registro pubblico una volta; nessun "
+"nome = la pagina tiene l'iD; il registro solo con «Consenti l'accesso in "
+"rete» (Strumenti ▸ Estensioni, spento di default): spento = …"
+
+msgid "``/resolve-authority``"
+msgstr "``/resolve-authority``"
+
+msgid "``/vocab/alignments``"
+msgstr "``/vocab/alignments``"
+
+msgid "77"
+msgstr "77"
+
+msgid "``/vocab/alignments/install``"
+msgstr "``/vocab/alignments/install``"
+
+msgid "``/vocab/alignments/remove``"
+msgstr "``/vocab/alignments/remove``"
+
+msgid "``/vocab/carried-only-by``"
+msgstr "``/vocab/carried-only-by``"
+
+msgid "``/vocab/catalog``"
+msgstr "``/vocab/catalog``"
+
+msgid "75"
+msgstr "75"
+
+msgid "``/vocab/concepts``"
+msgstr "``/vocab/concepts``"
+
+msgid "``/vocab/fetch-local``"
+msgstr "``/vocab/fetch-local``"
+
+msgid "``/vocab/install``"
+msgstr "``/vocab/install``"
+
+msgid "``/vocab/installed``"
+msgstr "``/vocab/installed``"
+
+msgid "``/vocab/log``"
+msgstr "``/vocab/log``"
+
+msgid "``/vocab/release``"
+msgstr "``/vocab/release``"
+
+msgid "``/vocab/remove``"
+msgstr "``/vocab/remove``"
+
+msgid "``/vocab/search``"
+msgstr "``/vocab/search``"
+
+msgid "``/vocab/updates``"
+msgstr "``/vocab/updates``"
+
+msgid "Language models"
+msgstr "Modelli linguistici"
+
+msgid "``/ai-consent/no``"
+msgstr "``/ai-consent/no``"
+
+msgid "113"
+msgstr "113"
+
+msgid ""
+"The person said «Cancel» in the page's window: the no is written in the "
+"local receipts (it opens nothing)"
+msgstr ""
+"La persona ha detto «Annulla» nella finestra della pagina: il no è "
+"scritto nelle ricevute locali (non apre nulla)"
+
+msgid "``/clear-llm-key``"
+msgstr "``/clear-llm-key``"
+
+msgid "``/generate-narrative-draft``"
+msgstr "``/generate-narrative-draft``"
+
+msgid "``/llm-endpoint``"
+msgstr "``/llm-endpoint``"
+
+msgid "100"
+msgstr "100"
+
+msgid "The OpenAI-compatible address this process holds"
+msgstr "L'indirizzo compatibile OpenAI che questo processo tiene"
+
+msgid "``/llm-key-status``"
+msgstr "``/llm-key-status``"
+
+msgid "``/llm-models``"
+msgstr "``/llm-models``"
+
+msgid "110"
+msgstr "110"
+
+msgid "The models that are there, asked here so the key never leaves the bridge"
+msgstr ""
+"I modelli che ci sono, chiesti qui perché la chiave non lasci mai il "
+"bridge"
+
+msgid "``/place-reading``"
+msgstr "``/place-reading``"
+
+msgid "files"
+msgstr "file"
+
+msgid ""
+"a reading's place, and for a point, a line or a polyline its glb WRITTEN "
+"in the project: it touches the disk, so the stricter gate of /fs applies"
+msgstr ""
+"il posto di una lettura, e per un punto, una linea o una polilinea il suo"
+" glb SCRITTO nel progetto: tocca il disco, quindi si applica il cancello "
+"più severo di /fs"
+
+msgid "``/propose-reading``"
+msgstr "``/propose-reading``"
+
+msgid "``/propose-translation``"
+msgstr "``/propose-translation``"
+
+msgid "``/set-llm-endpoint``"
+msgstr "``/set-llm-endpoint``"
+
+msgid "``/set-llm-key``"
+msgstr "``/set-llm-key``"
+
+msgid "``/set-llm-node``"
+msgstr "``/set-llm-node``"
+
+msgid "The node's address and the person's token, in memory"
+msgstr "L'indirizzo del nodo e il token della persona, in memoria"
+
+msgid "``/stratiminer-extract``"
+msgstr "``/stratiminer-extract``"
+
+msgid "``/stratiminer-prompt``"
+msgstr "``/stratiminer-prompt``"
+
+msgid "The graph: reading and checking"
+msgstr "Il grafo: lettura e verifica"
+
+msgid "``/chronology``"
+msgstr "``/chronology``"
+
+msgid "``/geometry-proxies``"
+msgstr "``/geometry-proxies``"
+
+msgid ""
+"bind proxy files to units, each chain written by the library "
+"(`api.create_geometry_proxy`) and sent back as a DELTA"
+msgstr ""
+"lega file proxy alle unità, ogni catena scritta dalla libreria "
+"(`api.create_geometry_proxy`) e rimandata come DELTA"
+
+msgid "``/geometry-summary``"
+msgstr "``/geometry-summary``"
+
+msgid ""
+"what of the graph's 3D can be fetched, asked of the library that owns the"
+" rule (`store_backed.geometry_summary`)"
+msgstr ""
+"che cosa del 3D del grafo si può recuperare, chiesto alla libreria che "
+"possiede la regola (`store_backed.geometry_summary`)"
+
+msgid "``/graph/publishable``"
+msgstr "``/graph/publishable``"
+
+msgid "70"
+msgstr "70"
+
+msgid ""
+"The GIS layers: read (s3Dgraphy, no GDAL), drawn in the scene's CRS, "
+"brought into the graph as a delta"
+msgstr ""
+"I livelli GIS: letti (s3Dgraphy, senza GDAL), disegnati nel CRS della "
+"scena, portati nel grafo come delta"
+
+msgid "``/narrative-report``"
+msgstr "``/narrative-report``"
+
+msgid ""
+"the coverage the Index shows, asked of the library that owns the rules "
+"(`s3dgraphy.narrative.query`): derived now, from the document the client "
+"sends, never stored."
+msgstr ""
+"la copertura che mostra l'Indice, chiesta alla libreria che possiede le "
+"regole (`s3dgraphy.narrative.query`): derivata al momento, dal documento "
+"che il client manda, mai memorizzata."
+
+msgid "``/obliteration``"
+msgstr "``/obliteration``"
+
+msgid "95"
+msgstr "95"
+
+msgid "``/property-source``"
+msgstr "``/property-source``"
+
+#, python-brace-format
+msgid ""
+"{doc, op, args} → {result, delta}: who leans on a node, the cascade, the "
+"two cures of two undeclared owners — the library's rules "
+"(`property_source_op`), never TypeScript"
+msgstr ""
+"{doc, op, args} → {result, delta}: chi si appoggia a un nodo, la cascata,"
+" le due cure di due proprietari non dichiarati — le regole della libreria"
+" (`property_source_op`), mai TypeScript"
+
+msgid "``/proxy-status``"
+msgstr "``/proxy-status``"
+
+msgid "``/validate``"
+msgstr "``/validate``"
+
+msgid "30"
+msgstr "30"
+
+msgid ""
+"the library's own warnings on the document the editor holds "
+"(`api.validate`): «license name and type disagree», «download without "
+"origin», «georeferenced only by camera GPS» and whatever s3Dgraphy adds —"
+" read here, never rewritten in TypeScript"
+msgstr ""
+"gli avvisi della libreria stessa sul documento che l'editor tiene "
+"(`api.validate`): «nome e tipo della licenza non concordano», «download "
+"senza origine», «georeferenziato solo dal GPS della fotocamera» e quanto "
+"s3Dgraphy aggiunge — letti qui, mai riscritti in TypeScript"
+
+msgid "``/visibility``"
+msgstr "``/visibility``"
+
+msgid "94"
+msgstr "94"
+
+msgid "The graph: writing (answered as a delta)"
+msgstr "Il grafo: scrittura (con risposta come delta)"
+
+msgid "``/graph/add-version``"
+msgstr "``/graph/add-version``"
+
+msgid "60"
+msgstr "60"
+
+msgid "A variant, registered as a version of its asset"
+msgstr "Una variante, registrata come versione del suo asset"
+
+msgid "``/graph/before-after``"
+msgstr "``/graph/before-after``"
+
+msgid ""
+"s3Dgraphy's consolidate and graph_compose: «Consolida per…», «Componi un "
+".blend dal grafo», the before/after of the check, the tileset «Intero»"
+msgstr ""
+"consolidate e graph_compose di s3Dgraphy: «Consolida per…», «Componi un "
+".blend dal grafo», il prima/dopo della verifica, il tileset «Intero»"
+
+msgid "``/graph/compose-plan``"
+msgstr "``/graph/compose-plan``"
+
+msgid "``/graph/container-links``"
+msgstr "``/graph/container-links``"
+
+msgid "69"
+msgstr "69"
+
+msgid "``/graph/containers``"
+msgstr "``/graph/containers``"
+
+msgid "66"
+msgstr "66"
+
+msgid "``/graph/door``"
+msgstr "``/graph/door``"
+
+msgid "71"
+msgstr "71"
+
+msgid "``/graph/door-dosco``"
+msgstr "``/graph/door-dosco``"
+
+msgid "91"
+msgstr "91"
+
+msgid "``/graph/epoch-move``"
+msgstr "``/graph/epoch-move``"
+
+msgid "``/graph/extractors-space``"
+msgstr "``/graph/extractors-space``"
+
+msgid "``/graph/gis-contours``"
+msgstr "``/graph/gis-contours``"
+
+msgid "61"
+msgstr "61"
+
+msgid "``/graph/gis-document``"
+msgstr "``/graph/gis-document``"
+
+msgid "``/graph/gis-ingest``"
+msgstr "``/graph/gis-ingest``"
+
+msgid "``/graph/master``"
+msgstr "``/graph/master``"
+
+msgid "``/graph/model-kind``"
+msgstr "``/graph/model-kind``"
+
+msgid "``/graph/register-new-version``"
+msgstr "``/graph/register-new-version``"
+
+msgid "``/graph/site-footprint``"
+msgstr "``/graph/site-footprint``"
+
+msgid ""
+"The GIS layers: read (s3Dgraphy, no GDAL), drawn in the scene's CRS, "
+"brought into the graph as a delta *Experimental* (the function ``site``)."
+msgstr ""
+"I livelli GIS: letti (s3Dgraphy, senza GDAL), disegnati nel CRS della "
+"scena, portati nel grafo come delta *Sperimentale* (la funzione "
+"``site``)."
+
+msgid "``/graph/source-list``"
+msgstr "``/graph/source-list``"
+
+msgid "112"
+msgstr "112"
+
+msgid "``/graph/tileset-master``"
+msgstr "``/graph/tileset-master``"
+
+msgid "``/graph/tileset-whole``"
+msgstr "``/graph/tileset-whole``"
+
+msgid "Importing and exporting"
+msgstr "Importare ed esportare"
+
+msgid "``/export-narrative``"
+msgstr "``/export-narrative``"
+
+msgid "``/export-ttl``"
+msgstr "``/export-ttl``"
+
+msgid "``/graphml``"
+msgstr "``/graphml``"
+
+msgid "``/import-em-data``"
+msgstr "``/import-em-data``"
+
+msgid "``/import-graphml``"
+msgstr "``/import-graphml``"
+
+msgid "``/list-resources``"
+msgstr "``/list-resources``"
+
+msgid "``/mapping-apply``"
+msgstr "``/mapping-apply``"
+
+msgid "106"
+msgstr "106"
+
+msgid "``/mapping-catalog``"
+msgstr "``/mapping-catalog``"
+
+msgid "``/mapping-desk``"
+msgstr "``/mapping-desk``"
+
+msgid "``/mapping-edges``"
+msgstr "``/mapping-edges``"
+
+msgid "``/mapping-fields``"
+msgstr "``/mapping-fields``"
+
+msgid "``/mapping-home``"
+msgstr "``/mapping-home``"
+
+msgid "``/mapping-open``"
+msgstr "``/mapping-open``"
+
+msgid "103"
+msgstr "103"
+
+msgid "``/mapping-plan``"
+msgstr "``/mapping-plan``"
+
+msgid "``/mapping-preview``"
+msgstr "``/mapping-preview``"
+
+msgid "``/mapping-propose``"
+msgstr "``/mapping-propose``"
+
+msgid "``/mapping-rank``"
+msgstr "``/mapping-rank``"
+
+msgid "``/mapping-save``"
+msgstr "``/mapping-save``"
+
+msgid "``/mapping-validate``"
+msgstr "``/mapping-validate``"
+
+msgid "``/mapping-write``"
+msgstr "``/mapping-write``"
+
+msgid "``/resolve-resource``"
+msgstr "``/resolve-resource``"
+
+msgid "``/resource-preview``"
+msgstr "``/resource-preview``"
+
+msgid "``/room-import``"
+msgstr "``/room-import``"
+
+msgid ""
+"A room import's lines, bytes, plan and report, read at intervals by the "
+"page"
+msgstr ""
+"Le righe, i byte, il piano e il resoconto di un'importazione in una "
+"stanza, letti a intervalli dalla pagina"
+
+msgid ""
+"«Bring into a room…» is the ENGINE's (`s3dgraphy.room_import`): plan, the"
+" person's choices, execution — see `room_import_post`."
+msgstr ""
+"«Porta in una stanza…» è del MOTORE (`s3dgraphy.room_import`): piano, "
+"scelte della persona, esecuzione — vedi `room_import_post`."
+
+msgid "``/scan-resources``"
+msgstr "``/scan-resources``"
+
+msgid "``/sheet/render``"
+msgstr "``/sheet/render``"
+
+msgid "73"
+msgstr "73"
+
+msgid ""
+"The A4 of a sheet: stratigraph-templates' renderer on the compiled "
+"definition the page vendors"
+msgstr ""
+"L'A4 di una scheda: il renderer di stratigraph-templates sulla "
+"definizione compilata che la pagina incorpora"
+
+msgid "``/training/check``"
+msgstr "``/training/check``"
+
+msgid "102"
+msgstr "102"
+
+#, python-brace-format
+msgid ""
+"The training of EMStudio: ``/training/open`` reads a ``.emtraining`` "
+"package (its bytes, or ``{url}``), ``/training/check`` asks s3Dgraphy the"
+" seven conditions of a step (tools/em_training.py)."
+msgstr ""
+"L'addestramento di EMStudio: ``/training/open`` legge un pacchetto "
+"``.emtraining`` (i suoi byte, o ``{url}``), ``/training/check`` chiede a "
+"s3Dgraphy le sette condizioni di un passo (tools/em_training.py)."
+
+msgid "``/training/open``"
+msgstr "``/training/open``"
+
+msgid "Files on this computer"
+msgstr "File su questo computer"
+
+msgid "``/file-keep``"
+msgstr "``/file-keep``"
+
+msgid "``/file-reveal``"
+msgstr "``/file-reveal``"
+
+msgid "``/files-find-moved``"
+msgstr "``/files-find-moved``"
+
+msgid "``/files-free-local``"
+msgstr "``/files-free-local``"
+
+msgid "``/files-free-plan``"
+msgstr "``/files-free-plan``"
+
+msgid "``/files-state``"
+msgstr "``/files-state``"
+
+msgid "``/fs/at/<path>``"
+msgstr "``/fs/at/<path>``"
+
+msgid ""
+"The same bytes as /fs/file, the path IN the URL's path, so what a file "
+"names relatively resolves beside it (a tileset's tiles, a .gltf's .bin)"
+msgstr ""
+"Gli stessi byte di /fs/file, con il percorso NEL percorso dell'URL, così "
+"ciò che un file nomina in modo relativo si risolve accanto a esso (le "
+"tile di un tileset, il .bin di un .gltf)"
+
+msgid "``/fs/checksum``"
+msgstr "``/fs/checksum``"
+
+msgid "``/fs/collect``"
+msgstr "``/fs/collect``"
+
+msgid ""
+"The open document's folders, and the state of its files (there, online "
+"only, missing)"
+msgstr ""
+"Le cartelle del documento aperto, e lo stato dei suoi file (presenti, "
+"solo online, mancanti)"
+
+msgid "``/fs/doc``"
+msgstr "``/fs/doc``"
+
+msgid "``/fs/file``"
+msgstr "``/fs/file``"
+
+msgid "``/fs/hydrate``"
+msgstr "``/fs/hydrate``"
+
+msgid "Where a «Scarica e misura» is"
+msgstr "A che punto è uno «Scarica e misura»"
+
+#, python-brace-format
+msgid ""
+"«Scarica e misura»: {paths, plan: true} says which are in the cloud and "
+"how many MB (a stat); {paths} downloads them (a thread, by token); "
+"{cancel: token} stops"
+msgstr ""
+"«Scarica e misura»: {paths, plan: true} dice quali sono nel cloud e "
+"quanti MB (uno stat); {paths} li scarica (un thread, per token); {cancel:"
+" token} si ferma"
+
+msgid "``/fs/list``"
+msgstr "``/fs/list``"
+
+msgid "``/fs/move``"
+msgstr "``/fs/move``"
+
+msgid ""
+"A proxy file moved when the graph's code changes (proxies/<old>/x.glb → "
+"proxies/<new>/x.glb): both paths INSIDE the served roots, never over a "
+"file that is there"
+msgstr ""
+"Un file proxy spostato quando cambia il codice del grafo "
+"(proxies/<old>/x.glb → proxies/<new>/x.glb): entrambi i percorsi DENTRO "
+"le radici servite, mai sopra un file che c'è"
+
+msgid "``/fs/onedrive``"
+msgstr "``/fs/onedrive``"
+
+msgid "``/fs/optimize``"
+msgstr "``/fs/optimize``"
+
+msgid ""
+"The Ottimizza tab: a variant of a model, by gltfpack (the round-0 "
+"verdict: experimental), in the ``versions/`` of its part of the tree, "
+"named as Templu Mare's — both decided by s3Dgraphy "
+"(`project_tree.variant_path`)"
+msgstr ""
+"La scheda Ottimizza: una variante di un modello, con gltfpack (il "
+"verdetto del giro 0: sperimentale), nella ``versions/`` della sua parte "
+"dell'albero, nominata come quelle di Templu Mare — entrambe le cose "
+"decise da s3Dgraphy (`project_tree.variant_path`)"
+
+msgid "``/fs/pack-3tz``"
+msgstr "``/fs/pack-3tz``"
+
+msgid "99"
+msgstr "99"
+
+msgid ""
+"«Impacchetta un tileset in .3tz» (the desktop): the folder's tileset, "
+"written BESIDE it under the same name, in the one canonical profile — "
+"dtcstamp's writer (`dtcstamp.write_canonical_3tz`, taken from 3D Survey "
+"Collection)."
+msgstr ""
+"«Impacchetta un tileset in .3tz» (il desktop): il tileset della cartella,"
+" scritto ACCANTO a essa con lo stesso nome, nell'unico profilo canonico —"
+" lo scrittore di dtcstamp (`dtcstamp.write_canonical_3tz`, preso da 3D "
+"Survey Collection)."
+
+msgid "``/fs/places``"
+msgstr "``/fs/places``"
+
+msgid ""
+"WHERE A PICKER STARTS — Home and its folders, the volumes, and the served"
+" roots as bookmarks."
+msgstr ""
+"DOVE COMINCIA UN SELETTORE — la Home e le sue cartelle, i volumi, e le "
+"radici servite come segnalibri."
+
+msgid "``/fs/probe``"
+msgstr "``/fs/probe``"
+
+msgid "``/fs/roots``"
+msgstr "``/fs/roots``"
+
+msgid "``/fs/stage``"
+msgstr "``/fs/stage``"
+
+msgid ""
+"THE OS DIALOG'S OTHER HALF. A browser file input opens the system picker "
+"— which reaches every corner of the machine — and then hands back BYTES "
+"and a name, never a location."
+msgstr ""
+"L'ALTRA METÀ DEL DIALOGO DEL SISTEMA. Un input di file del browser apre "
+"il selettore di sistema — che raggiunge ogni angolo della macchina — e "
+"poi restituisce BYTE e un nome, mai una posizione."
+
+msgid "``/fs/thumb``"
+msgstr "``/fs/thumb``"
+
+msgid "68"
+msgstr "68"
+
+msgid ""
+"The thumbnail of a picture from the cache SHARED with EM Tools "
+"(~/.em_cache/thumbs or EM_THUMBS_DIR, keyed by sha256, PNG fitted in 256 "
+"px), made there when missing — never in the project"
+msgstr ""
+"La miniatura di un'immagine dalla cache CONDIVISA con EM Tools "
+"(~/.em_cache/thumbs o EM_THUMBS_DIR, con chiave sha256, PNG adattato in "
+"256 px), fatta lì quando manca — mai nel progetto"
+
+msgid "``/fs/tileset``"
+msgstr "``/fs/tileset``"
+
+msgid "The plan of a batch of tilesets (dry run)"
+msgstr "Il piano di un lotto di tileset (prova a vuoto)"
+
+msgid "``/fs/write``"
+msgstr "``/fs/write``"
+
+msgid ""
+"A sketched proxy's glb beside the em.json (`proxies/<unit>.glb`, EM "
+"Tools' rule): the bytes to a path INSIDE the served roots, never over an "
+"existing file unless asked (`X-EM-Overwrite: 1`)"
+msgstr ""
+"Il glb di un proxy schizzato accanto all'em.json (`proxies/<unit>.glb`, "
+"la regola di EM Tools): i byte in un percorso DENTRO le radici servite, "
+"mai sopra un file esistente a meno che lo si chieda (`X-EM-Overwrite: 1`)"
+
+msgid "``/master/mark``"
+msgstr "``/master/mark``"
+
+msgid ""
+"The sign of a master file — «master not stamped · very high resolution» —"
+" asked of s3Dgraphy (resources.master_stamp), never decided here"
+msgstr ""
+"Il segno di un file master — «master non timbrato · risoluzione molto "
+"alta» — chiesto a s3Dgraphy (resources.master_stamp), mai deciso qui"
+
+msgid "``/project-new``"
+msgstr "``/project-new``"
+
+msgid "``/project-reorder``"
+msgstr "``/project-reorder``"
+
+msgid "``/project-tree``"
+msgstr "``/project-tree``"
+
+msgid "Stamps and provenance"
+msgstr "Timbri e provenienza"
+
+msgid "``/bake-dtc``"
+msgstr "``/bake-dtc``"
+
+msgid "``/detach-dtc``"
+msgstr "``/detach-dtc``"
+
+msgid "``/inject-dtc``"
+msgstr "``/inject-dtc``"
+
+msgid "``/stamp/emit``"
+msgstr "``/stamp/emit``"
+
+msgid ""
+"COMPORRE UN PASSO E TIMBRARLO. Tutto il lavoro lo fa s3Dgraphy attraverso"
+" `api`: qui si monta un grafo minuscolo con i suoi stessi scrittori e gli"
+" si chiede il timbro."
+msgstr ""
+"COMPORRE UN PASSO E TIMBRARLO. Tutto il lavoro lo fa s3Dgraphy attraverso"
+" `api`: qui si monta un grafo minuscolo con i suoi stessi scrittori e gli"
+" si chiede il timbro."
+
+msgid "``/stamp/hints``"
+msgstr "``/stamp/hints``"
+
+msgid ""
+"…e l'unica scrittura della notte. `<asset>.hints.json`, mai un "
+"`.stamp.json`: il rifiuto è QUI oltre che nel frontend, perché un "
+"invariante custodito in un posto solo è custodito finché qualcuno non "
+"scrive un secondo chiamante."
+msgstr ""
+"…e l'unica scrittura della notte. `<asset>.hints.json`, mai un "
+"`.stamp.json`: il rifiuto è QUI oltre che nel frontend, perché un "
+"invariante custodito in un posto solo è custodito finché qualcuno non "
+"scrive un secondo chiamante."
+
+msgid "``/stamp/identity``"
+msgstr "``/stamp/identity``"
+
+msgid "quanto è forte un'identità — `verifiable` / `comparable` / `unknown`."
+msgstr "quanto è forte un'identità — `verifiable` / `comparable` / `unknown`."
+
+msgid "``/stamp/members``"
+msgstr "``/stamp/members``"
+
+msgid ""
+"the members of a file set, found by following the references of its entry"
+" point (dtcstamp `follow_references`: obj → mtllib → map_*, gltf → "
+"buffers, images)."
+msgstr ""
+"i membri di un insieme di file, trovati seguendo i riferimenti del suo "
+"punto d'ingresso (dtcstamp `follow_references`: obj → mtllib → map_*, "
+"gltf → buffers, images)."
+
+msgid "``/stamp/photogrammetry-chain``"
+msgstr "``/stamp/photogrammetry-chain``"
+
+msgid ""
+"The whole photogrammetric chain of a Metashape project, one stamp per "
+"step (s3Dgraphy's importer.metashape_chain): the plan, or the stamps "
+"written"
+msgstr ""
+"L'intera catena fotogrammetrica di un progetto Metashape, un timbro per "
+"passo (importer.metashape_chain di s3Dgraphy): il piano, o i timbri "
+"scritti"
+
+msgid "``/stamp/retitle``"
+msgstr "``/stamp/retitle``"
+
+msgid "the stamp's TITLE and DESCRIPTION, rewritten in its sidecar."
+msgstr "il TITOLO e la DESCRIZIONE del timbro, riscritti nel suo sidecar."
+
+msgid "``/stamp/tree``"
+msgstr "``/stamp/tree``"
+
+msgid ""
+"a stamp checked against its bytes by the kind of thing it stamped "
+"(members, a tree, a file), and a tree — a tileset folder or a .3tz — as "
+"one resource."
+msgstr ""
+"un timbro verificato sui suoi byte secondo il genere di cosa ha timbrato "
+"(membri, un albero, un file), e un albero — una cartella di tileset o un "
+".3tz — come una sola risorsa."
+
+msgid "``/stamp/verify``"
+msgstr "``/stamp/verify``"
+
+msgid "Archive, versions and models"
+msgstr "Archivio, versioni e modelli"
+
+msgid "``/addons``"
+msgstr "``/addons``"
+
+msgid "The add-ons: what is pinned, what is here"
+msgstr "Gli add-on: che cosa è fissato, che cosa c'è"
+
+msgid "``/assets/list``"
+msgstr "``/assets/list``"
+
+msgid "65"
+msgstr "65"
+
+msgid "``/assets/progress``"
+msgstr "``/assets/progress``"
+
+msgid "Where a POST /assets/list is"
+msgstr "A che punto è un POST /assets/list"
+
+msgid "``/assets/textures/remove``"
+msgstr "``/assets/textures/remove``"
+
+msgid "``/assets/versions/remove``"
+msgstr "``/assets/versions/remove``"
+
+msgid "``/blend/compose-plan``"
+msgstr "``/blend/compose-plan``"
+
+msgid ""
+"s3Dgraphy's blend_room: the plan of a working .blend for a profile; where"
+" a master goes (D5)"
+msgstr ""
+"blend_room di s3Dgraphy: il piano di un .blend di lavoro per un profilo; "
+"dove va un master (D5)"
+
+msgid "``/blend/master-place``"
+msgstr "``/blend/master-place``"
+
+msgid "``/blend/open``"
+msgstr "``/blend/open``"
+
+msgid "``/blend/session``"
+msgstr "``/blend/session``"
+
+msgid ""
+"Is this .blend open in a Blender, with unsaved changes? who may save it "
+"(``blend_folder.save_rule``)"
+msgstr ""
+"Questo .blend è aperto in un Blender, con modifiche non salvate? chi può "
+"salvarlo (``blend_folder.save_rule``)"
+
+msgid "``/blender``"
+msgstr "``/blender``"
+
+msgid "The Blenders found, the one used, its last probe"
+msgstr "I Blender trovati, quello usato, la sua ultima sonda"
+
+msgid "The Blender chosen in Settings (\"\" = the newest found)"
+msgstr "Il Blender scelto nelle Impostazioni (\"\" = il più recente trovato)"
+
+msgid "``/bucket-check``"
+msgstr "``/bucket-check``"
+
+msgid "``/bucket-promote``"
+msgstr "``/bucket-promote``"
+
+msgid "``/bucket/list``"
+msgstr "``/bucket/list``"
+
+msgid "72"
+msgstr "72"
+
+msgid ""
+"Archive ▸ Files ▸ Bucket: what the bucket the bridge is configured with "
+"holds (the S3_* environment, the same Heriverse uses — no secret travels:"
+" the bucket, the endpoint, the prefix only), one level a page, or a "
+"search by name"
+msgstr ""
+"Archivio ▸ File ▸ Bucket: che cosa contiene il bucket con cui il bridge è"
+" configurato (l'ambiente S3_*, lo stesso che usa Heriverse — nessun "
+"segreto viaggia: solo il bucket, l'endpoint, il prefisso), un livello per"
+" pagina, o una ricerca per nome"
+
+msgid "``/consolidate``"
+msgstr "``/consolidate``"
+
+msgid "``/ingest-s3``"
+msgstr "``/ingest-s3``"
+
+msgid "``/jobs``"
+msgstr "``/jobs``"
+
+msgid "58"
+msgstr "58"
+
+msgid "One job (its new lines since N), or them all"
+msgstr "Un job (le sue nuove righe dalla N), o tutti"
+
+msgid "A background job (variants, .3tz, an add-on)"
+msgstr "Un job in background (varianti, .3tz, un add-on)"
+
+msgid "``/jobs/scheduler``"
+msgstr "``/jobs/scheduler``"
+
+msgid ""
+"The scheduler: per tool, the cores and memory in use against the ceiling,"
+" who waits and why"
+msgstr ""
+"Lo scheduler: per strumento, i core e la memoria in uso rispetto al "
+"tetto, chi aspetta e perché"
+
+msgid "``/optimize/diagnose``"
+msgstr "``/optimize/diagnose``"
+
+msgid "The diagnosis, and the versions removed"
+msgstr "La diagnosi, e le versioni tolte"
+
+msgid "``/optimize/profiles``"
+msgstr "``/optimize/profiles``"
+
+msgid "s3Dgraphy's table, the one EM Tools reads"
+msgstr "La tabella di s3Dgraphy, quella che legge EM Tools"
+
+msgid "``/optimize/versions``"
+msgstr "``/optimize/versions``"
+
+msgid "``/optimize/versions/remove``"
+msgstr "``/optimize/versions/remove``"
+
+msgid "``/presign``"
+msgstr "``/presign``"
+
+msgid "``/shelf-add-uri``"
+msgstr "``/shelf-add-uri``"
+
+msgid "``/shelf-facets``"
+msgstr "``/shelf-facets``"
+
+msgid "``/shelf-hat``"
+msgstr "``/shelf-hat``"
+
+msgid "``/shelf-table``"
+msgstr "``/shelf-table``"
+
+msgid "``/web-meta``"
+msgstr "``/web-meta``"
+
+msgid "Georeferencing, GIS and the globe"
+msgstr "Georeferenziazione, GIS e globo"
+
+msgid "``/geo/convert-shift``"
+msgstr "``/geo/convert-shift``"
+
+msgid "A shift to another CRS (the same grid: the same numbers)"
+msgstr "Uno spostamento in un altro CRS (la stessa griglia: gli stessi numeri)"
+
+msgid "``/geo/crs-info``"
+msgstr "``/geo/crs-info``"
+
+msgid "The georeference's CRS, read from PROJ's database"
+msgstr "Il CRS della georeferenziazione, letto dal database di PROJ"
+
+msgid "``/geo/crs-search``"
+msgstr "``/geo/crs-search``"
+
+msgid "74"
+msgstr "74"
+
+msgid "A CRS by its code or by words of its name"
+msgstr "Un CRS per codice o per parole del suo nome"
+
+msgid "``/geo/datum``"
+msgstr "``/geo/datum``"
+
+msgid ""
+"The datum of a CRS, whether another is on the same one, the operations to"
+" WGS 84 with their accuracy, the best"
+msgstr ""
+"Il datum di un CRS, se un altro sta sullo stesso, le operazioni verso WGS"
+" 84 con la loro accuratezza, la migliore"
+
+msgid "``/geo/datum-check``"
+msgstr "``/geo/datum-check``"
+
+msgid "…a declared operation, as s3Dgraphy's normalise_datum_operation writes it"
+msgstr ""
+"…un'operazione dichiarata, come la scrive normalise_datum_operation di "
+"s3Dgraphy"
+
+msgid "``/geo/fit-points``"
+msgstr "``/geo/fit-points``"
+
+msgid ""
+"The frame by points: pure s3Dgraphy, no pyproj — answered before "
+"em_geotiles is imported"
+msgstr ""
+"Il riferimento per punti: s3Dgraphy puro, senza pyproj — risposto prima "
+"che em_geotiles sia importato"
+
+msgid "``/geo/frame``"
+msgstr "``/geo/frame``"
+
+msgid "64"
+msgstr "64"
+
+msgid ""
+"The GeoPositionNode's declared datum operation, the same one /geo"
+"/tileset-frame uses"
+msgstr ""
+"L'operazione di datum dichiarata del GeoPositionNode, la stessa che usa "
+"/geo/tileset-frame"
+
+msgid "``/geo/frame-fit``"
+msgstr "``/geo/frame-fit``"
+
+msgid ""
+"A model in its own CRS (data.frame) into its graph's: the affine "
+"transform PROJ's points are fitted on"
+msgstr ""
+"Un modello nel suo CRS (data.frame) in quello del suo grafo: la "
+"trasformazione affine su cui si adattano i punti di PROJ"
+
+msgid "``/geo/parse-points``"
+msgstr "``/geo/parse-points``"
+
+msgid "``/geo/raster-import``"
+msgstr "``/geo/raster-import``"
+
+msgid "``/geo/raster-info``"
+msgstr "``/geo/raster-info``"
+
+msgid "``/geo/raster-preview``"
+msgstr "``/geo/raster-preview``"
+
+msgid "``/geo/tileset-frame``"
+msgstr "``/geo/tileset-frame``"
+
+msgid "63"
+msgstr "63"
+
+msgid ""
+"«the coordinates of this file are CRS X minus shift S»: the "
+"root.transform read back to the shifted coordinates by the inverse of the"
+" same projection, the shift added, the true transform fitted (to ECEF, or"
+" to a study's CRS − shift)"
+msgstr ""
+"«le coordinate di questo file sono CRS X meno lo spostamento S»: il "
+"root.transform riportato alle coordinate spostate con l'inversa della "
+"stessa proiezione, aggiunto lo spostamento, adattata la trasformazione "
+"vera (verso ECEF, o verso il CRS di uno studio − spostamento)"
+
+msgid "``/georeference-scene``"
+msgstr "``/georeference-scene``"
+
+msgid "``/gis/features``"
+msgstr "``/gis/features``"
+
+msgid "``/gis/inspect``"
+msgstr "``/gis/inspect``"
+
+msgid "What a GIS file is: format, CRS from the file, bbox (+ WGS 84)"
+msgstr "Che cos'è un file GIS: formato, CRS dal file, bbox (+ WGS 84)"
+
+msgid "``/gis/raster-grid``"
+msgstr "``/gis/raster-grid``"
+
+msgid "``/gis/store``"
+msgstr "``/gis/store``"
+
+#, python-brace-format
+msgid ""
+"``POST /gis/store?sha256=<hex>&ext=<geojson|gpkg|tif|dxf>``: an empty "
+"body ASKS (200 {path, cached: true} or 404 {missing: true}); a body is "
+"the file's bytes, kept when their sha256 is the one named (422 "
+"otherwise)."
+msgstr ""
+"``POST /gis/store?sha256=<hex>&ext=<geojson|gpkg|tif|dxf>``: un corpo "
+"vuoto CHIEDE (200 {path, cached: true} o 404 {missing: true}); un corpo "
+"sono i byte del file, conservati quando il loro sha256 è quello nominato "
+"(422 altrimenti)."
+
+msgid "``/gis/surface``"
+msgstr "``/gis/surface``"
+
+msgid "``/read-shift``"
+msgstr "``/read-shift``"
+
+msgid "``/reproject``"
+msgstr "``/reproject``"
+
+msgid "``/tiles/archive/<path>``"
+msgstr "``/tiles/archive/<path>``"
+
+msgid "A package's own bytes, by range (a PMTiles reader in the page)"
+msgstr "I byte di un pacchetto, per intervallo (un lettore PMTiles nella pagina)"
+
+msgid "``/tiles/cache``"
+msgstr "``/tiles/cache``"
+
+msgid "``/tiles/extract``"
+msgstr "``/tiles/extract``"
+
+msgid "``/tiles/failures``"
+msgstr "``/tiles/failures``"
+
+msgid "``/tiles/globe-min``"
+msgstr "``/tiles/globe-min``"
+
+msgid "``/tiles/job``"
+msgstr "``/tiles/job``"
+
+msgid "``/tiles/packages``"
+msgstr "``/tiles/packages``"
+
+msgid "``/tiles/pm/<path>``"
+msgstr "``/tiles/pm/<path>``"
+
+msgid ""
+"/tiles/pm/<z>/<x>/<y>?path=<a package>: a raster made at import, a "
+"project's extract"
+msgstr ""
+"/tiles/pm/<z>/<x>/<y>?path=<a package>: un raster fatto all'importazione,"
+" un estratto di un progetto"
+
+msgid "``/tiles/xyz/<path>``"
+msgstr "``/tiles/xyz/<path>``"
+
+msgid "/tiles/xyz/<source>/<z>/<x>/<y>: package, globe minimum, cache, online"
+msgstr ""
+"/tiles/xyz/<source>/<z>/<x>/<y>: pacchetto, minimo del globo, cache, "
+"online"
+
+msgid "Measures on models"
+msgstr "Misure sui modelli"
+
+msgid "``/annotate``"
+msgstr "``/annotate``"
+
+msgid "``/pose/compute``"
+msgstr "``/pose/compute``"
+
+msgid "79"
+msgstr "79"
+
+msgid "``/pose/extractor``"
+msgstr "``/pose/extractor``"
+
+msgid "``/pose/landmark``"
+msgstr "``/pose/landmark``"
+
+msgid "``/pose/points``"
+msgstr "``/pose/points``"
+
+msgid "See also"
+msgstr "Vedi anche"
+
+msgid ":doc:`em-python`, for the Python session behind ``/py/…``."
+msgstr ":doc:`em-python`, per la sessione Python dietro ``/py/…``."
+
+msgid ":doc:`node-endpoints`, for the calls the bridge makes to a node."
+msgstr ":doc:`node-endpoints`, per le chiamate che il bridge fa a un nodo."
+
+msgid ""
+":doc:`/reference/desktop-and-web`, for what changes between the desktop "
+"and the web."
+msgstr ":doc:`/reference/desktop-and-web`, per ciò che cambia tra desktop e web."
+
+msgid ""
+":doc:`/reference/file-locations`, for what the bridge keeps on this "
+"computer."
+msgstr ""
+":doc:`/reference/file-locations`, per ciò che il bridge conserva su "
+"questo computer."
+

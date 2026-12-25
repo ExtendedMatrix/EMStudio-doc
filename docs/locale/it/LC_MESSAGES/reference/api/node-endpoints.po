@@ -1,0 +1,391 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: it\n"
+"Language-Team: it <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Node endpoints used by EMStudio"
+msgstr "Endpoint del nodo usati da EMStudio"
+
+msgid ""
+"*The routes of a StratiGraph node that EMStudio calls, from the page or "
+"from its bridge, grouped by what they serve.*"
+msgstr ""
+"*Le rotte di un nodo StratiGraph che EMStudio chiama, dalla pagina o dal "
+"suo bridge, raggruppate per ciò a cui servono.*"
+
+msgid ""
+"A StratiGraph node is the server of the rooms: it knows who the person "
+"is, keeps the rooms and their documents, stores the files of a room, and "
+"offers the language models of its project. EMStudio reaches it in two "
+"ways."
+msgstr ""
+"Un nodo StratiGraph è il server delle stanze: sa chi è la persona, "
+"conserva le stanze e i loro documenti, custodisce i file di una stanza e "
+"offre i modelli linguistici del suo progetto. EMStudio lo raggiunge in "
+"due modi."
+
+msgid ""
+"**The page** calls the node directly, with the person's token, for the "
+"identity, the rooms, the live editing and the files of a room. This is "
+"the same on the desktop and on the web."
+msgstr ""
+"**La pagina** chiama direttamente il nodo, con il token della persona, "
+"per l'identità, le stanze, la modifica dal vivo e i file di una stanza. "
+"Questo vale allo stesso modo sul desktop e sul web."
+
+msgid ""
+"**The bridge** calls the node for the language models, so that the token "
+"and the keys never pass through a script or a plugin: ``em.ai``, the "
+"drafts of the Narrative, StratiMiner and the translations all go this way"
+" when EMStudio is connected to a node. The bridge also fetches a file of "
+"a room by its fingerprint when the work needs it on this computer, "
+"checking that the bytes are the ones the graph names."
+msgstr ""
+"**Il bridge** chiama il nodo per i modelli linguistici, così che il token"
+" e le chiavi non passino mai per uno script o un plugin: ``em.ai``, le "
+"bozze della Narrativa, StratiMiner e le traduzioni passano tutti di qui "
+"quando EMStudio è collegato a un nodo. Il bridge scarica anche un file di"
+" una stanza tramite la sua impronta quando il lavoro ne ha bisogno su "
+"questo computer, controllando che i byte siano quelli che il grafo "
+"nomina."
+
+msgid ""
+"Every call carries ``Authorization: Bearer`` with the person's token, "
+"given by the node at sign-in. The routes below start from the node's "
+"address (for example ``https://node.example.org/em``)."
+msgstr ""
+"Ogni chiamata porta ``Authorization: Bearer`` con il token della persona,"
+" dato dal nodo all'accesso. Le rotte qui sotto partono dall'indirizzo del"
+" nodo (per esempio ``https://node.example.org/em``)."
+
+msgid "What the calls serve"
+msgstr "A che cosa servono le chiamate"
+
+msgid "**The node and the person**"
+msgstr "**Il nodo e la persona**"
+
+msgid ""
+"``/v1/health`` answers whether a node is there; ``/v1/node`` describes "
+"it; ``/v1/auth-config`` says how to sign in; ``/v1/whoami`` says who the "
+"token is; ``/v1/handoff/redeem`` turns the link from another editor into "
+"a session (see :doc:`/how-to/rooms/open-in-the-other-editor`)."
+msgstr ""
+"``/v1/health`` risponde se un nodo c'è; ``/v1/node`` lo descrive; ``/v1"
+"/auth-config`` dice come accedere; ``/v1/whoami`` dice di chi è il token;"
+" ``/v1/handoff/redeem`` trasforma il link che viene dall'altro editor in "
+"una sessione (vedi :doc:`/how-to/rooms/open-in-the-other-editor`)."
+
+msgid "**The rooms**"
+msgstr "**Le stanze**"
+
+#, python-brace-format
+msgid ""
+"``/v1/rooms`` lists the rooms of the person and creates one; "
+"``/v1/rooms/{room}/open`` and ``/v1/rooms/{room}/document`` give a room's"
+" study; ``/v1/rooms/{room}/ws`` is the live connection of the people "
+"editing together; ``/v1/join``, ``/v1/rooms/{room}/groups/{gid}`` and the"
+" deletion of a room serve the members and the room itself."
+msgstr ""
+"``/v1/rooms`` elenca le stanze della persona e ne crea una; "
+"``/v1/rooms/{room}/open`` e ``/v1/rooms/{room}/document`` danno lo studio"
+" di una stanza; ``/v1/rooms/{room}/ws`` è il collegamento dal vivo delle "
+"persone che modificano insieme; ``/v1/join``, "
+"``/v1/rooms/{room}/groups/{gid}`` e la cancellazione di una stanza "
+"servono ai membri e alla stanza stessa."
+
+msgid "**The files of a room**"
+msgstr "**I file di una stanza**"
+
+#, python-brace-format
+msgid ""
+"``/v1/rooms/{room}/objects`` is the door of the deposits: the provenance "
+"record first, then the file. ``/v1/rooms/{room}/asset``, "
+"``/v1/rooms/{room}/asset/{digest}`` and ``/v1/rooms/{room}/uploads`` "
+"store and read the files by their fingerprint, a large file in pieces; "
+"``/v1/corpus`` and ``/v1/dtc/profile/…`` serve the provenance of what is "
+"deposited."
+msgstr ""
+"``/v1/rooms/{room}/objects`` è la porta dei depositi: prima il record di "
+"provenienza, poi il file. ``/v1/rooms/{room}/asset``, "
+"``/v1/rooms/{room}/asset/{digest}`` e ``/v1/rooms/{room}/uploads`` "
+"custodiscono e leggono i file tramite la loro impronta, un file grande a "
+"pezzi; ``/v1/corpus`` e ``/v1/dtc/profile/…`` servono la provenienza di "
+"ciò che è depositato."
+
+msgid "**The language models** (through the bridge)"
+msgstr "**I modelli linguistici** (attraverso il bridge)"
+
+#, python-brace-format
+msgid ""
+"``/v1/models`` lists the models of the node with their roles and their "
+"standing; ``/v1/ask`` asks by role, in the name of a room when the "
+"session belongs to one; ``/v1/ask/jobs`` opens a round with a ceiling and"
+" ``/v1/ask/jobs/{id}`` reads what it has spent; ``/v1/ask/usage`` counts "
+"what the person asked. Before a call that would leave the ecosystem, "
+"``/v1/ask`` answers 409 with a question for the person; the bridge sends "
+"the call again only with the person's yes (see :doc:`/explanation/models-"
+"in-emstudio`)."
+msgstr ""
+"``/v1/models`` elenca i modelli del nodo con i loro ruoli e la loro "
+"condizione; ``/v1/ask`` chiede per ruolo, a nome di una stanza quando la "
+"sessione appartiene a una; ``/v1/ask/jobs`` apre un giro con un tetto e "
+"``/v1/ask/jobs/{id}`` legge quanto ha speso; ``/v1/ask/usage`` conta ciò "
+"che la persona ha chiesto. Prima di una chiamata che uscirebbe "
+"dall'ecosistema, ``/v1/ask`` risponde 409 con una domanda per la persona;"
+" il bridge rimanda la chiamata solo con il sì della persona (vedi "
+":doc:`/explanation/models-in-emstudio`)."
+
+msgid "**The extensions of a room**"
+msgstr "**Le estensioni di una stanza**"
+
+#, python-brace-format
+msgid ""
+"``/v1/rooms/{room}/plugins`` lists the plugins that the node's "
+"administrator installed and that the node runs for a room, on the web, "
+"where the person has no Python of their own; "
+"``/v1/vocabularies/catalog.json`` lists the vocabularies the node offers."
+msgstr ""
+"``/v1/rooms/{room}/plugins`` elenca i plugin che l'amministratore del "
+"nodo ha installato e che il nodo esegue per una stanza, sul web, dove la "
+"persona non ha un Python suo; ``/v1/vocabularies/catalog.json`` elenca i "
+"vocabolari che il nodo offre."
+
+msgid "The routes"
+msgstr "Le rotte"
+
+msgid ""
+"The table is generated from the code of this version: every route of a "
+"node that the page or the bridge builds, with the method where the code "
+"names it. The routes themselves, their bodies and their answers are "
+"described by the node's own documentation."
+msgstr ""
+"La tabella è generata dal codice di questa versione: ogni rotta di un "
+"nodo che la pagina o il bridge costruiscono, con il metodo dove il codice"
+" lo nomina. Le rotte stesse, i loro corpi e le loro risposte sono "
+"descritti dalla documentazione propria del nodo."
+
+msgid "Route of the node"
+msgstr "Rotta del nodo"
+
+msgid "Method, as the code names it"
+msgstr "Metodo, come lo nomina il codice"
+
+msgid "Who calls it"
+msgstr "Chi la chiama"
+
+msgid "Where in the code"
+msgstr "Dove nel codice"
+
+#, python-brace-format
+msgid "``/v1/admin/assets/{ref}``"
+msgstr "``/v1/admin/assets/{ref}``"
+
+msgid "—"
+msgstr "—"
+
+msgid "page"
+msgstr "pagina"
+
+msgid "``connection.ts``"
+msgstr "``connection.ts``"
+
+msgid "``/v1/ask``"
+msgstr "``/v1/ask``"
+
+msgid "``POST``"
+msgstr "``POST``"
+
+msgid "bridge"
+msgstr "bridge"
+
+msgid "``llm_provider.py``"
+msgstr "``llm_provider.py``"
+
+msgid "``/v1/ask/jobs``"
+msgstr "``/v1/ask/jobs``"
+
+#, python-brace-format
+msgid "``/v1/ask/jobs/{id}``"
+msgstr "``/v1/ask/jobs/{id}``"
+
+msgid "``GET``"
+msgstr "``GET``"
+
+msgid "``/v1/ask/usage``"
+msgstr "``/v1/ask/usage``"
+
+msgid "``/v1/auth-config``"
+msgstr "``/v1/auth-config``"
+
+msgid "``oidc.ts``"
+msgstr "``oidc.ts``"
+
+msgid "``/v1/corpus``"
+msgstr "``/v1/corpus``"
+
+msgid "``main.ts``"
+msgstr "``main.ts``"
+
+msgid "``/v1/corpus/append``"
+msgstr "``/v1/corpus/append``"
+
+msgid "``/v1/corpus/neighbourhood``"
+msgstr "``/v1/corpus/neighbourhood``"
+
+msgid "``/v1/dtc/profile``"
+msgstr "``/v1/dtc/profile``"
+
+msgid "``/v1/dtc/profile/em-bucket-dtc/1``"
+msgstr "``/v1/dtc/profile/em-bucket-dtc/1``"
+
+msgid "``bucket-door.ts``"
+msgstr "``bucket-door.ts``"
+
+msgid "``/v1/handoff/redeem``"
+msgstr "``/v1/handoff/redeem``"
+
+msgid "``/v1/health``"
+msgstr "``/v1/health``"
+
+msgid "``/v1/join``"
+msgstr "``/v1/join``"
+
+msgid "``members.ts``"
+msgstr "``members.ts``"
+
+msgid "``/v1/models``"
+msgstr "``/v1/models``"
+
+msgid "``/v1/node``"
+msgstr "``/v1/node``"
+
+msgid "``/v1/rooms``"
+msgstr "``/v1/rooms``"
+
+msgid "``GET`` ``POST``"
+msgstr "``GET`` ``POST``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}``"
+msgstr "``/v1/rooms/{room}``"
+
+msgid "``DELETE``"
+msgstr "``DELETE``"
+
+msgid "``main.ts``, ``stamp-ingest.ts``"
+msgstr "``main.ts``, ``stamp-ingest.ts``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset``"
+msgstr "``/v1/rooms/{room}/asset``"
+
+msgid "``PUT``"
+msgstr "``PUT``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset-home/{digest}``"
+msgstr "``/v1/rooms/{room}/asset-home/{digest}``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset-reference``"
+msgstr "``/v1/rooms/{room}/asset-reference``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset/{digest}``"
+msgstr "``/v1/rooms/{room}/asset/{digest}``"
+
+msgid "``HEAD``"
+msgstr "``HEAD``"
+
+msgid "page and bridge"
+msgstr "pagina e bridge"
+
+msgid "``bucket-ingest.ts``, ``em_bridge.py``"
+msgstr "``bucket-ingest.ts``, ``em_bridge.py``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/document``"
+msgstr "``/v1/rooms/{room}/document``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/groups/{gid}``"
+msgstr "``/v1/rooms/{room}/groups/{gid}``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/objects``"
+msgstr "``/v1/rooms/{room}/objects``"
+
+msgid "``bucket-door.ts``, ``llm_provider.py``"
+msgstr "``bucket-door.ts``, ``llm_provider.py``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/objects/{sha}/stamp``"
+msgstr "``/v1/rooms/{room}/objects/{sha}/stamp``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/open``"
+msgstr "``/v1/rooms/{room}/open``"
+
+msgid "``main.ts``, ``roundtrip.ts``"
+msgstr "``main.ts``, ``roundtrip.ts``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/plugins``"
+msgstr "``/v1/rooms/{room}/plugins``"
+
+msgid "``node-plugins.ts``"
+msgstr "``node-plugins.ts``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/uploads``"
+msgstr "``/v1/rooms/{room}/uploads``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/uploads/{id}``"
+msgstr "``/v1/rooms/{room}/uploads/{id}``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/ws``"
+msgstr "``/v1/rooms/{room}/ws``"
+
+msgid "``WebSocket``"
+msgstr "``WebSocket``"
+
+msgid "``hub.ts``"
+msgstr "``hub.ts``"
+
+msgid "``/v1/vocabularies/catalog.json``"
+msgstr "``/v1/vocabularies/catalog.json``"
+
+msgid "``/v1/whoami``"
+msgstr "``/v1/whoami``"
+
+msgid "See also"
+msgstr "Vedi anche"
+
+msgid ":doc:`bridge-rest`, the routes of the bridge."
+msgstr ":doc:`bridge-rest`, le rotte del bridge."
+
+msgid ":doc:`em-ai`, the models from a script."
+msgstr ":doc:`em-ai`, i modelli da uno script."
+
+msgid ":doc:`/how-to/rooms/index`, the rooms step by step."
+msgstr ":doc:`/how-to/rooms/index`, le stanze passo per passo."
+
