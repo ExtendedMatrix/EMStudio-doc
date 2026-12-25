@@ -1758,7 +1758,7 @@ msgid ""
 "(inspector.section@1)"
 msgstr ""
 "[[code.commands]] ‹id›: i bottoni compaiono solo in una sezione "
-"dell'Inspector (inspector.section@1)"
+"dell'Ispettore (inspector.section@1)"
 
 msgid "``code_panels_shape``"
 msgstr "``code_panels_shape``"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"POT-Creation-Date: 2026-12-25 14:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -48,10 +48,10 @@ msgstr ""
 
 msgid ""
 "**Everywhere**: the keys of the whole application, such as saving, the "
-"settings, the chip's panel at **Where I work** and adding a node."
+"settings, the chip's panel at **Where you work** and adding a node."
 msgstr ""
 "**Ovunque**: i tasti dell'intera applicazione, come il salvataggio, le "
-"impostazioni, il pannello del chip alla scheda **Dove lavoro** e "
+"impostazioni, il pannello del chip alla scheda **Dove lavori** e "
 "l'aggiunta di un nodo."
 
 msgid ""
@@ -125,6 +125,15 @@ msgstr ""
 "Linux."
 
 msgid ""
+"The column **Touch** gives the same action with the fingers, on a tablet "
+"or a touch screen, where there is one; a dash means that the action has a"
+" key or a mouse gesture only."
+msgstr ""
+"La colonna **Tocco** dà la stessa azione con le dita, su un tablet o su "
+"uno schermo tattile, dove c'è; un trattino vuol dire che l'azione ha "
+"soltanto un tasto o un gesto del mouse."
+
+msgid ""
 "On the web the browser keeps some keys for itself, for example the one "
 "that closes the tab: the last table, *In the menus*, says which keys the "
 "menus show and which of them the web leaves to the browser."
@@ -145,6 +154,9 @@ msgstr "Windows, Linux"
 msgid "Action"
 msgstr "Gesto"
 
+msgid "Touch"
+msgstr "Tocco"
+
 msgid ":kbd:`⌘N`"
 msgstr ":kbd:`⌘N`"
 
@@ -153,6 +165,9 @@ msgstr ":kbd:`Ctrl+N`"
 
 msgid "New graph"
 msgstr "Nuovo grafo"
+
+msgid "—"
+msgstr "—"
 
 msgid ":kbd:`⌘S`"
 msgstr ":kbd:`⌘S`"
@@ -169,7 +184,7 @@ msgstr ":kbd:`⇧⌘S`"
 msgid ":kbd:`Ctrl+Shift+S`"
 msgstr ":kbd:`Ctrl+Shift+S`"
 
-msgid "Save As…"
+msgid "Save as…"
 msgstr "Salva con nome…"
 
 msgid ":kbd:`⌘,`"
@@ -316,8 +331,14 @@ msgstr "Spazio + trascina"
 msgid "Pan"
 msgstr "Sposta la vista"
 
+msgid "one finger on the empty canvas, or two fingers"
+msgstr "un dito sul vuoto, o due dita"
+
 msgid "middle button + drag"
 msgstr "tasto centrale + trascina"
+
+msgid "two fingers, anywhere"
+msgstr "due dita, ovunque"
 
 msgid "wheel"
 msgstr "rotella"
@@ -325,11 +346,17 @@ msgstr "rotella"
 msgid "Zoom at the pointer"
 msgstr "Zoom sul puntatore"
 
+msgid "pinch"
+msgstr "pizzico"
+
 msgid "click"
 msgstr "clic"
 
 msgid "Select"
 msgstr "Seleziona"
+
+msgid "tap"
+msgstr "tocco"
 
 msgid "⇧/⌘ click"
 msgstr "⇧/⌘ clic"
@@ -337,11 +364,23 @@ msgstr "⇧/⌘ clic"
 msgid "Add to / remove from the selection"
 msgstr "Aggiungi o togli dalla selezione"
 
+msgid "drag a node"
+msgstr "trascina un nodo"
+
+msgid "Move a node (Matrix: change its lane or group)"
+msgstr "Sposta un nodo (Matrix: ne cambia corsia o gruppo)"
+
+msgid "tap to select it, then drag it"
+msgstr "toccalo per selezionarlo, poi trascinalo"
+
 msgid "drag on the empty canvas"
 msgstr "trascina sul vuoto"
 
 msgid "Select with a rectangle"
 msgstr "Seleziona con un rettangolo"
+
+msgid "long press on the empty canvas, then drag"
+msgstr "pressione lunga sul vuoto, poi trascina"
 
 msgid "double-click"
 msgstr "doppio clic"
@@ -349,11 +388,17 @@ msgstr "doppio clic"
 msgid "Enter a group"
 msgstr "Entra in un gruppo"
 
+msgid "double tap"
+msgstr "due tocchi"
+
 msgid "drag from the handle"
 msgstr "trascina dalla maniglia"
 
 msgid "Connect two nodes"
 msgstr "Collega due nodi"
+
+msgid "drag the handle"
+msgstr "trascina la maniglia"
 
 msgid "⇧/⌥ release"
 msgstr "⇧/⌥ rilascio"
@@ -385,14 +430,14 @@ msgstr "tasto destro"
 msgid "The menu of a node or of the empty canvas"
 msgstr "Il menu di un nodo o del canvas vuoto"
 
+msgid "long press"
+msgstr "pressione lunga"
+
 msgid "right click on a lane"
 msgstr "tasto destro su una corsia"
 
 msgid "Reflow the lane, new epoch, check the chronology"
 msgstr "Riordina la corsia, nuova epoca, verifica la cronologia"
-
-msgid "long press"
-msgstr "pressione lunga"
 
 msgid "The add menu, on touch"
 msgstr "Il menu Aggiungi, al tocco"
@@ -485,12 +530,18 @@ msgstr ""
 msgid "Orbit"
 msgstr "Orbita"
 
+msgid "one finger"
+msgstr "un dito"
+
 msgid ""
 "Shift + middle drag · Shift + two fingers · Shift + left drag (while the "
 "left does not select)"
 msgstr ""
 "Maiusc + centrale · Maiusc + due dita · Maiusc + sinistro (finché il "
 "sinistro non seleziona)"
+
+msgid "two fingers"
+msgstr "due dita"
 
 msgid "right drag (two fingers pressed on a trackpad)"
 msgstr "trascinamento destro (due dita premute sul trackpad)"
@@ -888,7 +939,7 @@ msgstr "File ▸ Apri…"
 msgid "File ▸ Save"
 msgstr "File ▸ Salva"
 
-msgid "File ▸ Save As…"
+msgid "File ▸ Save as…"
 msgstr "File ▸ Salva con nome…"
 
 msgid ":kbd:`⌥⌘S`"

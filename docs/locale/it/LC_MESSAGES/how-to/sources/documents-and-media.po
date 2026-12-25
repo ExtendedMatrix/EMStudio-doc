@@ -275,7 +275,7 @@ msgstr ""
 " PDF, un'immagine, un disegno) è disegnato come un foglio, largo 1 m e "
 "alto 1,41 m, in piedi sul cursore, con il suo nome sopra, in ogni epoca, "
 "a meno che la collocazione o il suo documento dicano un'epoca. "
-"Nell'**Outliner** è elencato sotto **RMDoc**. Il suo **Inspector** ha "
+"Nell'**Outliner** è elencato sotto **RMDoc**. Il suo **Ispettore** ha "
 "**Epoche in cui si usa**: parte dall'epoca del suo documento, e puoi "
 "aggiungere le altre epoche in cui il documento serve da riferimento."
 
