@@ -1,0 +1,353 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pl\n"
+"Language-Team: pl <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Translate the texts of the graph"
+msgstr ""
+
+msgid ""
+"*Add a translation beside a text of the graph, have it verified, and keep"
+" it in line with the original.*"
+msgstr ""
+
+msgid ""
+"The texts of a study are written in the language of whoever wrote them: "
+"the description of a unit, the reading of a document, the history of a "
+"find. A translation does not replace them. It is a node of its own beside"
+" the original, which says into which language it goes, who made it, when "
+"and how: by hand, from a published edition, or proposed by an AI. The "
+"original never changes. When the original is corrected later, the "
+"translation says that it has to be realigned."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid ""
+"Open a study and select a node whose description is written, for example "
+"a document such as *D.04* of the Templu Mare file."
+msgstr ""
+
+msgid ""
+"The translation carries the name of the translator: declare or verify "
+"your ORCID iD in the panel **Who you are** (see :doc:`/how-to/rooms/sign-"
+"in`). Without an identity, EMStudio opens that panel and saves nothing "
+"anonymous."
+msgstr ""
+
+msgid ""
+"To have a translation proposed by an AI, choose a provider in ``Settings…"
+" ▸ Advanced ▸ AI provider`` (see :doc:`ai-drafts`)."
+msgstr ""
+
+msgid "Declare the language of the original"
+msgstr ""
+
+msgid ""
+"Under every text that the datamodel marks as written in a natural "
+"language, the **Inspector** shows a row of languages: the description of "
+"a node, and the value of a property such as a history of interventions. "
+"The names are never translated: a name is an identity, not a text."
+msgstr ""
+
+msgid "The first pill of the row is the original:"
+msgstr ""
+
+msgid "**la · original** when the node declares its language;"
+msgstr ""
+
+msgid ""
+"**it · original · from the study** when the node declares none and the "
+"study has a working language;"
+msgstr ""
+
+msgid ""
+"**? · language not declared** when neither says it. EMStudio never "
+"guesses it."
+msgstr ""
+
+msgid ""
+"Click the pill of the original. A menu offers **— declare the language "
+"—**, the common languages and **other… (type a tag)**, which asks for **A"
+" BCP 47 language tag (it, en-GB, grc, und…)**."
+msgstr ""
+
+msgid ""
+"Choose the language. It is written on the node, as one step of the "
+"history. **— as the study —** takes the node's own language away, and the"
+" text takes the study's language again."
+msgstr ""
+
+msgid ""
+"When texts have no language and the study declares none, the **Warnings**"
+" sheet of the **Tabular** window says how many, with **declare the "
+"study's language…**: a language chosen there becomes the working language"
+" of the study, and every text without a language of its own takes it. "
+"When EMStudio can recognise the languages from the words of the texts, a "
+"second row offers **Recognise the languages…**. The window **The "
+"languages of** followed by the number of texts groups them by language, "
+"each group ticked, with the names of the nodes; **Apply** writes the "
+"language on the ticked nodes, in one step of the history. The recognition"
+" is made by EMStudio on this computer: no AI provider is asked, and the "
+"language written is cleaning, with no mark of assistance."
+msgstr ""
+
+msgid "Add a translation"
+msgstr ""
+
+msgid ""
+"In the row of languages, press **+ translate**. The window **Facing "
+"text** opens, with the name of the node in its title."
+msgstr ""
+
+msgid ""
+"On the left, under **Original**, the text as it was born, which you read "
+"but do not change. On the right, under **Translation**, the language of "
+"the translation, proposed from the language you show the texts in, and "
+"the field **Write the translation…**."
+msgstr ""
+
+msgid ""
+"Choose the language of the translation, if it is not the proposed one. "
+"The original's own language is not offered: a translation goes into "
+"another language."
+msgstr ""
+
+msgid "In **Method**, choose how the translation is made:"
+msgstr ""
+
+msgid "**by hand**"
+msgstr ""
+
+msgid "You write it."
+msgstr ""
+
+msgid "**from an edition**"
+msgstr ""
+
+msgid ""
+"You copy it from a published translation. Choose **the document of the "
+"edition…** among the documents of the graph: the translation is linked to"
+" it. When the graph has no document that can be the edition, the window "
+"says **No document of the graph can be the edition: add the edition as a "
+"document first.**"
+msgstr ""
+
+msgid "**AI**"
+msgstr ""
+
+msgid ""
+"Press **Propose with AI**. The window shows **Asking the AI…** while the "
+"model works, then puts the proposal in the field, where you correct it. "
+"The button stays grey until the language of the original is declared."
+msgstr ""
+
+msgid ""
+"Tick **ask for a review («to review»)** if the translation should be read"
+" by somebody else before it counts. For an AI translation the box is "
+"ticked and cannot be cleared: it always waits for a person."
+msgstr ""
+
+msgid ""
+"Check the **Translator** line: it shows your name and your ORCID iD. When"
+" no identity is active it reads **say who you are**, which opens the "
+"panel."
+msgstr ""
+
+msgid ""
+"Press **Add the translation**. A message confirms it, with ``Edit ▸ "
+"Undo`` to take it back."
+msgstr ""
+
+msgid ""
+"The row of languages now holds a pill for the translation, with its "
+"language and a sign of its state: **✓** verified, **◐** to review, **✦** "
+"AI, to verify, **↻** to realign. A pill with no sign is a translation "
+"that waits for nobody. Hovering a pill shows its language, its state, its"
+" method and its translator; a click opens it again in **Facing text**, "
+"where **Save changes** keeps a correction."
+msgstr ""
+
+msgid ""
+"The window Facing text on D.11: the Italian original on the left, the "
+"English translation on the right, the Method AI chosen, the box ask for a"
+" review ticked and greyed, the Translator line, and the buttons Close and"
+" Add the translation."
+msgstr ""
+
+msgid "The same window opens from other places:"
+msgstr ""
+
+msgid ""
+"**Facing text** in the **Viewer & card**, beside the row of languages, "
+"for a document whose medium is a text: when the document is read through "
+"a passage, the window opens on that passage;"
+msgstr ""
+
+msgid ""
+"**Facing text** in the **Inspector** of a translation that waits for a "
+"person, and in the **Warnings** sheet beside its row."
+msgstr ""
+
+msgid "How the AI is asked"
+msgstr ""
+
+msgid ""
+"**Propose with AI** uses the provider chosen in ``Settings… ▸ Advanced ▸ "
+"AI provider``, the same one that writes the narrative drafts, and the "
+"request passes through EMStudio's bridge. With **StratiGraph node (by "
+"role)** the node is asked for the role *translation* and chooses the "
+"model. If no provider is ready, EMStudio opens ``Settings… ▸ Advanced ▸ "
+"AI provider``, and the facing text opens again once the provider is "
+"saved."
+msgstr ""
+
+msgid ""
+"Before the request leaves, the same notices as for a draft apply: the "
+"message **Before the first AI call of this session:** for Claude or an "
+"OpenAI-compatible model, and the window **Send to a third party's "
+"service?** when a node would pass the text to a service outside the "
+"ecosystem (see :doc:`/how-to/rooms/third-party-ai-consent`). After "
+"**Cancel** nothing is sent, and the facing text says that the AI did not "
+"answer."
+msgstr ""
+
+msgid ""
+"The proposal enters the graph as made with AI, with the name of the "
+"model: **Made with AI: it stays among the warnings, and out of what is "
+"published, until a person verifies it.**"
+msgstr ""
+
+msgid "Verify a translation"
+msgstr ""
+
+msgid ""
+"A translation made with AI, or one for which a review was asked, waits "
+"for a person."
+msgstr ""
+
+msgid "Open it in **Facing text** and read it beside the original."
+msgstr ""
+
+msgid ""
+"Press **✓ Verify and sign**. The window shows **Verified by** with your "
+"name, your ORCID iD and the date, and the pill takes the sign **✓**."
+msgstr ""
+
+msgid ""
+"The **Warnings** sheet of the **Tabular** window collects what waits, "
+"under the tab **To do**, which says how many are to verify: «the "
+"translation en was made with AI, to verify», «the translation it asks for"
+" a review». Each row has **Facing text**, and **Verify** signs it from "
+"there; **Verify all**, with the number, signs them together. The tab "
+"**Verified** lists what has been verified, by whom and when, under "
+"**What**, **Verified by** and **When**: a verification is a signature, "
+"which stays in the graph and leaves with it. The **Inspector** of the "
+"translated node says the same in one line: **Verified by** followed by "
+"the name and the date, or **Waits for a person:** followed by the reason."
+msgstr ""
+
+msgid ""
+"The Warnings sheet of the Tabular window, magnified, on the tab To do: "
+"the row of D.11 says that its English translation was made with AI and is"
+" to verify, with the buttons Verify and Facing text."
+msgstr ""
+
+msgid "Realign a translation with the original"
+msgstr ""
+
+msgid ""
+"When the original is changed after a translation, the translation no "
+"longer says what the original says. Its pill takes the sign **↻**, and "
+"beside it the row offers **↻ Realign**. Only a translation brought in "
+"line with the new text closes this state."
+msgstr ""
+
+msgid ""
+"Press **↻ Realign**. **Facing text** opens with **The original that was "
+"translated** above **The original today**, and the translation to touch "
+"up on the right. When the old text is no longer in the history of this "
+"session, the window says so and shows only its digest."
+msgstr ""
+
+msgid "Correct the translation."
+msgstr ""
+
+msgid ""
+"Press **Realign with the original**. The corrected text becomes a new "
+"translation of today's original; the previous one stays in the graph as "
+"its history, with its translator and its signature."
+msgstr ""
+
+msgid ""
+"A translation to realign is among the warnings too: «the translation en "
+"is to realign — the original changed»."
+msgstr ""
+
+msgid "Show the texts in another language"
+msgstr ""
+
+msgid ""
+"In ``Settings… ▸ General``, section **Texts of the graph**, **Show the "
+"texts in** chooses the language in which the texts of the graph are shown"
+" where a translation exists. It starts from **the interface language** "
+"(with its name). Where a translation exists, the **Inspector** shows it "
+"under the row of languages, marked **translated from** with the language "
+"of the original and the sign of its state; elsewhere it shows the "
+"original. The originals never change."
+msgstr ""
+
+msgid ""
+"A value taken from a vocabulary and not reconciled yet keeps the language"
+" of its label: a translation by hand of it is a bridge, and the row says "
+"that it is withdrawn when you reconcile the value (see :doc:`/how-"
+"to/extensions/vocabularies`)."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"Texts that can be read in more than one language without losing the "
+"original: each translation says who made it, how and when, whether a "
+"person has verified it, and whether it still says what the original says."
+" A translation made with AI stays among the warnings, and out of what is "
+"published, until somebody signs it."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`ai-drafts` for the AI provider and the drafts of the narrative."
+msgstr ""
+
+msgid ""
+":doc:`/how-to/rooms/third-party-ai-consent` for the window **Send to a "
+"third party's service?**."
+msgstr ""
+
+msgid ":doc:`/reference/settings` for **Texts of the graph** and **AI provider**."
+msgstr ""
+
+msgid ":doc:`/reference/inspector` for the Inspector of the nodes."
+msgstr ""
+

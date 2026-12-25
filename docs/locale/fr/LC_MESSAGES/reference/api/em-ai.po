@@ -1,0 +1,695 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "em.ai: language models from Python"
+msgstr ""
+
+msgid ""
+"*How a script or a plugin asks a language model in EMStudio: the sources,"
+" the roles, the question and what it returns, the round of work, the "
+"count, the deposit of a result, and the reference of the interface.*"
+msgstr ""
+
+msgid ""
+"``em.ai`` lets a script in the **Python Console** or the **Script "
+"Editor**, or a plugin, ask a language model without a client of its own "
+"and without a key. s3Dgraphy declares the interface; EMStudio gives it "
+"through its bridge. Where no host gives it (the command line, EM Tools), "
+"``em.ai.available`` is ``False`` and every call raises "
+"``em.NotAvailable``."
+msgstr ""
+
+msgid "The rules"
+msgstr ""
+
+msgid ""
+"**The script asks, the bridge calls.** The key of a provider and the "
+"token of a node stay in the bridge. No answer, error or printed value "
+"carries them, so a plugin that uses ``em.ai`` declares no permission to "
+"reach the network."
+msgstr ""
+
+msgid ""
+"**A plugin declares the permission models.** ``ask``, ``job`` and "
+"``deposit`` need the permission ``models`` in the envelope of the plugin;"
+" the trust window says it as «may send text to the language models». "
+"``sources`` and ``models`` need nothing, and neither does the person's "
+"own code in the console or in the Script Editor."
+msgstr ""
+
+msgid ""
+"**The yes to a third party's service is the person's.** When the model "
+"that would answer is a service of a third party, EMStudio asks the person"
+" in its own window, **Send to a third party's service?** No argument of "
+"``em.ai`` and nothing a plugin or a script can call gives that yes. "
+"Without it, ``ask`` stops with the node's sentence, and EMStudio opens "
+"the window; after **Send**, run the script again (see :doc:`/how-to/rooms"
+"/third-party-ai-consent`)."
+msgstr ""
+
+msgid ""
+"**The Qwen family is never asked.** Its models appear in "
+"``em.ai.models()`` as *excluded*, with the reason, and ``ask`` refuses "
+"them by name."
+msgstr ""
+
+msgid ""
+"**Nothing is written from em.ai.** What a model produces is text, or the "
+"JSON a schema asked for, inside the script. It reaches the graph only "
+"through an ``em.write`` of the script or of the plugin: one undo step, or"
+" a proposal in a room. The provenance node of that act names, by itself, "
+"each model the run asked, where it ran, its receipt and the person's yes "
+"when there was one."
+msgstr ""
+
+msgid "The three sources"
+msgstr ""
+
+msgid ""
+"``em.ai.sources()`` says where the models come from and which source "
+"``ask`` uses now:"
+msgstr ""
+
+msgid ""
+"**a StratiGraph node** EMStudio is connected to and signed in to: every "
+"question goes there, by role, and the node chooses the model (a sovereign"
+" one first), counts the call and gives its receipt;"
+msgstr ""
+
+msgid ""
+"**an OpenAI-compatible server** (a project's server, vLLM, LiteLLM), at "
+"the address of ``Settings… ▸ Advanced ▸ AI provider``;"
+msgstr ""
+
+msgid "**Ollama** on this computer."
+msgstr ""
+
+msgid ""
+"Without a node, ``ask`` uses the provider chosen in ``Settings… ▸ "
+"Advanced ▸ AI provider``, with the same answer and a receipt kept on this"
+" computer."
+msgstr ""
+
+msgid "Ask"
+msgstr ""
+
+msgid "``em.ai.ask`` returns a dictionary:"
+msgstr ""
+
+msgid "``answer``"
+msgstr ""
+
+msgid ""
+"The answer: the text, or, with ``json_schema``, the JSON value already "
+"read and checked against the schema. An answer that is not valid JSON for"
+" the schema is an error, and the call is counted all the same."
+msgstr ""
+
+msgid "``text``"
+msgstr "``texte``"
+
+msgid "The text as the model wrote it."
+msgstr ""
+
+msgid "``answered_by``"
+msgstr ""
+
+msgid ""
+"Who answered: the model, where it runs, whether it is sovereign, its "
+"provider and its standing."
+msgstr ""
+
+msgid "``attribution``"
+msgstr ""
+
+msgid "The same in one line, as EMStudio writes it beside the result."
+msgstr ""
+
+msgid "``call_ref``"
+msgstr ""
+
+msgid ""
+"The receipt of the call: the node's, or a local one (``local:…``) kept in"
+" ``~/.s3dgraphy/ai/receipts.jsonl``, which records the model, who called,"
+" the tokens and the fingerprint of the question, never its text."
+msgstr ""
+
+msgid "``seconds``, ``tokens``"
+msgstr ""
+
+msgid ""
+"How long the call took, and the tokens in and out; without a node they "
+"are estimated, and marked so."
+msgstr ""
+
+msgid "``warning``"
+msgstr ""
+
+msgid ""
+"The sentence to show before the answer travels further: for a model "
+"nobody has validated, or a service of a third party; it adds who "
+"deposited the material still under embargo, when the study holds some. "
+"``None`` for a sovereign model."
+msgstr ""
+
+msgid "``where``, ``role``, ``job``"
+msgstr ""
+
+msgid ""
+"``\"node\"`` or ``\"local\"``, the role asked, and the round with what it"
+" has spent."
+msgstr ""
+
+msgid "The round, the count, the deposit"
+msgstr ""
+
+msgid "``em.ai.job(name, max_calls, max_tokens)``"
+msgstr ""
+
+msgid ""
+"Opens a round of work with a ceiling. Each ``ask`` that names the round "
+"counts against it; once the ceiling is reached, the next ``ask`` is "
+"refused with a sentence that suggests opening another round. On a node "
+"the node keeps the count; without a node the bridge keeps it while it "
+"runs."
+msgstr ""
+
+msgid "``em.ai.usage()``"
+msgstr ""
+
+msgid ""
+"How much was asked, and of which models: the node's count for this "
+"person, or this bridge's count since it started."
+msgstr ""
+
+msgid "``em.ai.deposit(path, dtc, call_ref)``"
+msgstr ""
+
+msgid ""
+"Deposits a file that a model produced in the room this session belongs "
+"to, with its provenance record (the profile ``em-bucket-dtc/1``) and the "
+"receipt of the call. The node writes the provenance from its own receipt."
+" It needs a node, a room and a receipt of the node: a local receipt is "
+"refused, and so is a file over 64 MiB."
+msgstr ""
+
+msgid "``em.ai.where``, ``em.ai.room``, ``em.ai.calls``"
+msgstr ""
+
+msgid ""
+"``\"node\"`` or ``\"local\"``; the room the session belongs to, or "
+"``None``; the calls this run has made so far."
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "The interface (every host that gives em.ai)"
+msgstr ""
+
+msgid ""
+"The models half — DECLARED here, given by the HOST. s3Dgraphy makes no "
+"network call: EMStudio gives it through its bridge (a StratiGraph node's "
+"``POST /v1/ask``, else the provider chosen in its Settings); a notebook "
+"or a node may give their own. A host without it leaves ``host.ai`` unset "
+"and ``em.ai`` raises ``NotAvailable``."
+msgstr ""
+
+msgid ""
+"The rules a host keeps: the key never reaches the caller (the plugin "
+"asks, the host calls); the Qwen family is never asked; an answer says who"
+" answered and carries a receipt (``call_ref``); nothing is written into "
+"the graph from here — what a model produced becomes an ``em.write`` of "
+"the caller, whose DTC names the model and the receipt."
+msgstr ""
+
+msgid ""
+"Two more. **The «yes» to a third party's service is the person's**: when "
+"the service that would answer leaves the ecosystem (a StratiGraph node's "
+"409), the host asks the PERSON in its own window — once per session, "
+"node, service and study, again when the material under embargo changes — "
+"and never takes the yes from code: no argument of ``ask``, nothing a "
+"plugin or a script can call; without it ``ask`` raises ``EmError`` with "
+"the node's sentence. **A plugin declares ``models``** "
+"(``[code.permissions]``) to ``ask``, ``job`` or ``deposit``: ``em.ai`` "
+"refuses it otherwise (``sources`` and ``models`` stay free; the person's "
+"own code needs no permission). What a model writes into a room stays a "
+"PROPOSAL (``em.write(…, volatile=True)``), out of the saved file until a "
+"person accepts it."
+msgstr ""
+
+msgid "``em.ai.available``"
+msgstr ""
+
+msgid "*property*"
+msgstr ""
+
+msgid "True when the current host gives ``em.ai``."
+msgstr ""
+
+msgid "``em.ai.sources()``"
+msgstr ""
+
+msgid "The sources of models and which one asks now."
+msgstr ""
+
+msgid "*Raises*"
+msgstr ""
+
+msgid "``NotAvailable`` — when the host gives no models."
+msgstr ""
+
+msgid "``em.ai.models(role=None)``"
+msgstr ""
+
+msgid ""
+"The models there are — ``id``, ``roles``, ``standing`` (sovereign · "
+"signalled · excluded), ``licence`` — those covering ``role``."
+msgstr ""
+
+msgid ""
+"``em.ai.ask(text, role=None, model=None, system=None, context=None, "
+"job=None, json_schema=None)``"
+msgstr ""
+
+msgid "Ask a model; the answer says who answered and carries its receipt."
+msgstr ""
+
+msgid "*Parameters*"
+msgstr ""
+
+msgid "``text`` — what to ask."
+msgstr ""
+
+msgid ""
+"``role`` — what for (``translation``, ``sheet_and_commands``, "
+"``long_reasoning``…): a node picks the model that covers it."
+msgstr ""
+
+msgid "``model`` — a model of the list, when there is a reason to pick one."
+msgstr ""
+
+msgid "``system`` — the instruction; the host's default otherwise."
+msgstr ""
+
+msgid "``context`` — a JSON-able dict sent with the text."
+msgstr ""
+
+msgid "``job`` — a round opened with ``job`` (or its id)."
+msgstr ""
+
+msgid "``json_schema`` — the answer must be JSON valid against it."
+msgstr ""
+
+msgid "*Returns*"
+msgstr ""
+
+#, python-brace-format
+msgid "``dict`` — ``{answer, answered_by, call_ref, seconds, tokens, warning}``."
+msgstr ""
+
+msgid "``EmError`` — the host's refusal, with its sentence."
+msgstr ""
+
+msgid "``em.ai.job(name, max_calls=0, max_tokens=0)``"
+msgstr ""
+
+msgid ""
+"Open the fence of one round of work: past the ceiling the next ask is "
+"refused with a sentence."
+msgstr ""
+
+msgid "How much was asked, of which models."
+msgstr ""
+
+msgid ""
+"Deposit a file a model produced, with its record (profile ``em-bucket-"
+"dtc/1``) and the model's receipt."
+msgstr ""
+
+msgid "What EMStudio gives"
+msgstr ""
+
+msgid ""
+"``em.ai`` in EMStudio, for one run (a console script, a plugin's "
+"command). The plugin asks, the bridge calls."
+msgstr ""
+
+msgid "``em.ai.where``"
+msgstr ""
+
+msgid ""
+"``\"node\"`` when EMStudio is connected to a StratiGraph node and signed "
+"in (every ask goes through it), else ``\"local\"``."
+msgstr ""
+
+msgid "``em.ai.room``"
+msgstr ""
+
+msgid ""
+"The room of the node this session is bound to, or None. A plugin that "
+"writes what a model produced writes a PROPOSAL when it is set "
+"(``em.write(…, volatile=True)``), a step otherwise."
+msgstr ""
+
+msgid "``em.ai.calls``"
+msgstr ""
+
+msgid "The calls this run made so far (what its ``em.write`` DTC names)."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The three sources and which one asks: ``[{source, address, connected, "
+"asks}]`` (``asks`` true for the one ``em.ai.ask`` uses now), with the "
+"provider chosen in Settings for the local path."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The models there are, from the node when connected, else from the OpenAI-"
+"compatible server, else from Ollama (the first that answers): each ``{id,"
+" roles?, standing: sovereign|signalled|excluded, licence?, sovereign?, "
+"max_input_tokens?, source}``. The Qwen family is listed apart "
+"(``standing: excluded`` with its reason) and never asked. ``role`` keeps "
+"the entries that cover it (an entry that declares no roles — a local "
+"server's — is kept)."
+msgstr ""
+
+msgid ""
+"Ask a model. Through the node when connected (by ``role``; a ``model`` of"
+" its list when there is a reason to pick one), otherwise through the "
+"provider chosen in EMStudio's Settings."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Returns ``{answer, text, answered_by, attribution, call_ref, seconds, "
+"tokens, warning, where, role, job}``: ``answer`` is the parsed JSON when "
+"``json_schema`` is given (checked against it), else the text. ``warning``"
+" is the sentence to show before the answer travels further (a model "
+"nobody validated, a third party's service — stronger when the document "
+"holds material under embargo, with who deposited it), None for a "
+"sovereign model. Raises an ``em.EmError`` with its sentence: Qwen named, "
+"a job spent, the node's 409 (a third party's service: the yes is the "
+"person's, never the script's), a provider not configured."
+msgstr ""
+
+msgid "``em.ai.job(name, max_calls=0, max_tokens=0, what='')``"
+msgstr ""
+
+msgid ""
+"Open the fence of one round of work: ``POST /v1/ask/jobs`` on the node, "
+"or its equivalent on this machine (kept while the bridge runs). Pass what"
+" it returns (or its ``id``) as ``job=`` to every ask of the round: past "
+"the ceiling the next ask is refused with a sentence."
+msgstr ""
+
+msgid ""
+"How much was asked: the node's count of this person (``GET "
+"/v1/ask/usage``) when connected, else this bridge's count since it "
+"started (tokens estimated) and its local jobs."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Deposit a file a model produced on the node, in the room this session is "
+"bound to: ``POST /v1/rooms/{room}/objects`` with the record (profile "
+"``em-bucket-dtc/1``) first and the bytes after it. The ``call_ref`` goes "
+"into ``transformation.model_call``: the NODE then writes the provenance "
+"from its own receipt (model, where it ran, who called, when). Returns the"
+" node's answer (``ref``, ``acts``…)."
+msgstr ""
+
+msgid "Values"
+msgstr ""
+
+msgid "What"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "role asked when none is named"
+msgstr ""
+
+msgid "``long_reasoning``"
+msgstr ""
+
+msgid "the roles of a node"
+msgstr ""
+
+msgid ""
+"``translation``, ``sheet_and_commands``, ``long_reasoning``, "
+"``image_reading``, ``transcription``"
+msgstr ""
+
+msgid "a deposit in one piece, at most"
+msgstr ""
+
+msgid "64 MiB"
+msgstr ""
+
+msgid "model calls named in the DTC of one act, at most"
+msgstr ""
+
+msgid "20"
+msgstr ""
+
+msgid "Refusals"
+msgstr ""
+
+msgid ""
+"Each refusal is an ``em.EmError`` with its sentence in English and in "
+"Italian; the sentence below is the English one, with its placeholders."
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Sentence"
+msgstr ""
+
+msgid "``no_models_permission`` (s3Dgraphy)"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"em.ai.{what}: the plugin «{plugin}» did not declare the permission "
+"«models» (may send text to the language models) — its author adds it to "
+"[code.permissions] and the trust is asked again"
+msgstr ""
+
+msgid "``no_text``"
+msgstr ""
+
+msgid "em.ai.ask: the text to ask is empty"
+msgstr ""
+
+msgid "``qwen``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"«{model}» is a Qwen model, and the Qwen family is excluded from "
+"StratiGraph: choose another model"
+msgstr ""
+
+msgid "``not_json_context``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"em.ai.ask: the context must be JSON (a dict of strings, numbers, lists): "
+"{why}"
+msgstr ""
+
+msgid "``provider``"
+msgstr ""
+
+#, python-brace-format
+msgid "the model could not be asked: {why}"
+msgstr ""
+
+msgid "``external``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{why}. The «yes» is the person's: EMStudio asks it in its window, em.ai "
+"never gives it — after «Send» run again (the yes holds for this session, "
+"this service and this study), or choose a role a sovereign model covers"
+msgstr ""
+
+msgid "``no_models``"
+msgstr ""
+
+msgid "``not_json``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"the answer of {model} is not the JSON the schema asks ({why}); the call "
+"is counted all the same (receipt {call\\_ref})"
+msgstr ""
+
+msgid "``job_spent``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"the round «{name}» has spent what it had (ceiling {ceiling}; spent "
+"{spent}): another job with a new ceiling opens if the round is worth "
+"going on with"
+msgstr ""
+
+msgid "``job_unknown``"
+msgstr ""
+
+#, python-brace-format
+msgid "no job «{job}» on this machine: open it with em.ai.job(…)"
+msgstr ""
+
+msgid "``job_bad``"
+msgstr ""
+
+msgid ""
+"em.ai.job: a name and a ceiling (max\\_calls or max\\_tokens greater than"
+" 0) are needed"
+msgstr ""
+
+msgid "``no_node``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"em.ai.{what}: EMStudio is not connected to a StratiGraph node (or not "
+"signed in)"
+msgstr ""
+
+msgid "``no_room``"
+msgstr ""
+
+msgid ""
+"em.ai.deposit: this session is not bound to a room of the node: open the "
+"document from its room, then deposit"
+msgstr ""
+
+msgid "``local_receipt``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"em.ai.deposit: «{call\\_ref}» is a LOCAL receipt — the node writes a "
+"provenance only from its own receipts (ask through the node, then "
+"deposit)"
+msgstr ""
+
+msgid "``no_file``"
+msgstr ""
+
+#, python-brace-format
+msgid "em.ai.deposit: «{path}» is not a file on this machine"
+msgstr ""
+
+msgid "``too_big``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"em.ai.deposit: «{path}» is over 64 MiB — the node takes it through its "
+"uploads door (POST /v1/rooms/{{room}}/uploads), which em.ai does not "
+"drive yet"
+msgstr ""
+
+msgid "``bad_dtc``"
+msgstr ""
+
+msgid ""
+"em.ai.deposit: the dtc is a dict in the profile em-bucket-dtc/1 (who, "
+"when, source, transformation, rights.license…)"
+msgstr ""
+
+msgid "``node_said``"
+msgstr ""
+
+#, python-brace-format
+msgid "the node said: {why}"
+msgstr ""
+
+msgid "Warnings"
+msgstr ""
+
+msgid "A warning is said, not asked: it is the ``warning`` of the answer."
+msgstr ""
+
+msgid "``w_local_first``"
+msgstr ""
+
+#, python-brace-format
+msgid "em.ai: before the first call of this session — {warning}"
+msgstr ""
+
+msgid "``w_unvalidated``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{model} is not validated: nothing left the ecosystem, but nobody has "
+"checked this model — say so wherever its answer goes"
+msgstr ""
+
+msgid "``w_external``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{model} is a third party's service ({provider}): what you send leaves the"
+" ecosystem and is read by whoever runs it"
+msgstr ""
+
+msgid "``w_embargo``"
+msgstr ""
+
+#, python-brace-format
+msgid "This document holds material still under embargo, deposited by {holders}."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`/explanation/models-in-emstudio`, who asks, who answers, who writes."
+msgstr ""
+
+msgid ""
+":doc:`/how-to/extensions/python-console`, section *Ask a language model "
+"from a script*."
+msgstr ""
+
+msgid ":doc:`/extending/permissions-and-trust`, for the permission ``models``."
+msgstr ""
+
+msgid ""
+":doc:`node-endpoints`, for the routes of the node that ``em.ai`` reaches "
+"through the bridge."
+msgstr ""
+

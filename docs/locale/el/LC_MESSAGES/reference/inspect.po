@@ -1,0 +1,75 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: el\n"
+"Language-Team: el <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Inspect"
+msgstr ""
+
+msgid "*What a graph holds, before you choose what to do with it.*"
+msgstr ""
+
+msgid ""
+"``Window ▸ Inspect`` opens a panel on the right with one card for each "
+"graph loaded. It is also the door **Inspect a graph** of the start "
+"screen, *What do you want to do today?* (see :doc:`doors`), and the place"
+" to look when a graph arrives from someone else: it reads the graphs, and"
+" writes only the object you confirm."
+msgstr ""
+
+msgid "Each card says:"
+msgstr ""
+
+msgid ""
+"the graph's **name** and where it comes from (a file, the mapper, a "
+"shared room, a new graph); a click on the name makes it the active graph;"
+msgstr ""
+
+msgid ""
+"its **families of nodes**, each with its glyph and how many: real units, "
+"groups, properties, documents, extractors, epochs, the cultural context "
+"(HDT-O), the georeferencing, the other nodes;"
+msgstr ""
+
+msgid ""
+"how full each **facet** is, the same bars as the row **Look as:** of a "
+"graph window: Matrix (the units), Graph (all the nodes), HDT (the "
+"heritage entity and its digital twin)."
+msgstr ""
+
+msgid ""
+"The panel Inspect with the card of Templu Mare: its families of nodes, "
+"each with its glyph and how many, the bars of the facets Matrix, Graph "
+"and HDT, and under it Candidates for main object."
+msgstr ""
+
+msgid ""
+"Under the cards, **Candidates for main object**: the heritage entities "
+"the graphs propose as the object of the study. A click on a candidate's "
+"name shows it in the graph. A candidate becomes the object only when you "
+"press **Confirm**; then the study points at it "
+"(``study_about_heritage``), the candidate is marked **main object**, and "
+"the frame of the **Study setup** shows it. When the graph has no study "
+"yet, EMStudio creates it first."
+msgstr ""
+
+msgid "**Guide ↗** opens this page. The panel closes with **×** or :kbd:`Esc`."
+msgstr ""
+

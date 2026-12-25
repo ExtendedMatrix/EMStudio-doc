@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 12:14+0100\n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -26,5 +26,19 @@ msgstr ""
 msgid ""
 "Recipes for the Space workspace: where things are and what shape they "
 "have in each epoch."
+msgstr ""
+
+msgid "The scene"
+msgstr ""
+
+msgid ""
+"Put the study on the Earth, bring its models in, and read the scene epoch"
+" by epoch."
+msgstr ""
+
+msgid "Draw proxies and read measures"
+msgstr ""
+
+msgid "Give the units their shape in 3D, and measure on the models."
 msgstr ""
 

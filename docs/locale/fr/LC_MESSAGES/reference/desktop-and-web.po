@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 09:56+0100\n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -42,7 +42,7 @@ msgid ""
 "different by nature: a page in a browser receives the content of a file "
 "but never learns where the file lives on the disk, it cannot choose a "
 "folder through the system's dialog, and it saves by downloading. The "
-"table below lists every difference of version 1.6.0-dev.136, grouped by "
+"table below lists every difference of version 1.6.0-dev.219, grouped by "
 "theme."
 msgstr ""
 
@@ -79,6 +79,17 @@ msgstr ""
 msgid "The em.json is downloaded by the browser."
 msgstr ""
 
+msgid "**Pin version…**"
+msgstr ""
+
+msgid ""
+"EMStudio asks where to write the ``….pinned.em.json``, as every export "
+"does, and says where it wrote it."
+msgstr ""
+
+msgid "The ``….pinned.em.json`` is downloaded by the browser."
+msgstr ""
+
 msgid "**Save As…**"
 msgstr "**Enregistrer sous…**"
 
@@ -104,6 +115,17 @@ msgstr ""
 msgid ""
 "A file dropped into the browser has no path: drag it in again to reopen "
 "it. A recent room reopens on both platforms."
+msgstr ""
+
+msgid "The recent studies of **What do you want to do today?**"
+msgstr ""
+
+msgid "A click on a recent study reopens it."
+msgstr ""
+
+msgid ""
+"A study opened from the browser is shown in grey, because it cannot be "
+"reopened from there. A recent room reopens."
 msgstr ""
 
 msgid "Files given at launch, and files dropped from the system"
@@ -137,7 +159,7 @@ msgstr ""
 msgid "EMStudio's own folder selector, or a path that you type."
 msgstr ""
 
-msgid "**Find missing files…**"
+msgid "``External data ▸ Find missing files…``"
 msgstr ""
 
 msgid ""
@@ -172,6 +194,21 @@ msgid ""
 "GraphML matrix kept as em.json is downloaded under the name you give."
 msgstr ""
 
+msgid ""
+"``Import ▸ Source list…``, and a source list (.xlsx) dropped on an open "
+"graph"
+msgstr ""
+
+msgid ""
+"The system's dialog returns the .xlsx with its path; a dropped .xlsx "
+"arrives with its path too."
+msgstr ""
+
+msgid ""
+"EMStudio's own selector opens; a dropped .xlsx arrives as its content, "
+"and the bridge reads it."
+msgstr ""
+
 msgid "**Export ▸ Turtle (.ttl)**, the files an extension exports"
 msgstr ""
 
@@ -181,7 +218,10 @@ msgstr ""
 msgid "Downloaded."
 msgstr ""
 
-msgid "**Colours…**: the colour schemes of the file"
+msgid ""
+"The colour schemes of the file, in the **Colours** window opened from "
+"``Settings… ▸ Colours`` (**Expel to a folder…**, **Import into the "
+"file…**)"
 msgstr ""
 
 msgid ""
@@ -209,6 +249,17 @@ msgid ""
 " downloaded file by file."
 msgstr ""
 
+msgid "**Open the project folder** (a click on the file's name in the status bar)"
+msgstr ""
+
+msgid "The folder opens in the Finder, in the Explorer or in the file manager."
+msgstr ""
+
+msgid ""
+"When nothing on this computer can open the folder, EMStudio copies its "
+"path to the clipboard and says it."
+msgstr ""
+
 msgid "The title of the window"
 msgstr ""
 
@@ -218,16 +269,18 @@ msgstr ""
 msgid "The browser's tab keeps its own title."
 msgstr ""
 
-msgid "**Open in a new window**"
+msgid "**Open in a new window**, and ``Window ▸ Detach the active window``"
 msgstr ""
 
 msgid "The window becomes a window of the system, kept above the main window."
 msgstr ""
 
-msgid "The window becomes a separate browser window."
+msgid ""
+"The window becomes a separate browser window, a pop-up: when the browser "
+"blocks it, EMStudio asks you to allow pop-ups for the site."
 msgstr ""
 
-msgid "Signing in to a node (the chip's menu, **Node and account**)"
+msgid "Signing in to a node (the chip's panel, tab **Me**)"
 msgstr ""
 
 msgid ""
@@ -299,9 +352,9 @@ msgid "Available."
 msgstr ""
 
 msgid ""
-"Available in the **Files** window for a folder served by the helper "
-"service, which writes the archive. A tileset of your own computer is "
-"packed in the desktop application."
+"Available in the **Files** window for a folder served by the bridge, "
+"which writes the archive. A tileset of your own computer is packed in the"
+" desktop application."
 msgstr ""
 
 msgid "The hardware profile of the **Space** (**Use of this device**)"
@@ -348,7 +401,18 @@ msgid ""
 "application."
 msgstr ""
 
-msgid "**Check for updates…**"
+msgid "``Help ▸ Open a training path…``"
+msgstr ""
+
+msgid ""
+"The same on both: an address, or a file of this computer (**From a "
+"file…**). The lessons are checked through the bridge."
+msgstr ""
+
+msgid "The same on both; the file is chosen through the browser's file picker."
+msgstr ""
+
+msgid "**Check for updates…** (*desktop only*)"
 msgstr ""
 
 msgid ""
@@ -420,5 +484,47 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Plugins of your own computer, and ``Tools ▸ Python console…``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The windows, the workspaces, the graph"
+#~ " and almost every command are the "
+#~ "same in both. They differ where a"
+#~ " browser and a desktop program are"
+#~ " different by nature: a page in "
+#~ "a browser receives the content of "
+#~ "a file but never learns where the"
+#~ " file lives on the disk, it "
+#~ "cannot choose a folder through the "
+#~ "system's dialog, and it saves by "
+#~ "downloading. The table below lists every"
+#~ " difference of version 1.6.0-dev.136, "
+#~ "grouped by theme."
+#~ msgstr ""
+
+#~ msgid "**Find missing files…**"
+#~ msgstr ""
+
+#~ msgid "**Colours…**: the colour schemes of the file"
+#~ msgstr ""
+
+#~ msgid "**Open in a new window**"
+#~ msgstr ""
+
+#~ msgid "The window becomes a separate browser window."
+#~ msgstr ""
+
+#~ msgid "Signing in to a node (the chip's menu, **Node and account**)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Available in the **Files** window for"
+#~ " a folder served by the helper "
+#~ "service, which writes the archive. A "
+#~ "tileset of your own computer is "
+#~ "packed in the desktop application."
+#~ msgstr ""
+
+#~ msgid "**Check for updates…**"
 #~ msgstr ""
 

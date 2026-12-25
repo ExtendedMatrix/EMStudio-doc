@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 09:56+0100\n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ro\n"
@@ -147,7 +147,7 @@ msgid ""
 "them, and can rewrite them in the whole graph at once."
 msgstr ""
 
-msgid "Choose ``Edit ▸ Clean up ▸ Normalise spellings…``."
+msgid "Choose ``Edit ▸ Tidy the graph ▸ Normalise the edges' spellings…``."
 msgstr ""
 
 msgid ""
@@ -181,5 +181,8 @@ msgid ":doc:`filter-the-graph` to see only the units you want to select."
 msgstr ""
 
 #~ msgid "Choose ``Tools ▸ Normalise spellings…``."
+#~ msgstr ""
+
+#~ msgid "Choose ``Edit ▸ Clean up ▸ Normalise spellings…``."
 #~ msgstr ""
 

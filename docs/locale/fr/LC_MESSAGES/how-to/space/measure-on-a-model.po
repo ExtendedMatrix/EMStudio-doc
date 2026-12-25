@@ -1,0 +1,273 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Read measures on a model"
+msgstr ""
+
+msgid ""
+"*A height, a plane or a length read with a few clicks on a document's 3D "
+"model.*"
+msgstr ""
+
+msgid ""
+"A survey is a document like a photograph or a report: what you read on it"
+" is a reading of that document. When the **Viewer & card** shows a "
+"document whose file is a 3D model, its bar offers the tools that read a "
+"measure on the model: a height, the height where an arch springs, the "
+"plane a layer rests on, a length. Each reading becomes an **extractor** "
+"of the document, with its place on the model and the value it read, "
+"exactly as a region traced on an image does (see :doc:`/how-to/sources"
+"/trace-regions-on-images`). The extractor can then inform a property of a"
+" unit."
+msgstr ""
+
+msgid ""
+"The tools work on **one** document's model. The tools that draw proxies "
+"on the models of a whole epoch are in the toolbar of the **Space** (see "
+":ref:`space-sidebar-toolbar`)."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid "Open a study and switch to the **Sources** workspace."
+msgstr ""
+
+msgid ""
+"The model must be the document's own: its file, a resource linked to it, "
+"or a representation model of the document. The Viewer draws it in a scene"
+" you can orbit; the tools appear in the bar of the scene."
+msgstr ""
+
+msgid ""
+"The values are read in the frame of the model's data, Z up and in metres:"
+" on a survey placed at its real heights, a height is the real height."
+msgstr ""
+
+msgid "The tools"
+msgstr ""
+
+msgid ""
+"The bar of the scene shows the **Tracing tools** as a row of icons; the "
+"tooltip of each says its name and what it reads."
+msgstr ""
+
+msgid "Tool"
+msgstr ""
+
+msgid "Clicks"
+msgstr ""
+
+msgid "What it reads"
+msgstr ""
+
+msgid "**Spot height** (⌖)"
+msgstr ""
+
+msgid "one click on the model"
+msgstr ""
+
+msgid "the height of that point"
+msgstr ""
+
+msgid "**Impost height** (⊤)"
+msgstr ""
+
+msgid "one click where the arch or the vault springs"
+msgstr ""
+
+msgid "the height of the impost"
+msgstr ""
+
+msgid "**Bedding plane (3 points)** (◿)"
+msgstr ""
+
+msgid "three clicks on the surface"
+msgstr ""
+
+msgid ""
+"the plane through them: its height, its dip and the direction it dips "
+"towards"
+msgstr ""
+
+msgid "**Bedding plane (a face)** (▱)"
+msgstr ""
+
+msgid "one click on a face"
+msgstr ""
+
+msgid "the plane of that face, with the same values"
+msgstr ""
+
+msgid "**Line** (╱)"
+msgstr ""
+
+msgid "two clicks"
+msgstr ""
+
+msgid "the length between them"
+msgstr ""
+
+msgid "**Polyline** (〰)"
+msgstr ""
+
+msgid "clicks, then a double click or :kbd:`Enter`"
+msgstr ""
+
+msgid "the length of the path"
+msgstr ""
+
+msgid "**Alignment** (⟷)"
+msgstr ""
+
+msgid "two or more clicks, then a double click or :kbd:`Enter`"
+msgstr ""
+
+msgid "the line in plan, its azimuth, length and slope (see :doc:`alignment`)"
+msgstr ""
+
+msgid ""
+"A dip is the angle from the horizontal; a direction is measured in "
+"degrees, clockwise from the north of the frame (+Y of the data). A level "
+"plane has no direction, and the value says so."
+msgstr ""
+
+msgid "Read a measure"
+msgstr ""
+
+msgid ""
+"In the **Outliner**, under **Documents**, select the document of the "
+"model. The **Viewer & card** shows its scene. The pin (📌) in the Viewer's"
+" bar keeps it on this document while you select other nodes."
+msgstr ""
+
+msgid ""
+"In the bar of the scene, click the tool. It lights up, and the line "
+"beside the tools says the tool, how many clicks it has and how many it "
+"needs."
+msgstr ""
+
+msgid ""
+"Click on the model. A tool with a fixed number of clicks writes the "
+"reading at the last one; **Polyline** and **Alignment** wait for a double"
+" click or :kbd:`Enter`."
+msgstr ""
+
+msgid ""
+"The extractor is written, selected and shown in the **Inspector**; the "
+"**Log** and a notice say its name and the value read, for example "
+"**Extractor D.01.12 from the document: height 492.130 m**. The notice "
+"offers to undo it; it is one step of ``Edit ▸ Undo``."
+msgstr ""
+
+msgid ""
+"The tool stays active for the next reading. Click it again, or press "
+":kbd:`Esc`, to put it down: :kbd:`Esc` also forgets the clicks of a "
+"reading not yet finished."
+msgstr ""
+
+msgid ""
+"A click that falls on nothing says **No surface under the pointer: click "
+"on the model**. Three points on one line make no plane: **The three "
+"points are on one line: no plane**."
+msgstr ""
+
+msgid "Read for a reading already declared"
+msgstr ""
+
+msgid ""
+"A reading can exist before its place: an extraction made from the "
+"**Inspector** of a unit, which says what is read but not yet where. On "
+"the document, the section **Extractions from this document** lists it; "
+"**Read** opens the document on it, ready. The next measure you take "
+"becomes the place of that reading and its value, instead of a new "
+"extractor."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"One **extractor** of the document for each reading, named as the "
+"document's extractors are and signed with your identity when you have set"
+" one. It keeps:"
+msgstr ""
+
+msgid ""
+"its **place**: a point, a line or a path on the model, drawn as a mark in"
+" the scene with the value beside it;"
+msgstr ""
+
+msgid ""
+"**what it read**: the value, in metres for a height or a length; for a "
+"plane also its dip and its direction;"
+msgstr ""
+
+msgid ""
+"the reading in words as its result, the line the **Inspector** and the "
+"marks show."
+msgstr ""
+
+msgid ""
+"An extraction that informs nothing yet offers **Interpretation**, which "
+"asks **What are you extracting?**: choose the property of a unit, or "
+"create one, and the extractor becomes its source."
+msgstr ""
+
+msgid "Tools of the community packages"
+msgstr ""
+
+msgid ""
+"A community package declared by the study can bring tools of its own, for"
+" its types of extraction and its sets of points: they follow the Viewer's"
+" tools in a group of their own, **Tools of the community packages**. "
+"Their tooltip says the tool, its package, what it lays on the model and "
+"how many clicks it takes. A set of points is placed point by point, "
+"guided: the bar names the point the next click places, and after three "
+"points shows where the others are expected."
+msgstr ""
+
+msgid ""
+"The library of the package writes what these tools place, so they need "
+"EMStudio desktop. In the browser, when the study is read from the node, "
+"they are shown greyed out with the reason."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`alignment`, the line of a wall read on a model, also from the Space."
+msgstr ""
+
+msgid ""
+":doc:`/how-to/sources/trace-regions-on-images`, the same readings on an "
+"image."
+msgstr ""
+
+msgid ":doc:`/reference/windows`, for the **Viewer & card**."
+msgstr ""
+
+msgid ""
+":ref:`reference-inspector`, for the sections of a document and of an "
+"extractor."
+msgstr ""
+

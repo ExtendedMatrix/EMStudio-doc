@@ -1,0 +1,613 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: he\n"
+"Language-Team: he <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "em.app in EMStudio"
+msgstr ""
+
+msgid ""
+"*The application half of em: the selection, the views, the Space, the "
+"Matrix, the Narrative, the workspaces and the windows, as a script "
+"reaches them in EMStudio.*"
+msgstr ""
+
+msgid ""
+"``em.app`` is the part of ``em`` that the hosting program gives. "
+"s3Dgraphy declares what every host offers (the selection, a view brought "
+"to the front, a message, the camera of the Space, a point picked, the "
+"commands); EMStudio gives all of it and more: the layers and the epoch of"
+" the Space, its sidebar and its toolbar, a picture of an epoch drawn off "
+"screen, the Matrix of an epoch as an SVG, the block of the Narrative the "
+"person is on, the workspaces and the windows. In EM Tools for Blender "
+"``em.app`` has the common part only; on the command line every call "
+"answers *no application*, and ``em.app.available`` is ``False``."
+msgstr ""
+
+msgid ""
+"Each call is a request that the page of EMStudio carries out, in the "
+"order the script makes them. A call that reads the state of the page (the"
+" layers, the active workspace) waits for the page's answer; a call that "
+"asks the person (``em.app.space.pick``) waits until the person has "
+"answered."
+msgstr ""
+
+msgid ""
+"``em.app.features()`` lists the functions of this build that have a "
+"switch of their own, with their state (*public* or *experimental*) and "
+"whether they are on; ``em.app.feature_on(id)`` answers for one."
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid ""
+"The common part comes from s3Dgraphy, the part of EMStudio from its "
+"bridge, both at the versions this manual describes."
+msgstr ""
+
+msgid "What every host gives"
+msgstr ""
+
+msgid "``em.app`` — always the CURRENT host's application half."
+msgstr ""
+
+msgid ""
+"Selection, views, notifications, the 3D Space and the application's "
+"commands. Each call is forwarded to the application that hosts the "
+"session (EMStudio, EM Tools in Blender). With no application (a plain "
+"Python script) every call raises ``NotAvailable``, which is also a "
+"``NotImplementedError``; check ``available`` first."
+msgstr ""
+
+msgid "``em.app.selection()``"
+msgstr ""
+
+msgid "The ids of the nodes selected in the application."
+msgstr ""
+
+msgid "*Returns*"
+msgstr ""
+
+msgid "``list[str]`` — the selected node ids, in the application's order."
+msgstr ""
+
+msgid "*Raises*"
+msgstr ""
+
+msgid "``NotAvailable`` — with no application."
+msgstr ""
+
+msgid "``em.app.select(ids)``"
+msgstr ""
+
+msgid "Select nodes in the application (replacing the selection)."
+msgstr ""
+
+msgid "*Parameters*"
+msgstr ""
+
+msgid "``ids`` — node ids or ``NodeView`` objects."
+msgstr ""
+
+msgid "``em.app.view(name)``"
+msgstr ""
+
+msgid ""
+"Bring a view of the application to the front (``\"graph\"``, "
+"``\"space\"``…)."
+msgstr ""
+
+msgid "``name`` — the view's name, as the host knows it."
+msgstr ""
+
+msgid ""
+"``NotAvailable`` — with no application, or when the host has no such idea"
+" (Blender has no separate graph view)."
+msgstr ""
+
+msgid "``em.app.notify(msg, level='info')``"
+msgstr ""
+
+msgid "Show a short message to the person using the application."
+msgstr ""
+
+msgid "``msg`` — the text to show."
+msgstr ""
+
+msgid "``level`` — ``\"info\"``, ``\"warning\"`` or ``\"error\"``."
+msgstr ""
+
+msgid "``em.app.space``"
+msgstr ""
+
+msgid "*property*"
+msgstr ""
+
+msgid "The 3D Space of the application."
+msgstr ""
+
+msgid ""
+"``camera``, ``set_camera``, ``frame``, ``pick`` in every host; a host may"
+" give its own Space with more."
+msgstr ""
+
+msgid "``em.app.commands``"
+msgstr ""
+
+msgid "The application's commands (``run``)."
+msgstr ""
+
+msgid "``em.app.available``"
+msgstr ""
+
+msgid "False with no application (the command line)."
+msgstr ""
+
+msgid "``em.app.on(event, fn=None)``"
+msgstr ""
+
+msgid "Subscribe to an event — the same as ``em.on``."
+msgstr ""
+
+msgid "Works with or without an application."
+msgstr ""
+
+msgid "em.app.space, in every host"
+msgstr ""
+
+msgid "``em.app.space.camera()``"
+msgstr ""
+
+msgid ""
+"The current camera of the Space, as a dict the host defines (position, "
+"target, field of view…)."
+msgstr ""
+
+msgid "``em.app.space.set_camera(camera)``"
+msgstr ""
+
+msgid "Move the camera of the Space."
+msgstr ""
+
+msgid "``camera`` — a dict in the shape ``camera`` returns."
+msgstr ""
+
+msgid "``em.app.space.frame(ids)``"
+msgstr ""
+
+msgid "Frame the given nodes in the Space (zoom the camera on them)."
+msgstr ""
+
+msgid "``em.app.space.pick(prompt, primitive='point')``"
+msgstr ""
+
+msgid "Ask the person to place a geometry in the Space and return it."
+msgstr ""
+
+msgid "``prompt`` — what to ask (shown by the application)."
+msgstr ""
+
+msgid ""
+"``primitive`` — what to place: ``\"point\"``, ``\"polyline\"``, "
+"``\"surface\"``…"
+msgstr ""
+
+msgid "The placed geometry, in the host's format."
+msgstr ""
+
+msgid "em.app.commands"
+msgstr ""
+
+msgid "``em.app.commands.run(command_id, **params)``"
+msgstr ""
+
+msgid "Run a command of the application by its id, with its parameters."
+msgstr ""
+
+msgid ""
+"In EMStudio a command whose values are all given runs without its window;"
+" with values missing its window opens, filled (Blender's EXEC / INVOKE)."
+msgstr ""
+
+msgid ""
+"``command_id`` — the command's id (``\"graph.fit\"``, a plugin's "
+"``\"<plugin>/<command>\"``…)."
+msgstr ""
+
+msgid "``**params`` — the command's parameters; they reach the command."
+msgstr ""
+
+msgid "Whatever the command returns."
+msgstr ""
+
+msgid "``em.app.commands.list()``"
+msgstr ""
+
+msgid "The commands and actions a script reaches here, with their parameters."
+msgstr ""
+
+msgid ""
+"``list[dict]`` — one entry per command (``id``, ``kind``, ``form``, "
+"``params``, ``doc``), from the host's command catalog."
+msgstr ""
+
+msgid "``NotAvailable`` — with no application, or a host without a catalog."
+msgstr ""
+
+msgid "``em.app.commands.describe(command_id)``"
+msgstr ""
+
+msgid "One command's entry of ``list``."
+msgstr ""
+
+msgid "``command_id`` — the command's id."
+msgstr ""
+
+msgid "``dict | None`` — the entry, or None when there is no such command."
+msgstr ""
+
+msgid "``NotAvailable`` — as ``list``."
+msgstr ""
+
+msgid "What EMStudio gives beyond it"
+msgstr ""
+
+msgid "``em.app`` in EMStudio: each call is a REQUEST the page executes in order."
+msgstr ""
+
+msgid "``em.app.features()``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The functions of EMStudio's register as this build has them: ``[{id, "
+"state, on}]`` (``state``: public · experimental)."
+msgstr ""
+
+msgid "``em.app.feature_on(feature_id)``"
+msgstr ""
+
+msgid "Is the function ``feature_id`` of the register on in this page?"
+msgstr ""
+
+msgid ""
+"``em.app.view(name)`` in EMStudio takes one of these names (the window "
+"types; ``scene`` is the Space): ``graph``, ``narrative``, ``table``, "
+"``emtree``, ``outliner``, ``inspector``, ``viewer``, ``storage``, "
+"``shelf``, ``study``, ``narrative-index``, ``chronology``, ``scene``, "
+"``sheet``, ``console``, ``script``."
+msgstr ""
+
+msgid "em.app.space"
+msgstr ""
+
+msgid ""
+"``em.app.space`` in EMStudio: the camera, a point picked, and what the "
+"Space shows — its layers, its epoch, the hardware profile it loads for; "
+"its sidebar of tabs and its toolbar."
+msgstr ""
+
+msgid "``em.app.space.layers``"
+msgstr ""
+
+msgid "The models and tilesets of the Space: name, visible, epochs, bytes."
+msgstr ""
+
+msgid "``em.app.space.layer(ref)``"
+msgstr ""
+
+msgid "One layer, by its id or its name (None: not in the Space)."
+msgstr ""
+
+msgid "``em.app.space.epochs``"
+msgstr ""
+
+#, python-brace-format
+msgid "The epochs the Space can show: ``{id, name, start, end}``."
+msgstr ""
+
+msgid "``em.app.space.epoch``"
+msgstr ""
+
+msgid "*property, settable*"
+msgstr ""
+
+#, python-brace-format
+msgid "The epoch shown: ``{id, name}``; set it with an id or a name."
+msgstr ""
+
+msgid ""
+"``em.app.space.render(scope, view='model', width=1280, height=800, "
+"path=None, timeout_ms=20000)``"
+msgstr ""
+
+msgid ""
+"A picture of an epoch or an activity, drawn OFF SCREEN with only what is "
+"pertinent to it (its models and proxies, the epoch set): ``view`` "
+"``\"model\"`` (free), ``\"plan\"`` (from above, orthographic) or "
+"``\"three_quarter\"``. Returns the PNG's bytes, and writes them to "
+"``path`` when given — the same picture the Narrative's figures print."
+msgstr ""
+
+msgid "``em.app.space.profile``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The hardware profile the Space loads for: ``{profile, chosen, read, "
+"why}``; set it with ``\"desktop\"``, ``\"web\"``, ``\"mobile\"`` or None "
+"(read from the machine)."
+msgstr ""
+
+msgid "em.app.space.sidebar"
+msgstr ""
+
+msgid ""
+"``em.app.space.sidebar``: the sidebar of the 3D view, N — vertical tabs, "
+"each a set of panels: ``item``, ``tool``, ``view`` and one per tab the "
+"extensions' panels name (``ext:<word>``)."
+msgstr ""
+
+msgid "``em.app.space.sidebar.tabs``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Every tab: ``{id, label, kind, extensions, panels, active}`` (kind "
+"``space`` or ``extension``)."
+msgstr ""
+
+msgid "``em.app.space.sidebar.active``"
+msgstr ""
+
+msgid ""
+"The id of the tab shown (remembered per workspace); set it to open "
+"another."
+msgstr ""
+
+msgid "``em.app.space.sidebar.shown``"
+msgstr ""
+
+msgid "Whether the sidebar is open (N opens and closes it)."
+msgstr ""
+
+msgid "``em.app.space.sidebar.open(tab)``"
+msgstr ""
+
+msgid ""
+"Open the sidebar on a tab — its id (``\"view\"``, ``\"ext:geofisica\"``) "
+"or its words (``\"Geofisica\"``). Returns the tab's id."
+msgstr ""
+
+msgid "``em.app.space.sidebar.close()``"
+msgstr ""
+
+msgid "Close the sidebar."
+msgstr ""
+
+msgid "em.app.space.tools"
+msgstr ""
+
+msgid ""
+"``em.app.space.tools``: the toolbar of the 3D view, T — the Space's own "
+"tools (``select``, ``cursor``), then the extensions' ones "
+"(``plugin:<plugin>/<command>``)."
+msgstr ""
+
+msgid "``em.app.space.tools.list()``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Every tool: ``{id, name, group, extension, command, active, available, "
+"why}`` (group ``space`` or ``extension``; ``why`` says why one is not "
+"available here)."
+msgstr ""
+
+msgid "``em.app.space.tools.active``"
+msgstr ""
+
+msgid "The id of the active tool; set it to activate another."
+msgstr ""
+
+msgid "``em.app.space.tools.activate(tool)``"
+msgstr ""
+
+msgid ""
+"Activate a tool: its id, or an extension's command "
+"(``\"geofisica.trace.point\"``). Its options are in the «Tool» tab of the"
+" sidebar. Returns the tool's id."
+msgstr ""
+
+msgid "a layer of em.app.space.layers"
+msgstr ""
+
+msgid ""
+"A layer of the Space (a model or a tileset): ``name``, ``visible`` "
+"(settable), ``epochs``, ``bytes`` (its file's weight), ``kind``."
+msgstr ""
+
+msgid "``layer.key``"
+msgstr ""
+
+msgid "—"
+msgstr ""
+
+msgid "``layer.id``"
+msgstr ""
+
+msgid "``layer.name``"
+msgstr ""
+
+msgid "``layer.kind``"
+msgstr ""
+
+msgid "``layer.epochs``"
+msgstr ""
+
+msgid "``layer.bytes``"
+msgstr ""
+
+msgid "``layer.file``"
+msgstr ""
+
+msgid "``layer.visible``"
+msgstr ""
+
+msgid "em.app.matrix"
+msgstr ""
+
+msgid "``em.app.matrix``: the Matrix as EMStudio lays it out."
+msgstr ""
+
+msgid "``em.app.matrix.render(scope, path=None)``"
+msgstr ""
+
+msgid ""
+"The Matrix of an epoch (its band) or of an activity (its units and what "
+"is directly related to them), in EMStudio's layout, as an SVG string; "
+"written to ``path`` when given."
+msgstr ""
+
+msgid "em.app.narrative"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"``em.app.narrative``: the 3D that follows the text, and the block of the "
+"story the person is on (the caret while writing, the reading line while "
+"reading). Its changes are the event ``narrative-block-changed`` "
+"(``em.app.on(\"narrative-block-changed\", fn)``, payload ``{narrative, "
+"chapter, block, narrates, cites, reading}``)."
+msgstr ""
+
+msgid "``em.app.narrative.follow``"
+msgstr ""
+
+msgid ""
+"Whether the Narrative's 3D follows the active block; set it to ``True`` /"
+" ``False`` (the area's «Follow the text»)."
+msgstr ""
+
+msgid "``em.app.narrative.active``"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The active block: ``{narrative, chapter, block, narrates, cites, reading,"
+" epoch, following}`` (``block`` None: a chapter's head), or None."
+msgstr ""
+
+msgid "``em.app.narrative.go(chapter, block=None, narrative=None)``"
+msgstr ""
+
+msgid ""
+"Make a block the active one (the 3D follows it at once): ``chapter`` and "
+"``block`` from 0, ``block`` None for the chapter's head."
+msgstr ""
+
+msgid "``em.app.narrative.on_block(fn)``"
+msgstr ""
+
+msgid ""
+"Subscribe to the active block's changes — the same as ``em.app.on"
+"(\"narrative-block-changed\", fn)``."
+msgstr ""
+
+msgid "em.app.workspaces"
+msgstr ""
+
+msgid "``em.app.workspaces``: the tabs of the bar."
+msgstr ""
+
+msgid "``em.app.workspaces.list()``"
+msgstr ""
+
+#, python-brace-format
+msgid "Every workspace: ``{id, label, builtin, active}``."
+msgstr ""
+
+msgid "``em.app.workspaces.active``"
+msgstr ""
+
+msgid "The id of the workspace in front; set it (id or label) to switch."
+msgstr ""
+
+msgid "em.app.windows"
+msgstr ""
+
+msgid ""
+"``em.app.windows``: the windows of the workspace in front (and the "
+"detached ones), the types an area can show."
+msgstr ""
+
+msgid "``em.app.windows.list()``"
+msgstr ""
+
+#, python-brace-format
+msgid "Every window: ``{id, type, label, active, detached}``."
+msgstr ""
+
+msgid "``em.app.windows.active``"
+msgstr ""
+
+msgid "The id of the active window; set it to make another active."
+msgstr ""
+
+msgid "``em.app.windows.types``"
+msgstr ""
+
+msgid "The window types (graph, scene, console, script, …)."
+msgstr ""
+
+msgid "``em.app.windows.open(type, area=None, split='row')``"
+msgstr ""
+
+msgid ""
+"Open a window of ``type``: in the area ``area`` (a window id, which "
+"changes type), else beside the active one (``split``: row | col). Returns"
+" the window's id."
+msgstr ""
+
+msgid "The events"
+msgstr ""
+
+msgid ""
+"``em.on(event, fn)``, ``em.app.on(event, fn)`` and, in a plugin, "
+"``ctx.on(event, fn)`` listen to: ``selection-changed``, ``graph-"
+"changed``, ``document-opened``, ``document-saved``, ``document-closed``, "
+"``locale-changed``, ``narrative-block-changed``."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`em-python`, for ``em`` as a whole and the cycle of a write."
+msgstr ""
+
+msgid ""
+":doc:`/reference/windows`, for the window types that "
+"``em.app.windows.open`` takes."
+msgstr ""
+
+msgid ":doc:`/reference/workspaces`, for the workspaces."
+msgstr ""
+

@@ -1,0 +1,235 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Follow a training path"
+msgstr ""
+
+msgid ""
+"*Open a training path, follow its lessons step by step in a trial study, "
+"and keep your attempt.*"
+msgstr ""
+
+msgid ""
+"A training path is a ``.emtraining`` package made of lessons. Each lesson"
+" opens in a **trial study**, apart from your projects, and leads you "
+"through a few steps on the canvas; EMStudio checks each step with the "
+"same rules that check a real study. Why it works this way is explained in"
+" :doc:`/explanation/training`."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid ""
+"Have the path at hand: a ``.emtraining`` file on this computer, or its "
+"address, for example a link given by your course. A path of the catalogue"
+" needs no preparation."
+msgstr ""
+
+msgid ""
+"The checks of the lessons go through EMStudio's bridge. When it does not "
+"answer, the panel says so, and the lesson waits for it."
+msgstr ""
+
+msgid "Open a path"
+msgstr ""
+
+msgid "From a file or an address:"
+msgstr ""
+
+msgid "Choose ``Help ▸ Open a training path…``."
+msgstr ""
+
+msgid ""
+"In the dialog **Open a training path**, press **From a file…** and choose"
+" the ``.emtraining`` file, or write its **Address of the path** and press"
+" **Open the address**."
+msgstr ""
+
+msgid "From the start screen:"
+msgstr ""
+
+msgid ""
+"On the start screen (``File ▸ What do you want to do?…``), press "
+"**Training paths…**, under the recent studies. The window **Training "
+"paths** opens, with two columns."
+msgstr ""
+
+msgid ""
+"On the left, **In the app** lists the paths already opened on this "
+"computer, each with its progress (*2 of 4 lessons*): press **Open**, or "
+"**From its file…** for a path that came from a file. **From a file…** and"
+" **From an address…** open a new one."
+msgstr ""
+
+msgid ""
+"On the right, **Catalogue of the training paths** lists the paths "
+"published online for the Extended Matrix, each with its number of "
+"lessons. Press **Download and open**: EMStudio downloads the package and "
+"checks that it is the one the catalogue names before opening it. When the"
+" catalogue does not answer, the column lists the paths this version of "
+"EMStudio knows, and they download when it answers again."
+msgstr ""
+
+msgid ""
+"A door of the start screen that has a path of its own also offers "
+"**Training path for «…»** with the name of the door."
+msgstr ""
+
+msgid ""
+"The window Training paths: In the app on the left with one path and its "
+"progress, and the buttons From a file and From an address; the Catalogue "
+"of the training paths on the right with Download and open."
+msgstr ""
+
+msgid ""
+"EMStudio reads the package and opens the first lesson not yet completed "
+"on this computer."
+msgstr ""
+
+msgid "Follow a lesson"
+msgstr ""
+
+msgid ""
+"The lesson opens in a trial study, named after the lesson; in the title "
+"and in the list of graphs its name is followed by **trial study**. The "
+"panel **Training** opens at the right of the window, with the title of "
+"the path. The lesson may arrange the windows it needs; your own "
+"arrangement comes back when the path closes."
+msgstr ""
+
+msgid ""
+"A lesson open in the trial study: the Matrix with the lanes of the "
+"lesson, the place to begin glowing, and the Training panel on the right "
+"with Lesson 1 of 4, Step 1 of 3, the task, its figure and the "
+"explanation."
+msgstr ""
+
+msgid ""
+"Read where you are: **Lesson 1 of 4** with the lesson's title, and a dot "
+"for each of its steps. Then **Step 1 of 2** and the kind of step: "
+"**Gesture**, **Represent** or **Question**."
+msgstr ""
+
+msgid ""
+"Read the task, the large sentence under it, and the figure when the step "
+"has one. The place where you begin glows on the canvas until you start."
+msgstr ""
+
+msgid "Do what the step asks:"
+msgstr ""
+
+msgid ""
+"a **Gesture**: do it on the canvas, as the small animation shows (for "
+"example *Right click in the lane, Add, the type*). The panel says **It "
+"closes by itself when the gesture is done.**;"
+msgstr ""
+
+msgid ""
+"**Represent**: draw the situation the step describes, then press **Hand "
+"in**;"
+msgstr ""
+
+msgid "a **Question**: select the unit that answers it, then press **Hand in**."
+msgstr ""
+
+msgid ""
+"When something is wrong, the panel says what to correct, in the words of "
+"the lesson's author: the relation that runs the other way, the unit "
+"placed in another lane. Correct it, and press **Hand in** again when the "
+"step asks for it. When the step holds, a ✓ shows for a moment and the "
+"next step comes into view."
+msgstr ""
+
+msgid ""
+"At the end, the panel says **Lesson completed.** Press **Next lesson**, "
+"or read **The path is completed.** after the last one."
+msgstr ""
+
+msgid ""
+"If something the step needs is hidden by the filter of the window, the "
+"panel says so, with **Show**. **Steps done** lists the steps already "
+"passed. **Start the lesson again** takes the trial study back to the "
+"lesson's starting graph. **The lessons of the path** lists every lesson, "
+"with the date of each one completed on this computer: click one to open "
+"it."
+msgstr ""
+
+msgid ""
+"The arrow ▸ in the head of the panel folds it to the edge, and the lesson"
+" stays open; the × closes the path, and the trial study with it. Your "
+"projects stay as they are."
+msgstr ""
+
+msgid "Keep your attempt"
+msgstr ""
+
+msgid ""
+"The trial study is an exercise: closing the path, starting the lesson "
+"again or opening another lesson clears it. When an attempt is worth "
+"keeping:"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid ""
+"Press **Save my attempt…** and choose where to write it. The attempt is "
+"an ``em.json``, to open again or to show."
+msgstr ""
+
+msgid "Web"
+msgstr ""
+
+msgid ""
+"Press **Save my attempt…**: the browser downloads the attempt as an "
+"``em.json``, to open again or to show."
+msgstr ""
+
+msgid ""
+"While the attempt has changes not saved, the panel says **Your attempt "
+"has changes not saved.** Before clearing it, EMStudio asks whether to "
+"save it first: **Save my attempt…**, or **Go on without saving**."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"A path followed one lesson at a time, on graphs that the language of the "
+"Extended Matrix accepts. The progress stays on this computer: each "
+"completed lesson is marked with its date, and the next time the path "
+"opens at the first lesson not yet completed. The attempts you chose to "
+"keep are em.json files of your own."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ""
+":doc:`/explanation/training`, for the paths, the trial study and the "
+"three kinds of step."
+msgstr ""
+
+msgid ":doc:`/reference/doors`, for the start screen and its **Training paths…**."
+msgstr ""
+

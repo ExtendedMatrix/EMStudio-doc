@@ -1,0 +1,817 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "EM Python"
+msgstr ""
+
+msgid ""
+"*The em module in EMStudio: where it runs, how a script reads the study "
+"and writes it, and the reference of its public names.*"
+msgstr ""
+
+msgid ""
+"**EM Python** is Python with the ``em`` module of s3Dgraphy imported, "
+"working on the study open in EMStudio. The same module runs in EM Tools "
+"for Blender and in a script on the command line: the half that reads and "
+"writes the graph is the same everywhere, and only the half that reaches "
+"the application (``em.app``) changes with the program that hosts the "
+"code. The version of the module is ``em.API_VERSION``; an extension "
+"declares the lowest version it needs with ``em_api_min`` (see "
+":doc:`/extending/envelope`)."
+msgstr ""
+
+msgid "Where it runs"
+msgstr ""
+
+msgid "**The Python Console** and **the Script Editor**"
+msgstr ""
+
+msgid ""
+"Two windows of EMStudio desktop, both marked *beta*. They share one "
+"session: a name defined in the console is there for the next script, and "
+"the other way round. The **Scripting** workspace has both ready. The "
+"console starts with ``em`` imported, ``g`` set to ``em.graph`` and "
+"``sel`` to the selection."
+msgstr ""
+
+msgid "**A plugin**"
+msgstr ""
+
+msgid ""
+"A command of an extension, called from a menu, the command search, the "
+"Inspector or a tool of the Space. Its code receives the context of the "
+"plugin and writes as the plugin, with the capabilities and the "
+"permissions its envelope declares (see :doc:`/extending/em-api`)."
+msgstr ""
+
+msgid "**A script on the command line**"
+msgstr ""
+
+msgid ""
+"``python -m s3dgraphy.em run script.py --file study.em.json`` runs a "
+"script with no application: ``em.graph`` is the file's active graph, "
+"``em.app`` answers *no application*, and ``--save`` writes the file back."
+" It needs s3Dgraphy, and not EMStudio."
+msgstr ""
+
+msgid ""
+"EM Python runs in the bridge of EMStudio desktop. The web version has no "
+"Python: the bridge opens its Python routes only with a secret that the "
+"desktop application gives it when it starts."
+msgstr ""
+
+msgid "Read, write, undo"
+msgstr ""
+
+msgid "A script reads freely and writes only through an act."
+msgstr ""
+
+msgid ""
+"**Reading** goes through views: ``em.graph``, its nodes, edges and "
+"properties are read only, and read again at every use, so they always "
+"show the study as it is now."
+msgstr ""
+
+msgid ""
+"**Writing** is a block ``with em.write(label) as tx:``. Everything the "
+"block does on ``tx`` is applied together when the block ends; an error "
+"inside the block applies nothing."
+msgstr ""
+
+msgid ""
+"**One act is one step**: one line in the Log with its label, one step of "
+"``Edit ▸ Undo``, and a node of provenance (DTC) in the graph that records"
+" the act. The code that ran is kept in that node up to 4 kB; a longer "
+"script is recorded by its fingerprint and a copy on this computer. A "
+"plugin's act names the plugin, its version and the command."
+msgstr ""
+
+msgid ""
+"**Try** (in the console and in the Script Editor) runs the same code with"
+" every ``em.write`` turned into a proof: the console says what the act "
+"would write, and nothing is applied. ``em.write(label, dry_run=True)`` "
+"does the same from code."
+msgstr ""
+
+msgid ""
+"**In a room**, ``em.write(label, volatile=True)`` writes a proposal: it "
+"is drawn, kept out of the saved file, and waits for a person to accept "
+"it."
+msgstr ""
+
+msgid ""
+"Who writes is never an argument: the act is attributed to the person who "
+"is working in EMStudio, and to the plugin when a plugin wrote it."
+msgstr ""
+
+msgid "How a run talks to the page"
+msgstr ""
+
+msgid ""
+"A script runs in the bridge, in a thread of its own, while the page keeps"
+" the study. Each ``em.write`` comes back to the page as a change that the"
+" page applies as one undo step; each call of ``em.app`` is a request that"
+" the page executes in order. A call that needs an answer from the person,"
+" such as a point picked in the Space, makes the script wait until the "
+"answer comes (up to ten minutes). One script runs at a time; a second one"
+" is refused while the first is running. If the study changed in the "
+"meantime (an edit, an undo, the operation of a room), the page sends the "
+"study again before the script goes on, so the script never works on an "
+"old copy."
+msgstr ""
+
+msgid ""
+"What the run prints is kept up to 256 kB. The console's history is kept "
+"on this computer, in ``~/.s3dgraphy/console_history``."
+msgstr ""
+
+msgid "Errors"
+msgstr ""
+
+msgid ""
+"A refusal is an ``em.EmError`` with its sentence in English and in "
+"Italian: the console shows the one of the interface's language. A write "
+"that the rules of the Extended Matrix refuse raises ``em.Refused`` and "
+"applies nothing; a function the application lacks raises "
+"``em.NotAvailable``; a node not found raises ``em.NodeNotFound``."
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid ""
+"The names below, their calls and their documentation are taken from the "
+"s3Dgraphy release that this version of EMStudio installs. ``em.app`` and "
+"``em.ai`` have pages of their own: :doc:`em-app` and :doc:`em-ai`."
+msgstr ""
+
+msgid "The version of the API is ``em.API_VERSION`` = ``1.3.0``."
+msgstr ""
+
+msgid "The public names of em"
+msgstr ""
+
+#, fuzzy
+msgid "Name"
+msgstr "Name"
+
+msgid "What it is"
+msgstr ""
+
+msgid "``em.API_VERSION``"
+msgstr ""
+
+msgid "``'1.3.0'``"
+msgstr ""
+
+msgid "``em.EVENTS``"
+msgstr ""
+
+msgid ""
+"``selection-changed, graph-changed, document-opened, document-saved, "
+"document-closed, locale-changed, narrative-block-changed``"
+msgstr ""
+
+msgid "``em.graph``"
+msgstr ""
+
+msgid "The study open now, read again at every use (a ``GraphView``, read only)."
+msgstr ""
+
+msgid "``em.vocab``"
+msgstr ""
+
+msgid "``em.vocab`` — the vocabularies installed on this machine."
+msgstr ""
+
+msgid "``em.profiles``"
+msgstr ""
+
+msgid ""
+"``em.profiles`` — the community packages (qualia, extractor types, "
+"landmark sets, combiners)."
+msgstr ""
+
+msgid "``em.catalogs``"
+msgstr ""
+
+msgid "The datamodel's catalogues (``em.catalogs``)"
+msgstr ""
+
+msgid "``em.extensions``"
+msgstr ""
+
+msgid "``em.extensions``."
+msgstr ""
+
+msgid "``em.ext``"
+msgstr ""
+
+msgid ""
+"``em.ext`` — what the loaded plugins expose to the console "
+"(``em.ext.facemesh_fit.propose``; ``em.ext[\"esempio-statuaria\"]`` for "
+"an id that is not a Python name: ``-`` reads as ``_`` too)."
+msgstr ""
+
+msgid "``em.plugins``"
+msgstr ""
+
+msgid "The plugins loaded from disk."
+msgstr ""
+
+msgid "``em.app``"
+msgstr ""
+
+msgid "``em.app`` — always the CURRENT host's application half."
+msgstr ""
+
+msgid "``em.ai``"
+msgstr ""
+
+msgid "``em.ai`` — the models, given by the CURRENT host."
+msgstr ""
+
+msgid "``em.write``"
+msgstr ""
+
+msgid "Open an act (``with em.write(\"…\") as tx:``)."
+msgstr ""
+
+msgid "``em.stamp``"
+msgstr ""
+
+msgid "Stamp a file a plugin (or a script) made, in one line."
+msgstr ""
+
+msgid "``em.StampError``"
+msgstr ""
+
+msgid "What cannot be stamped (no file, an input that names nothing)."
+msgstr ""
+
+msgid "``em.on``"
+msgstr ""
+
+msgid "Subscribe ``fn(payload)`` to ``event``"
+msgstr ""
+
+msgid "``em.off``"
+msgstr ""
+
+msgid ""
+"Unsubscribe ``fn`` from ``event`` (the other way is "
+"``Subscription.off()``)."
+msgstr ""
+
+msgid "``em.open``"
+msgstr ""
+
+msgid "The command line: open an em.json in the «no application» host."
+msgstr ""
+
+msgid "``em.use``"
+msgstr ""
+
+msgid "The command line: work on a ``Graph`` already in memory."
+msgstr ""
+
+msgid "``em.save``"
+msgstr ""
+
+msgid "The command line: save the graph as an em.json."
+msgstr ""
+
+msgid "``em.help``"
+msgstr ""
+
+msgid ""
+"What there is, in a few lines (and the active plugins' commands when the "
+"host has them)."
+msgstr ""
+
+msgid "``em.host``"
+msgstr ""
+
+msgid ""
+"The host — what EMStudio and Blender implement, and the one with no "
+"application."
+msgstr ""
+
+msgid "``em.events``"
+msgstr ""
+
+msgid "The events of ``em`` — a closed, small set."
+msgstr ""
+
+msgid "``em.EmError``"
+msgstr ""
+
+msgid "Base: carries the sentence in EN and IT (``.messages``)"
+msgstr ""
+
+msgid "``em.NotAvailable``"
+msgstr ""
+
+msgid ""
+"``em.app`` asked for something this host does not have — every call with "
+"no application (the command line), ``view`` in Blender."
+msgstr ""
+
+msgid "``em.Refused``"
+msgstr ""
+
+msgid "The contract said no — and NOTHING was applied."
+msgstr ""
+
+msgid "``em.NodeNotFound``"
+msgstr ""
+
+msgid "No node has that id or name. A ``KeyError`` too."
+msgstr ""
+
+msgid "``em.AmbiguousNode``"
+msgstr ""
+
+msgid "A name given for a node is shared by several nodes"
+msgstr ""
+
+msgid "``em.ConceptNotFound``"
+msgstr ""
+
+msgid "No installed vocabulary knows the URI."
+msgstr ""
+
+msgid "``em.GraphView``"
+msgstr ""
+
+msgid ""
+"The graph, read-only. Built over the live graph each time it is asked for"
+" (``em.graph``), so it always shows the host's current graph."
+msgstr ""
+
+msgid "``em.NodeView``"
+msgstr ""
+
+msgid "One node, read-only."
+msgstr ""
+
+msgid "``em.EdgeView``"
+msgstr ""
+
+msgid "One relation, read-only: its type and the two nodes it joins."
+msgstr ""
+
+msgid "``em.PropertyView``"
+msgstr ""
+
+msgid ""
+"A property of a unit: its value, its term (when controlled), and the "
+"chain it comes from (combiner / extractors / document), as ids."
+msgstr ""
+
+msgid "``em.Concept``"
+msgstr ""
+
+msgid "A concept of an installed vocabulary, read."
+msgstr ""
+
+msgid "``em.Transaction``"
+msgstr ""
+
+msgid "One act: a label, one step. Use it through ``write``."
+msgstr ""
+
+msgid "``em.WriteResult``"
+msgstr ""
+
+msgid "What a transaction did (or would do)"
+msgstr ""
+
+msgid "em.write: one act, one step"
+msgstr ""
+
+msgid "``em.write(label='script', *, volatile=False, dry_run=False)``"
+msgstr ""
+
+msgid ""
+"Everything done on ``tx`` inside the block is applied together, as one "
+"step with one Log line, when the block ends. If the block raises, nothing"
+" is applied. The author is the session's (see ``em.use``), never an "
+"argument."
+msgstr ""
+
+msgid "*Parameters*"
+msgstr ""
+
+msgid "``label`` — what the act is (shown in the Log and the undo history)."
+msgstr ""
+
+msgid "``volatile`` — a proposal: it only adds, marked as volatile."
+msgstr ""
+
+msgid "``dry_run`` — check the act and return its delta without applying it."
+msgstr ""
+
+msgid "*Returns*"
+msgstr ""
+
+msgid "``Transaction`` — use it as a context manager."
+msgstr ""
+
+msgid "*Raises*"
+msgstr ""
+
+msgid ""
+"``Refused`` — on leaving the block, when the contract refuses the act (no"
+" author, a forbidden relation…). Nothing is applied."
+msgstr ""
+
+msgid "The Transaction"
+msgstr ""
+
+msgid ""
+"Every operation works on a private copy of the graph; the act is applied "
+"as one step when the ``with`` block ends without an exception. Nodes can "
+"be given by id, by their only name, or as ``NodeView``."
+msgstr ""
+
+msgid "Attributes:"
+msgstr ""
+
+msgid ""
+"label: the act's label (one Log line, one undo step). volatile: the act "
+"is a proposal (only additions). dry_run: the act is checked, never "
+"applied. result: the ``WriteResult``, once the block has ended. warnings:"
+" what the core said along the way."
+msgstr ""
+
+msgid "``tx.graph``"
+msgstr ""
+
+msgid "*property*"
+msgstr ""
+
+msgid "The working copy (the core's functions write here)."
+msgstr ""
+
+msgid "``tx.overlay``"
+msgstr ""
+
+msgid ""
+"The packages in use (the host's profile overlay), as the core's builders "
+"read them."
+msgstr ""
+
+msgid ""
+"``tx.add_node(node_type, name=None, *, id=None, description=None, "
+"data=None)``"
+msgstr ""
+
+msgid ""
+"A node of a ``node_type`` the datamodel knows. Its id, when not given, is"
+" of what the act is about (label, type, name, order): the same script run"
+" twice adds nothing the second time."
+msgstr ""
+
+msgid ""
+"``node_type`` — the datamodel's node type (``US``, ``USV``, "
+"``property``…)."
+msgstr ""
+
+msgid "``name`` — the node's name."
+msgstr ""
+
+msgid "``id`` — an explicit id (default: a stable id, see above)."
+msgstr ""
+
+msgid "``description`` — the node's description."
+msgstr ""
+
+msgid "``data`` — the node's data (copied)."
+msgstr ""
+
+msgid "``str`` — the new node's id."
+msgstr ""
+
+msgid "``tx.update(node, field, value)``"
+msgstr ""
+
+msgid "Change a field of a node."
+msgstr ""
+
+msgid "``node`` — the node (id, name or view)."
+msgstr ""
+
+msgid ""
+"``field`` — ``name`` / ``description`` / ``data.<key>`` (a bare key means"
+" ``data.<key>``)."
+msgstr ""
+
+msgid "``value`` — the new value."
+msgstr ""
+
+msgid "``tx.clear(node, field)``"
+msgstr ""
+
+msgid "Remove a field of a node (``description``, ``data.<key>`` or a bare key)."
+msgstr ""
+
+msgid "``field`` — the field, as in ``update``."
+msgstr ""
+
+msgid "``tx.remove(node)``"
+msgstr ""
+
+msgid "Remove a node (and its relations)."
+msgstr ""
+
+msgid "``tx.add_edge(source, edge_type, target)``"
+msgstr ""
+
+msgid "Add a relation (once: an existing identical relation is reused)."
+msgstr ""
+
+msgid ""
+"Whether the EM language allows the relation is checked when the act is "
+"applied; a forbidden one refuses the whole act."
+msgstr ""
+
+msgid "``source`` — the source node (id, name or view)."
+msgstr ""
+
+msgid "``edge_type`` — the edge type (``is_after``, ``has_property``…)."
+msgstr ""
+
+msgid "``target`` — the target node."
+msgstr ""
+
+msgid "``str`` — the relation's id."
+msgstr ""
+
+msgid "``tx.remove_edge(source, edge_type=None, target=None)``"
+msgstr ""
+
+msgid "Remove a relation, by id (one argument) or by the triple."
+msgstr ""
+
+msgid "``source`` — the relation's id, or its source node."
+msgstr ""
+
+msgid "``edge_type`` — the edge type (with the triple)."
+msgstr ""
+
+msgid "``target`` — the target node (with the triple)."
+msgstr ""
+
+msgid "``bool`` — False when there was no such relation."
+msgstr ""
+
+msgid "``tx.set_property(unit, quale, value=None, *, concept=None, lang=None)``"
+msgstr ""
+
+msgid ""
+"The property ``quale`` of a unit: written on the one the unit has, else a"
+" new one (``unit → has_property → property``). ``concept`` (an URI or an "
+"``em.vocab`` concept) writes the double value — the term and its label "
+"(in ``lang``, else the study's, else English)."
+msgstr ""
+
+msgid "``unit`` — the unit (id, name or view)."
+msgstr ""
+
+msgid ""
+"``quale`` — the property's name (``material``, "
+"``stat:fase_di_superficie``)."
+msgstr ""
+
+msgid "``value`` — the value (with ``concept``: the label to show)."
+msgstr ""
+
+msgid "``concept`` — a concept URI or an ``Concept``."
+msgstr ""
+
+msgid "``lang`` — the language of the concept's label."
+msgstr ""
+
+msgid "``str`` — the property node's id."
+msgstr ""
+
+msgid "``tx.start_pose(landmark_set, on, *, subject=None, combiner_type=None)``"
+msgstr ""
+
+msgid "The act of placing a set of canonical points (its CombinerNode)."
+msgstr ""
+
+msgid ""
+"``tx.add_extractor(kind=None, *, on, point=None, vertices=None, "
+"landmark=None, pose=None, subject=None, name=None)``"
+msgstr ""
+
+msgid ""
+"One extractor on the model ``on``: a canonical point (``landmark=(set, "
+"point)``, with ``point=[x, y, z]``) or a package type's geometry "
+"(``kind`` with ``point`` or ``vertices``). The core checks the primitive "
+"and the vertices before anything is written."
+msgstr ""
+
+msgid "``tx.place_reading(extractor, on, geometry)``"
+msgstr ""
+
+msgid "Where a reading looked (``annotation.reading.place_reading``)."
+msgstr ""
+
+msgid "``tx.compute(combiner_type, on, *, subject=None)``"
+msgstr ""
+
+msgid "A package's combiner on what is placed (``annotation.combiners.compute``)."
+msgstr ""
+
+msgid "``tx.compute_available(on, *, subject=None)``"
+msgstr ""
+
+msgid ""
+"Run every package combiner that has what it needs on the model ``on`` "
+"(``annotation.combiners.compute_available``)."
+msgstr ""
+
+msgid "``on`` — the model (id, name or view)."
+msgstr ""
+
+msgid "``subject`` — the unit the readings are about, when there is one."
+msgstr ""
+
+msgid "``What the core returns`` — the combiners computed."
+msgstr ""
+
+msgid "``tx.recompute(extractor_ids=None)``"
+msgstr ""
+
+msgid ""
+"Recompute what reads the given extractors (after a point moved), as field"
+" changes (``annotation.combiners.recompute``)."
+msgstr ""
+
+msgid "``extractor_ids`` — the extractors that changed (default: all)."
+msgstr ""
+
+msgid "``What the core returns`` — the combiners recomputed."
+msgstr ""
+
+msgid "The WriteResult"
+msgstr ""
+
+msgid ""
+"What a transaction did (or would do): the delta, the contract's result, "
+"``applied`` (False for a dry run, a deferred write, nothing to write)."
+msgstr ""
+
+msgid "Read it from ``tx.result`` after the ``with em.write(...)`` block."
+msgstr ""
+
+msgid ""
+"label: the act's label. delta: the ``Delta`` (new nodes, relations, "
+"changes). result: the contract's ``Result``, or None. applied: the delta "
+"reached the graph. dry_run: a proof: checked, not applied. deferred: "
+"queued until the current event delivery ends."
+msgstr ""
+
+msgid "``result.ok``"
+msgstr ""
+
+msgid "True unless the contract's result says otherwise."
+msgstr ""
+
+msgid "``result.refused``"
+msgstr ""
+
+msgid ""
+"The parts the graph could not take (an edge to a node not there…), when "
+"the act was otherwise applied."
+msgstr ""
+
+msgid "``result.message``"
+msgstr ""
+
+msgid "One sentence on what was written (in the host's language)."
+msgstr ""
+
+msgid "``result.as_dict()``"
+msgstr ""
+
+msgid ""
+"The outcome as plain JSON-ready data (label, flags, message, delta, "
+"result)."
+msgstr ""
+
+msgid "On the command line"
+msgstr ""
+
+msgid "``em.open(path)``"
+msgstr ""
+
+msgid ""
+"The file's active graph becomes ``em.graph``, and the packages it "
+"declares (``header.profiles``) become ``em.profiles``. Inside an "
+"application the graph is the open document, so there is no ``em.open``."
+msgstr ""
+
+msgid "``path`` — an ``.em.json`` file (a container or a single graph)."
+msgstr ""
+
+msgid "``GraphView`` — the opened graph."
+msgstr ""
+
+msgid "``NotAvailable`` — inside an application."
+msgstr ""
+
+msgid "``em.use(graph, *, author=None)``"
+msgstr ""
+
+msgid ""
+"The command line: work on a ``Graph`` already in memory. ``author`` is "
+"the SESSION's identity (as EMStudio's editor hand): set once here, never "
+"per write."
+msgstr ""
+
+msgid "``graph`` — a ``Graph``."
+msgstr ""
+
+msgid ""
+"``author`` — who is writing (an ORCID, an e-mail…). Without it (and "
+"without ``S3DGRAPHY_AUTHOR`` in the environment) every write is refused."
+msgstr ""
+
+msgid "``GraphView`` — the graph, read-only; also available as ``em.graph``."
+msgstr ""
+
+msgid ""
+"``NotAvailable`` — inside an application, where the graph is the open "
+"document."
+msgstr ""
+
+msgid "``em.save(path=None)``"
+msgstr ""
+
+msgid ""
+"Writes the container the graph came from (or a new one around it) and "
+"emits ``document-saved``."
+msgstr ""
+
+msgid "``path`` — where to write. Default: the file the graph was opened from."
+msgstr ""
+
+msgid "``str`` — the path written."
+msgstr ""
+
+msgid "``ValueError`` — with no ``path`` when the graph did not come from a file."
+msgstr ""
+
+msgid "``NotAvailable`` — inside an application (the application saves)."
+msgstr ""
+
+msgid "``em.help(lang=None)``"
+msgstr ""
+
+msgid "Prints the summary and returns it."
+msgstr ""
+
+msgid "``lang`` — ``\"en\"`` or ``\"it\"``; default: the host's language."
+msgstr ""
+
+msgid "``str`` — the text printed."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`/how-to/extensions/python-console`, the console step by step."
+msgstr ""
+
+msgid ":doc:`/extending/em-api`, the essentials of ``em`` for a plugin."
+msgstr ""
+
+msgid ""
+"`EMStudio Python API <https://docs.extendedmatrix.org/projects/emstudio-"
+"python-api/en/latest/>`__, the complete reference of every module of "
+"``em``, on its own site."
+msgstr ""
+

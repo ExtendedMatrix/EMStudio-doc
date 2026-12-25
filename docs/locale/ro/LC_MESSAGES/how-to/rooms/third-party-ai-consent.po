@@ -1,0 +1,217 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ro\n"
+"Language-Team: ro <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100"
+" < 20)) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Say yes to a third party's service"
+msgstr ""
+
+msgid ""
+"*Decide, in the window* Send to a third party's service?, *whether the "
+"material of a study may go to a language model outside the node.*"
+msgstr ""
+
+msgid ""
+"A StratiGraph node chooses a language model for each task by its role: "
+"translation, reading images, long reasoning, and so on. Some roles can be"
+" covered by a service of a third party, which runs outside the node and "
+"outside your computer. Before anything of a study goes there, EMStudio "
+"asks you. The answer is yours: no script and no plugin can give it in "
+"your place (see :doc:`/explanation/extensions-and-trust`)."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid ""
+"The question comes only when the **AI provider** is the StratiGraph node,"
+" in ``Settings… ▸ Advanced`` (see :doc:`/reference/settings`), and only "
+"when the node says that the task would go to a service of a third party. "
+"A model that the node runs itself is used without the question."
+msgstr ""
+
+msgid ""
+"The window appears for every request of EMStudio that asks a language "
+"model:"
+msgstr ""
+
+msgid "the drafts of the narrative (see :doc:`/how-to/narrative/ai-drafts`);"
+msgstr ""
+
+msgid ""
+"the table drafted by StratiMiner (see :doc:`/how-to/bring-in/build-a"
+"-graph-with-stratiminer`);"
+msgstr ""
+
+msgid ""
+"the translations proposed with **Propose with AI** (see :doc:`/how-"
+"to/narrative/translate-the-texts`);"
+msgstr ""
+
+msgid ""
+"the readings proposed with **Propose with AI**, the passage of a document"
+" that a property reads;"
+msgstr ""
+
+msgid ""
+"the search for the sources of a proxy with **Look with the AI**, in the "
+"**Inspector** (see :doc:`/reference/inspector`);"
+msgstr ""
+
+msgid ""
+"the scripts and plugins that ask a model through ``em.ai`` (see :doc"
+":`/how-to/extensions/python-console`)."
+msgstr ""
+
+msgid "Answer the question"
+msgstr ""
+
+msgid "Start the action as usual, for example ask for the draft of a chapter."
+msgstr ""
+
+msgid ""
+"If the node would pass the task to a third party, the window **Send to a "
+"third party's service?** opens. It begins with the node's own sentence, "
+"as the node writes it, and then lists:"
+msgstr ""
+
+msgid "**Service:**, the model and who provides it;"
+msgstr ""
+
+msgid "**Where it runs:**, and the node the request goes through;"
+msgstr ""
+
+msgid ""
+"**Material under embargo in this study:**, how many items and who "
+"deposited them, or «Nothing of this study is under embargo»;"
+msgstr ""
+
+msgid "how long the yes holds."
+msgstr ""
+
+msgid ""
+"Press **Send** to let the material go, or **Cancel** to keep it. "
+"**Cancel** is the button already chosen: pressing :kbd:`Enter` without "
+"reading keeps the material where it is."
+msgstr ""
+
+msgid ""
+"After **Send**, an action of EMStudio repeats its request at once and "
+"goes on. A script or a command of ``em.ai`` has already stopped when the "
+"question comes: a message says «Yes given for this session: run the "
+"script or the command again», and the script runs only when you start it "
+"again."
+msgstr ""
+
+msgid ""
+"After **Cancel**, nothing is sent, the action ends with the node's "
+"sentence, and the **Log** says «You said no to», followed by the service."
+" The answer, yes or no, is also written in the receipts that EMStudio "
+"keeps on this computer of the calls to a language model (see "
+":doc:`/reference/file-locations`)."
+msgstr ""
+
+msgid "How long the yes holds"
+msgstr ""
+
+msgid "A yes holds for one session, one node, one service and one study together:"
+msgstr ""
+
+msgid ""
+"**the session**: the yes lives only in the memory of this window of "
+"EMStudio, and is never written on the disk;"
+msgstr ""
+
+msgid "**that node**: another node asks again;"
+msgstr ""
+
+msgid "**that service**: another model, or another provider, asks again;"
+msgstr ""
+
+msgid "**that study**: another study, or another room, asks again."
+msgstr ""
+
+msgid ""
+"It is also asked again when the material under embargo in the study "
+"changes, for example when a document under embargo is added."
+msgstr ""
+
+msgid "Take the yes back"
+msgstr ""
+
+msgid ""
+"The yes ends with the session. To take it back before then, do one of "
+"these:"
+msgstr ""
+
+msgid "close EMStudio, or reload the page in the web version;"
+msgstr ""
+
+msgid "choose another node, in the chip's panel;"
+msgstr ""
+
+msgid ""
+"leave the node (**Leave this node**, in the tab **Me** of the chip's "
+"panel) or sign in as another user (see :doc:`sign-in`)."
+msgstr ""
+
+msgid "At the next request the window asks again."
+msgstr ""
+
+msgid "The warning for a model outside the node"
+msgstr ""
+
+msgid ""
+"When the **AI provider** is not a node, there is no node to ask, and "
+"EMStudio says what the choice means instead of asking. Before the first "
+"call of the session to a given model, a message begins with «Before the "
+"first AI call of this session:». For Claude, it says that Claude is an "
+"external service and that what it writes leaves this computer for "
+"Anthropic. For an OpenAI-compatible model, it says that without a node "
+"nobody has validated the model, and that what it writes is attributed "
+"with the model, the address and «not validated», even when it runs on "
+"this computer. The message is said once per model and session, and "
+"nothing waits for an answer."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"The material of the study goes to a third party's service only with your "
+"yes, given for that node, that service and that study, until the session "
+"closes."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`/reference/settings`, section **AI provider**."
+msgstr ""
+
+msgid ""
+":doc:`/explanation/extensions-and-trust`, on the permission **models** of"
+" the plugins and the yes that belongs to the person."
+msgstr ""
+
+msgid ":doc:`/how-to/extensions/python-console`, for ``em.ai`` in scripts."
+msgstr ""
+

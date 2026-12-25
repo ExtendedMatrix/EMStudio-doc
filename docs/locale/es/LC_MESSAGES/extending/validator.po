@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 07:09+0100\n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 msgid ""
 "The EM tools validate a package with one implementation: the Extensions "
-"window shows its words before installing, ``python -m "
+"page of the Settings shows its words before installing, ``python -m "
 "s3dgraphy.extensions validate`` prints them, the repositories run them on"
 " every proposal. Each problem has a **code**, a **level** and a sentence "
 "in English and Italian (``--lang it``); the place where it was found (a "
@@ -376,6 +376,15 @@ msgstr ""
 msgid "verified against ‹key› ‹checked›, here ‹current›: it is read all the same"
 msgstr ""
 
+msgid "``scope_missing``"
+msgstr ""
+
+msgid ""
+"scope is not declared: read as ‹value› from the content (community when "
+"the profile declares qualia, qualia\\_vocabularies, extractor\\_types or "
+"document\\_types) — write scope: community or project"
+msgstr ""
+
 msgid "The envelope"
 msgstr ""
 
@@ -504,7 +513,7 @@ msgstr ""
 
 msgid ""
 "[code.permissions] ‹name›: not a permission (files, network, clipboard, "
-"processes)"
+"processes, models)"
 msgstr ""
 
 msgid "``tagline``"
@@ -1005,8 +1014,8 @@ msgid "``repo_url_bad``"
 msgstr ""
 
 msgid ""
-"‹url›: not the address of a repository (https://…/index.json, file://…, "
-"or a folder)"
+"‹url›: not the address of a repository (https\\://…/index.json, "
+"file\\://…, or a folder)"
 msgstr ""
 
 msgid "``repo_name_bad``"
@@ -1402,7 +1411,7 @@ msgid ""
 "[\".ext\", …]"
 msgstr ""
 
-msgid "Readers of «Porta dentro…»: folders, claims, a panel"
+msgid "Readers of «Bring in…»: folders, claims, a panel"
 msgstr ""
 
 msgid "``code_reader_claims``"
@@ -1594,6 +1603,28 @@ msgid "``code_panel_place``"
 msgstr ""
 
 msgid "[[code.panels]] ‹id›: place ‹value› is one of ‹places›"
+msgstr ""
+
+msgid "``code_panel_space``"
+msgstr ""
+
+msgid "[[code.panels]] ‹id›: space ‹value› is one of ‹spaces›"
+msgstr ""
+
+msgid "``code_panel_region``"
+msgstr ""
+
+msgid ""
+"[[code.panels]] ‹id›: region ‹value› is one of ‹regions› (the sidebar of "
+"tabs, or a window of its own)"
+msgstr ""
+
+msgid "``code_panel_tab``"
+msgstr ""
+
+msgid ""
+"[[code.panels]] ‹id›: tab is a short word of at most ‹max› characters (a "
+"text, or {{it, en}}); absent, the tab takes the extension's name"
 msgstr ""
 
 msgid "``code_panel_fields``"
@@ -2107,4 +2138,33 @@ msgstr ""
 
 msgid "‹command› is read-only and its answer carried writes: nothing applied"
 msgstr ""
+
+#~ msgid ""
+#~ "The EM tools validate a package "
+#~ "with one implementation: the Extensions "
+#~ "window shows its words before "
+#~ "installing, ``python -m s3dgraphy.extensions "
+#~ "validate`` prints them, the repositories "
+#~ "run them on every proposal. Each "
+#~ "problem has a **code**, a **level** "
+#~ "and a sentence in English and "
+#~ "Italian (``--lang it``); the place where"
+#~ " it was found (a file, a key)"
+#~ " is written in front of the "
+#~ "sentence."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "[code.permissions] ‹name›: not a permission"
+#~ " (files, network, clipboard, processes)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "‹url›: not the address of a "
+#~ "repository (https://…/index.json, file://…, or "
+#~ "a folder)"
+#~ msgstr ""
+
+#~ msgid "Readers of «Porta dentro…»: folders, claims, a panel"
+#~ msgstr ""
 

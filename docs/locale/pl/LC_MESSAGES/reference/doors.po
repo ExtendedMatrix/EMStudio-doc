@@ -1,0 +1,310 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pl\n"
+"Language-Team: pl <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The start: What do you want to do?"
+msgstr ""
+
+msgid "*An intention first, then the windows: the screen that opens EMStudio.*"
+msgstr ""
+
+msgid ""
+"When EMStudio starts with nothing open, it shows the screen **What do you"
+" want to do today?**. It asks what you came to do, not which window you "
+"need: each answer is a **door**, and a door opens the study in the "
+"workspace and the facet that suit that intention, with one first gesture "
+"ready. The graph is the same whichever door you take; only the way into "
+"it changes."
+msgstr ""
+
+msgid ""
+"The same screen comes back at any moment with ``File ▸ What do you want "
+"to do?…``, with the button **Doors** at the left of the bar of the "
+"workspaces, and, on an empty canvas, with the command **What do you want "
+"to do?…** under **No graph yet**. :kbd:`Esc`, the **×** or a click "
+"outside the screen closes it and leaves everything as it was."
+msgstr ""
+
+msgid "The doors"
+msgstr ""
+
+msgid ""
+"The seven doors are the same seven answers that the page *Find your path*"
+" of extendedmatrix.org offers. Each card says the door, what it involves,"
+" and the gesture it starts with."
+msgstr ""
+
+msgid "Door"
+msgstr ""
+
+msgid "What it involves"
+msgstr ""
+
+msgid "Where it opens"
+msgstr ""
+
+msgid "First gesture"
+msgstr ""
+
+msgid "**I document my excavation**"
+msgstr ""
+
+msgid "Matrix, recording sheets, StratiField"
+msgstr ""
+
+msgid "**Stratigraphy**, on the Matrix"
+msgstr ""
+
+msgid "**Create the first unit**"
+msgstr ""
+
+msgid "**I reconstruct**"
+msgstr ""
+
+msgid "Matrix and 3D space, USV, sources"
+msgstr ""
+
+msgid "**Space**, on the Matrix"
+msgstr ""
+
+msgid "**Open the 3D space**"
+msgstr ""
+
+msgid "**I work with sources**"
+msgstr ""
+
+msgid "documents, extractors, paradata"
+msgstr ""
+
+msgid "**Sources**, on the Graph"
+msgstr ""
+
+msgid "**Add a source**"
+msgstr ""
+
+msgid "**I start from an HDT**"
+msgstr ""
+
+msgid "from the Collaborative Cloud or from a file"
+msgstr ""
+
+msgid "**Study setup**, on the HDT"
+msgstr ""
+
+msgid "**Choose the HDT**"
+msgstr ""
+
+msgid "**I bring in data**"
+msgstr ""
+
+msgid "from an archive or a schema, with the mapper"
+msgstr ""
+
+msgid "**Stratigraphy**, on the Graph"
+msgstr ""
+
+msgid "**Choose the file**"
+msgstr ""
+
+msgid "**I publish and tell**"
+msgstr ""
+
+msgid "Heriverse, Zenodo, the story"
+msgstr ""
+
+msgid "**Narrative**, on the Matrix"
+msgstr ""
+
+msgid "**Begin the story**"
+msgstr ""
+
+msgid "**Inspect a graph**"
+msgstr ""
+
+msgid "see how a graph is made, with no guidance"
+msgstr ""
+
+msgid "the panel **Inspect**"
+msgstr ""
+
+msgid "—"
+msgstr ""
+
+msgid ""
+"The last door is for whoever already knows what to do: it opens the panel"
+" described in :doc:`inspect` and asks nothing more. Every other door goes"
+" on to a second screen, *What do you have already?*."
+msgstr ""
+
+msgid ""
+"When a door is taken, a small card **First gesture** says the gesture and"
+" offers **Do it**; its **×** closes it, and the same gesture stays in the"
+" menus. If no graph is open, the door starts a new one. The message panel"
+" records which door was taken and which gesture it proposed."
+msgstr ""
+
+msgid "What do you have already?"
+msgstr ""
+
+msgid ""
+"The second screen lists the **Materials** a study can start from, each "
+"with what it becomes in the study:"
+msgstr ""
+
+msgid "**Written sources** (publications, archives): sources and extractors;"
+msgstr ""
+
+msgid "**Drawings** (plans, sections, elevations): references in the space;"
+msgstr ""
+
+msgid "**Photos** (historical or from the excavation): documents;"
+msgstr ""
+
+msgid "**3D survey** (photogrammetry, laser, drone): 3DSC or tileset;"
+msgstr ""
+
+msgid "**Tables and databases** (xlsx, csv, pyArchInit): the mapper;"
+msgstr ""
+
+msgid ""
+"**Remote sensing** (lidar, satellite, orthophotos) and **GIS** "
+"(shapefile, geopackage): space and territory;"
+msgstr ""
+
+msgid "**Existing EM graph** (em.json or GraphML): opened;"
+msgstr ""
+
+msgid "**CAD** (dxf, dwg): references;"
+msgstr ""
+
+msgid ""
+"**An HDT** (from the Collaborative Cloud or a file): the handle of the "
+"study."
+msgstr ""
+
+msgid ""
+"Under **With a community profile** come the materials that belong to a "
+"community: **Geophysics**, **Surface degradation** and **Diagnostic "
+"imaging**. Each stays grey, with the words *needs the profile …*, until "
+"that community's profile is installed (see `Other communities`_)."
+msgstr ""
+
+msgid ""
+"Tick what you have. On the right, **The first gesture will be** changes "
+"as you tick: the door looks at the materials in its own order of "
+"priority, proposes the gesture of the first one and, under it, the step "
+"after; **Then** says where the door leads once the materials are in. "
+"**Start** takes the door with the ticks, **Skip** takes it without them, "
+"and the arrow **←** goes back to the doors."
+msgstr ""
+
+msgid "Other communities"
+msgstr ""
+
+msgid ""
+"Under the doors, **Other communities (installed profiles)** shows one "
+"button for each community profile installed in EMStudio, for example the "
+"profile of geophysics (see :doc:`geofisica`). A click on a profile opens "
+"*What do you have already?* on the door **I bring in data**, with that "
+"community's materials already ticked. A project's or a partner's package "
+"is not a community, and does not appear here."
+msgstr ""
+
+msgid ""
+"The button **+ profile…** points to the curated repository of profiles. "
+"That repository is not open yet: for now a profile is installed from "
+"``Settings… ▸ Extensions`` (see :doc:`/how-to/extensions/install-"
+"packages-and-plugins`)."
+msgstr ""
+
+msgid "Recent studies and training paths"
+msgstr ""
+
+msgid ""
+"On the right, **Recent** lists the last studies, each with the door it "
+"was born from and when it was last opened. A click opens the study "
+"directly, in the arrangement of its door, and skips the doors. A study "
+"opened in the browser from a file of your computer appears in grey: the "
+"browser cannot reopen it from here."
+msgstr ""
+
+msgid ""
+"Under the recent studies, **Training paths…** opens the window **Training"
+" paths**: the paths already on this computer beside the catalogue of the "
+"Extended Matrix training paths. A door that has a path of its own shows a"
+" second link, **Training path for «…»**, with the name of the door. "
+"``Help ▸ Open a training path…`` reaches the same lessons from the menu."
+msgstr ""
+
+msgid "Open a path…"
+msgstr ""
+
+msgid ""
+"The page *Find your path* of extendedmatrix.org ends with a small file, a"
+" **path file** with the extension ``.empath.json``: it holds the door "
+"chosen on the site and the materials ticked there. **Open a path…** reads"
+" it, and so do ``File ▸ Open…`` and a drop of the file on the window. "
+"EMStudio then opens *What do you have already?* on that door, with the "
+"ticks already set and a line that says where they come from; the ticks "
+"can still be changed. Materials that this version of EMStudio does not "
+"know are named and left out. A file that is not a path file is refused "
+"with the reason."
+msgstr ""
+
+msgid "Always open the last study"
+msgstr ""
+
+msgid ""
+"The box **Always open the last study**, at the foot of the doors, changes"
+" the start: when it is ticked, EMStudio reopens the most recent study it "
+"can reopen, in the arrangement of its door, instead of showing the doors."
+" The choice is remembered on this computer. ``File ▸ What do you want to "
+"do?…`` still shows the doors whenever you want them."
+msgstr ""
+
+msgid "What the study remembers"
+msgstr ""
+
+msgid ""
+"A study remembers the door it was born from. The header of the "
+"``.em.json`` keeps, under ``header.em_path``, the door, the materials of "
+"the starting inventory (each *brought in* or *to bring*), the facets the "
+"study looks through, where the choice came from (the screen or a path "
+"file) and its date. It is a fact about the file, never a property of a "
+"node, and it is written in every graph of the file (see :doc:`emjson`)."
+msgstr ""
+
+msgid ""
+"The frame **The study** of the Study window shows it: **born from** names"
+" the door, with **Reopen as it was born** to find again its workspace, "
+"its facet and its first gesture; **Starting inventory** lists the "
+"materials, marked when the graph shows that they came in, and **+ add a "
+"material** adds one. A study made before the doors says *born before the "
+"doors* and offers **Choose a door…** (see :doc:`study-window`)."
+msgstr ""
+
+msgid ""
+"A study that already remembers its door keeps it: taking another door on "
+"it changes the workspace and the first gesture, not the memory of its "
+"birth."
+msgstr ""
+

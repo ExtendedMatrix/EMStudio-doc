@@ -1,0 +1,83 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.219\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pl\n"
+"Language-Team: pl <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Python and the APIs"
+msgstr ""
+
+msgid ""
+"*What a script, a plugin or another program can ask of EMStudio: EM "
+"Python and its em module, language models through em.ai, the REST routes "
+"of the bridge, and the routes of a StratiGraph node that EMStudio calls.*"
+msgstr ""
+
+msgid ""
+"This part of the reference is written for whoever writes scripts and "
+"extensions. It describes version |version| of EMStudio and the s3Dgraphy "
+"release that version installs. Each page has two halves: a few paragraphs"
+" that say what the piece is and how it behaves, then the reference "
+"itself, generated from the code of that version (signatures, docstrings, "
+"routes) and never typed by hand. When EMStudio moves to a new version, "
+"the generated half is written again by ``docs/_tools/api_reference.py``."
+msgstr ""
+
+msgid "EMStudio has three layers that a program can reach:"
+msgstr ""
+
+msgid ""
+"**EM Python**: the ``em`` module of s3Dgraphy, run inside EMStudio "
+"desktop in the **Python Console**, the **Script Editor** and the plugins."
+" It reads the open study and writes it through ``em.write``, one undo "
+"step at a time. ``em.app`` reaches the application (selection, views, the"
+" Space, the workspaces), ``em.ai`` the language models."
+msgstr ""
+
+msgid ""
+"**The bridge**: the local helper of EMStudio desktop. The page talks to "
+"it through REST routes on ``http://localhost``; EM Python itself runs "
+"inside it."
+msgstr ""
+
+msgid ""
+"**A StratiGraph node**: the server of the rooms. EMStudio calls its "
+"routes for the identity, the rooms, the files of a room and the language "
+"models."
+msgstr ""
+
+msgid ""
+"The concepts behind the language models, and who may write what they "
+"produce, are explained in :doc:`/explanation/models-in-emstudio`. The "
+"step-by-step use of the console is in :doc:`/how-to/extensions/python-"
+"console`, and how a package or a plugin is built is in "
+":doc:`/extending/index`."
+msgstr ""
+
+msgid "What the community build has"
+msgstr ""
+
+msgid ""
+"This reference describes the public build of EMStudio. Some functions of "
+"the code are kept in the laboratory build until they are published; their"
+" Python interfaces and their routes are not listed here. A function that "
+"the public build offers as *experimental* is listed, and marked as such."
+msgstr ""
+
