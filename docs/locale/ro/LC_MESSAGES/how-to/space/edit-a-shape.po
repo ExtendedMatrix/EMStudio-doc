@@ -1,0 +1,378 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.222\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ro\n"
+"Language-Team: ro <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100"
+" < 20)) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Edit a drawn shape"
+msgstr ""
+
+msgid ""
+"*Change a shape drawn in the Space — before or after it becomes a unit's "
+"proxy — in its edit mode.*"
+msgstr ""
+
+msgid ""
+"The shapes drawn with the tools of the Space — an areal (:ref:`how-to-"
+"space-annotate-surface`), a wall from plan (:ref:`how-to-space-wall-from-"
+"plan`), a solid from elevation (:ref:`how-to-space-from-elevation`), a "
+"seven-point box (:ref:`how-to-space-seven-point-box`) — keep the points "
+"they were made from. A click on a shape with **Select** only selects it: "
+"no points and no gizmo appear on it. To change its points you enter its "
+"**edit mode**, as in Blender, and leave it when you are done."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid "Open the **Space** workspace on an epoch where the shape is drawn."
+msgstr ""
+
+msgid "The edit mode works on **one** shape at a time: select only that shape."
+msgstr ""
+
+msgid "Enter and leave the edit mode"
+msgstr ""
+
+msgid "Select the shape with **Select**."
+msgstr ""
+
+msgid "Enter its edit mode in one of these ways:"
+msgstr ""
+
+msgid "press :kbd:`Tab`;"
+msgstr ""
+
+msgid "double click the shape (by finger: a double tap);"
+msgstr ""
+
+msgid "press **Edit shape** in the **Item** tab;"
+msgstr ""
+
+msgid ""
+"for an areal just made, press **Edit «Areal.001»** in the bar, offered as"
+" soon as the contour closes."
+msgstr ""
+
+msgid ""
+"A bar at the bottom of the view says *Editing «Areal.001» — Tab or Esc to"
+" leave*, and holds the gestures of the mode as buttons, so that "
+"everything can be done by finger too."
+msgstr ""
+
+msgid ""
+"Leave the mode with :kbd:`Tab`, :kbd:`Esc`, or **Done** (in the bar, or "
+"in the **Item** tab, where the button **Edit shape** now reads **Done**)."
+" Choosing another item or another tool also ends it."
+msgstr ""
+
+msgid ""
+"While the edit mode is on, :kbd:`G`, :kbd:`R`, :kbd:`S` and the gizmo do "
+"not move the whole shape: only its points change. :kbd:`Enter` does "
+"nothing there, so that it does not start another tool."
+msgstr ""
+
+msgid ""
+"A wall, a solid from elevation and a box show their handles in the edit "
+"mode: drag a point on the model, click a **+** on a side to insert one, "
+"click a point and press :kbd:`X` to take it away (see the page of each "
+"tool). An areal has more, described below."
+msgstr ""
+
+msgid "The points of an areal"
+msgstr ""
+
+msgid ""
+"An areal opens in **Points**, the first of the two buttons **Points** and"
+" **Triangles** at the left of the bar."
+msgstr ""
+
+msgid ""
+"Drag a point of the contour on the model: it stays on the model's surface"
+" under the pointer."
+msgstr ""
+
+msgid ""
+"Click a **+** on a side to insert a point there (or drag it where the "
+"point goes)."
+msgstr ""
+
+msgid ""
+":kbd:`Shift`-click chooses several points; drag one of them and they all "
+"move, each one set back on the model."
+msgstr ""
+
+msgid ""
+"**Box** (:kbd:`B`) chooses the points inside a box you drag, **Lasso** "
+"those inside a free line; with :kbd:`Shift` they are added to those "
+"already chosen."
+msgstr ""
+
+msgid "**All** (:kbd:`A`) chooses every point, :kbd:`⌥A` (:kbd:`Alt+A`) none."
+msgstr ""
+
+msgid "**Remove** (:kbd:`X`) takes the chosen points away; three always stay."
+msgstr ""
+
+msgid ""
+"The bar counts the points chosen. Each change cuts the areal again from "
+"the model — on a tileset, from its finest tiles again — and is one step "
+"of :kbd:`⌘Z` / :kbd:`Ctrl+Z`."
+msgstr ""
+
+msgid "Separate part of an areal"
+msgstr ""
+
+msgid "Press **Triangles**: you now choose the areal's own triangles."
+msgstr ""
+
+msgid "Choose the part to separate:"
+msgstr ""
+
+msgid ""
+"a click chooses one triangle, :kbd:`Shift` adds, :kbd:`⌘` / :kbd:`Ctrl` "
+"takes away;"
+msgstr ""
+
+msgid ""
+"a double click chooses the whole island of that triangle, and **Islands**"
+" (:kbd:`L`) takes in the whole islands of the triangles chosen;"
+msgstr ""
+
+msgid "**Box** (:kbd:`B`) and **Lasso** choose the triangles inside;"
+msgstr ""
+
+msgid "**All** (:kbd:`A`) and :kbd:`⌥A` (:kbd:`Alt+A`), as for the points."
+msgstr ""
+
+msgid "Press **Separate** (:kbd:`P`)."
+msgstr ""
+
+msgid ""
+"The chosen triangles become an areal of their own, and the rest stays in "
+"the first one: together they cover exactly the shape before, with no hole"
+" and no overlap. The new part is **free** — no annotation, no unit, no "
+"document — and the message says so: associate it with the unit it belongs"
+" to. The part that stays keeps its annotation. Choose part of the "
+"triangles, not all of them. Triangles are not deleted in the edit mode: "
+"separate them into a shape of their own, then delete that."
+msgstr ""
+
+msgid "Join areals"
+msgstr ""
+
+msgid ""
+"Select two areals or more (:kbd:`Shift`-click); select last the one whose"
+" name the joined areal keeps."
+msgstr ""
+
+msgid ""
+"Press :kbd:`⌘J` (:kbd:`Ctrl+J`), or **Join (⌘J)** in the **Item** tab, "
+"which appears when every item selected is an areal."
+msgstr ""
+
+msgid ""
+"The areals become one, under the name of the active one. Islands stay "
+"islands; a place covered twice at the same depth is kept once, while the "
+"same footprint a few centimetres in front of another is a different layer"
+" and both are kept. When the areals differ, EMStudio asks before joining:"
+" which annotation the joined shape carries (one of them, or **All of "
+"them, one after another**), which document it comes from, and which unit "
+"it is read as. When they agree, nothing is asked."
+msgstr ""
+
+msgid ""
+"Areals on **different models** are not joined: an areal is cut out of one"
+" model and extracted from its document, and a shape on two models could "
+"not say where it comes from. The message suggests associating each with "
+"the same unit (**Add as a part**), or refining the shape in Blender."
+msgstr ""
+
+msgid ""
+"A separate or a join is one step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`: the undo "
+"brings back the areals as they were, under their own names."
+msgstr ""
+
+msgid ""
+"An areal born of a separate or a join is still editable. Its triangles "
+"are kept as they are, and its contours are its borders read off them; the"
+" bar says so. Moving a point cuts every contour again from the model: a "
+"border that ran along the triangles' edges and a hole inside an island "
+"are then not cut again, and the areal goes back to its outer contours."
+msgstr ""
+
+msgid "Edit a shape already associated with a unit"
+msgstr ""
+
+msgid ""
+"An areal or a box that is already a unit's proxy can be edited in the "
+"same way. The drawing is rebuilt from what the graph keeps — for an "
+"areal, the contour kept in the region of its extractor and the model it "
+"was cut from; for a box, its seven point extractors — and you edit it in "
+"the edit mode described above, Separate included. The unit, its "
+"extractor, its document and its notes stay the same nodes."
+msgstr ""
+
+msgid "Select the proxy alone in the view."
+msgstr ""
+
+msgid ""
+"Press :kbd:`Tab`, double click the proxy, or press **Edit shape** in the "
+"**Item** tab."
+msgstr ""
+
+msgid ""
+"The bar says *Editing the shape of «US1» — Tab: done · Esc: renounce*, "
+"and the **Inspector** repeats what will happen."
+msgstr ""
+
+msgid "Change the points or the triangles."
+msgstr ""
+
+msgid ""
+"To keep the change, press :kbd:`Tab` or **Done — replace the proxy**. To "
+"leave the proxy as it was, press :kbd:`Esc` or **Renounce (Esc)**."
+msgstr ""
+
+msgid ""
+"On **Done**, EMStudio writes the new shape as a new glb beside the old "
+"one (no file is overwritten), points the unit's proxy to it, and replaces"
+" the region of the extractor with the new contours; for a box, the moved "
+"points are written back into their seven extractors. The whole "
+"replacement is **one** step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`. While you edit,"
+" the undo stops at the start of the edit: :kbd:`Esc` renounces it whole. "
+"Leaving in any other way than :kbd:`Esc` (choosing another item, another "
+"tool) counts as **Done**."
+msgstr ""
+
+msgid ""
+"Join works across proxies too: when the areals selected belong to "
+"different units, EMStudio asks which unit the joined shape will be. That "
+"unit's proxy is replaced; the other units lose their proxy as with "
+"**Delete the proxy**, and their notes and extractors stay in the graph. A"
+" part separated during the edit is born free, to associate."
+msgstr ""
+
+msgid "The contour is kept"
+msgstr ""
+
+msgid ""
+"Every association of an areal with a document now keeps its contour in "
+"the graph, annotated or not, so that the areal can always be opened "
+"again. A shape of several islands keeps all its contours."
+msgstr ""
+
+msgid ""
+"An areal associated with an earlier version of EMStudio may have no "
+"contour in the graph. The **Item** tab says *Associated before the "
+"contour was kept: the contour can be read off its triangles*, and offers "
+"**Derive the contour from the shape** in place of **Edit shape**. "
+"EMStudio asks before reading it; when you confirm with **Derive the "
+"contour from the shape**, the border of the proxy's triangles becomes its"
+" contour, you edit it as above, and **Done** keeps it from then on."
+msgstr ""
+
+msgid "When a shape cannot be opened"
+msgstr ""
+
+msgid ""
+"A wall from plan and a solid from elevation **cannot be reopened yet** "
+"once they are associated. Their points are in the graph, but not what "
+"turns them into a solid: for the wall, its height, its thickness, how its"
+" head was read and its pivot; for the solid, its depth and the side the "
+"face was seen from. Until the graph keeps them, correct a wall or a solid"
+" before associating it."
+msgstr ""
+
+msgid ""
+"In the other cases, when a proxy cannot be opened, the **Item** tab says "
+"why in place of the button **Edit shape**:"
+msgstr ""
+
+msgid "the unit has no proxy in the Space;"
+msgstr ""
+
+msgid ""
+"the unit shows the proxy of another unit (an instance): edit it on that "
+"unit;"
+msgstr ""
+
+msgid ""
+"the proxy is not a file (hulls or spheres), so there is no drawing to "
+"edit;"
+msgstr ""
+
+msgid ""
+"the proxy was not drawn in EMStudio: no tool of the suite is in its "
+"paradata;"
+msgstr ""
+
+msgid ""
+"the proxy is a **semantic shape**: it has no document, so neither its "
+"contour nor its model are in the graph;"
+msgstr ""
+
+msgid ""
+"the proxy has no extractor of the whole, so the graph has no place to "
+"keep its contour;"
+msgstr ""
+
+msgid "the model the areal was cut from is no longer in the graph;"
+msgstr ""
+
+msgid ""
+"a box lacks some of its seven points in the graph (it was drawn without "
+"annotating the points as extractors);"
+msgstr ""
+
+msgid "the proxy is not loaded in the Space yet: show it first."
+msgstr ""
+
+msgid ""
+"Only a drawn shape (areal, wall from plan, seven-point box, from "
+"elevation) has an edit mode: :kbd:`Tab` on any other item says so."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"A drawn shape changed point by point, or split and joined triangle by "
+"triangle. For a unit's proxy, the message says it plainly: *The proxy of "
+"US1 replaced*, with the new file, the area and the number of contours in "
+"its region, and that the unit, the extractor, the document and the notes "
+"are the same. When you renounce, it says *Edit of US1 renounced: nothing "
+"was touched*; when nothing changed, that nothing was written."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`annotate-surface`, to draw an areal."
+msgstr ""
+
+msgid ""
+":doc:`wall-from-plan`, :doc:`from-elevation` and :doc:`seven-point-box`, "
+"the other tools that draw a proxy."
+msgstr ""
+
+msgid ":ref:`how-to-space-proxy-files`, where the glb of a proxy is written."
+msgstr ""
+

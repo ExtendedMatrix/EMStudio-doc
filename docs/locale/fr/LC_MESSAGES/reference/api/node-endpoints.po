@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.219\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -219,6 +219,12 @@ msgstr ""
 msgid "``members.ts``"
 msgstr ""
 
+msgid "``/v1/me/files``"
+msgstr ""
+
+msgid "``node-files.ts``"
+msgstr ""
+
 msgid "``/v1/models``"
 msgstr ""
 
@@ -226,6 +232,12 @@ msgid "``/v1/node``"
 msgstr ""
 
 msgid "``/v1/photogrammetry``"
+msgstr ""
+
+msgid "``/v1/problems/report``"
+msgstr ""
+
+msgid "``error-report.ts``"
 msgstr ""
 
 msgid "``/v1/rooms``"
@@ -238,7 +250,7 @@ msgstr ""
 msgid "``/v1/rooms/{room}``"
 msgstr ""
 
-msgid "``DELETE``"
+msgid "``GET`` ``DELETE``"
 msgstr ""
 
 msgid "``main.ts``, ``stamp-ingest.ts``"
@@ -269,11 +281,23 @@ msgstr ""
 msgid "page and bridge"
 msgstr ""
 
-msgid "``bucket-ingest.ts``, ``em_bridge.py``"
+msgid "``bucket-ingest.ts``, ``em_bridge.py``, ``node-files.ts``"
+msgstr ""
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset/{sum}``"
 msgstr ""
 
 #, python-brace-format
 msgid "``/v1/rooms/{room}/document``"
+msgstr ""
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/files``"
+msgstr ""
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/files/{sha}/readers``"
 msgstr ""
 
 #, python-brace-format
@@ -288,7 +312,15 @@ msgid "``bucket-door.ts``, ``llm_provider.py``"
 msgstr ""
 
 #, python-brace-format
+msgid "``/v1/rooms/{room}/objects/{digest}/hints``"
+msgstr ""
+
+#, python-brace-format
 msgid "``/v1/rooms/{room}/objects/{sha}/stamp``"
+msgstr ""
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/objects/{sum}/dtc``"
 msgstr ""
 
 #, python-brace-format
@@ -372,5 +404,11 @@ msgstr ""
 #~ "from another editor into a session "
 #~ "(see :doc:`/how-to/rooms/open-in-the-"
 #~ "other-editor`)."
+#~ msgstr ""
+
+#~ msgid "``DELETE``"
+#~ msgstr ""
+
+#~ msgid "``bucket-ingest.ts``, ``em_bridge.py``"
 #~ msgstr ""
 

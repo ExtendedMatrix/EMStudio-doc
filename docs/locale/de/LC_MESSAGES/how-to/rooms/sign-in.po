@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -231,6 +231,13 @@ msgid ""
 "node's person."
 msgstr ""
 
+msgid ""
+"At the first login to a node that receives the errors of the tools, "
+"EMStudio asks whether its errors may go to that register: **EMStudio's "
+"errors to the register of …?**. Nothing is sent until you answer, and the"
+" answer holds for that node only (see :doc:`report-errors-to-the-node`)."
+msgstr ""
+
 msgid "Log out"
 msgstr ""
 
@@ -270,6 +277,9 @@ msgid "See also"
 msgstr ""
 
 msgid ":doc:`create-a-room` and :doc:`enter-and-share-a-room`, the next steps."
+msgstr ""
+
+msgid ":doc:`report-errors-to-the-node`, the question about EMStudio's errors."
 msgstr ""
 
 msgid ":doc:`/reference/settings`, the tabs **Identity** and **Connections**."

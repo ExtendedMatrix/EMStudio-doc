@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -78,6 +78,16 @@ msgid ""
 "The same key can mean different things in different places: :kbd:`⇧A` "
 "adds a node to the graph when the pointer is on the matrix, and a shape "
 "to the scene when the 3D has the focus."
+msgstr ""
+
+msgid ""
+"While a drawn shape is in **Edit shape**, its bar names the keys of its "
+"own gestures beside each button: :kbd:`B` chooses with a box, :kbd:`A` "
+"chooses all and :kbd:`⌥A` none, :kbd:`L` takes in whole islands, :kbd:`P`"
+" separates the triangles chosen, :kbd:`X` removes the points chosen, and "
+":kbd:`Tab` or Esc leave the mode (see :doc:`/how-to/space/annotate-"
+"surface`). The table *In the Space* lists the keys that the mode shares "
+"with the rest of the scene."
 msgstr ""
 
 msgid "Keys and gestures"
@@ -688,6 +698,37 @@ msgstr ""
 msgid "Hide the unselected"
 msgstr ""
 
+msgid ":kbd:`Tab`"
+msgstr ""
+
+msgid ""
+"Edit shape: enter / leave the edit mode of the drawn shape selected (also"
+" a double click on it)"
+msgstr ""
+
+msgid ":kbd:`P`"
+msgstr ""
+
+msgid ""
+"Edit shape · Triangles: separate the triangles chosen into a shape of "
+"their own"
+msgstr ""
+
+msgid ":kbd:`L`"
+msgstr ""
+
+msgid "Edit shape · Triangles: take in the whole islands of the triangles chosen"
+msgstr ""
+
+msgid ":kbd:`⌘J`"
+msgstr ""
+
+msgid ":kbd:`Ctrl+J`"
+msgstr ""
+
+msgid "Join the areals selected into one"
+msgstr ""
+
 msgid "Tracing in the document"
 msgstr ""
 
@@ -764,9 +805,6 @@ msgid ":kbd:`Enter`"
 msgstr ""
 
 msgid "Commit the field"
-msgstr ""
-
-msgid ":kbd:`Tab`"
 msgstr ""
 
 msgid "Commit and go to the next field"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.219\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -175,9 +175,9 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Bridge level of this version: **117** (``BRIDGE_LEVEL`` of the bridge; "
-"the Python session follows it, ``LEVEL`` = 117; the page expects 117). "
-"241 routes."
+"Bridge level of this version: **118** (``BRIDGE_LEVEL`` of the bridge; "
+"the Python session follows it, ``LEVEL`` = 118; the page expects 118). "
+"243 routes."
 msgstr ""
 
 msgid "The bridge itself"
@@ -690,6 +690,20 @@ msgid ""
 msgstr ""
 
 msgid "``/proxy-status``"
+msgstr ""
+
+msgid "``/repair/check``"
+msgstr ""
+
+msgid "118"
+msgstr ""
+
+msgid ""
+"«Repair the file…»: s3Dgraphy's repairer on the bytes the page sends "
+"(tools/em_repair.py)."
+msgstr ""
+
+msgid "``/repair/make``"
 msgstr ""
 
 msgid "``/validate``"
@@ -1511,5 +1525,13 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "quanto è forte un'identità — `verifiable` / `comparable` / `unknown`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Bridge level of this version: **117**"
+#~ " (``BRIDGE_LEVEL`` of the bridge; the "
+#~ "Python session follows it, ``LEVEL`` ="
+#~ " 117; the page expects 117). 241 "
+#~ "routes."
 #~ msgstr ""
 
