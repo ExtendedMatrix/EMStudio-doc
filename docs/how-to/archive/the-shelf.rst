@@ -27,6 +27,12 @@ Put entries on the shelf
    **Put on the shelf**, or **Put the 3 files on the shelf** (with the number of
    files chosen). A folder stays out: open it in the **Files** window and drag
    the files you want.
+#. To put a file of the node on the shelf, find it in the tab **In the room**
+   or **All mine** of the **Files** window and click **Add to the shelf**, or
+   the **＋** at the end of its row (see :doc:`the-nodes-files`). The shelf
+   keeps its digest, its title, its description and the node's address, and
+   no byte is copied. A file of another site carries the mark
+   **Of another site:** followed by the site's name.
 #. To put a web address on the shelf, open the **Shelf** menu in the window's
    header and choose **+ Web address…**. Write the address, which starts with
    ``http://``, ``https://`` or ``s3://``. In **from where**, say whose the
@@ -83,6 +89,11 @@ Read and use an entry
    window. Each becomes a document of the active graph; the entries that are
    documents already stay as they are. Dragged onto the **Files** window, an
    entry shows its file there; dragged onto a **Viewer**, it is shown in it.
+#. To bring an entry into the scene, drag it onto the **3D scene**. A 3D model
+   becomes a resource of the graph and is placed where you drop it; any other
+   file opens **Bring in…** with its address. The steps, and what EMStudio
+   says of a model of another site or of a file whose home is another room,
+   are in :doc:`the-nodes-files`.
 
 Read the shelf as a table
 -------------------------
@@ -121,6 +132,8 @@ See also
 --------
 
 - :doc:`storage`, for the **Files** window and where the bytes live.
+- :doc:`the-nodes-files`, to find the files of the node and put them on the
+  shelf.
 - :doc:`/how-to/sources/documents-and-media`, to tie documents to the units they
   show.
 - :doc:`/reference/windows`, for the **Shelf** and its modes.

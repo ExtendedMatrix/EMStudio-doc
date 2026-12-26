@@ -79,10 +79,15 @@ or not decided yet).
 Correct the solid
 -----------------
 
-Select the solid with **Select**: its handles appear — the points of the face
+Select the solid with **Select**, then enter **Edit shape** (:kbd:`Tab`, a
+double click on it, or the button in the **Item** tab;
+:ref:`how-to-space-edit-a-shape`): its handles appear — the points of the face
 (drag them: they stay on the model under the pointer), a **+** on each side to
 insert a point, and **↕** for the depth. Click a point, then :kbd:`X` takes it
-away. Each correction is one step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`.
+away. Each correction is one step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`; :kbd:`Tab` or
+:kbd:`Esc` leaves. Correct the solid before associating it: once it is a unit's
+proxy it cannot be reopened yet, because the graph keeps its face points but
+not its depth nor the side it was seen from.
 
 In the **Item** tab, section **From elevation**: the points with their X, Y, Z
 (Blender's frame), their **Document** and their **Note**, the depth, and the
@@ -138,8 +143,8 @@ row, switch off **Annotate at each click** in the **Tool** tab.
 The note becomes the **description of the extractor** — the field the Inspector
 shows and edits. You can add or change it at any time:
 
-- before the association: click the point's handle (the same field opens, with
-  what is written), or write in the **Note** column of the **Item** tab; a point
+- before the association: in **Edit shape**, click the point's handle (the
+  same field opens, with what is written), or write in the **Note** column of the **Item** tab; a point
   with a note shows a small ✎;
 - after the association: select the extractor's mark in the view and click it
   again (the same field), or edit its description in the **Inspector**.

@@ -59,7 +59,7 @@ can be brought into a room of the node later (see
 
       The development builds of 1.6 carry the number ``1.6.0`` in the file
       name; the release page says which build it is (for example
-      ``v1.6.0-dev.220``). The macOS build is made for Apple silicon (M1 and
+      ``v1.6.0-dev.222``). The macOS build is made for Apple silicon (M1 and
       later). The files ending in ``.sig``, the ``.app.tar.gz`` archive and
       ``latest.json`` serve the application's own updates: you do not need to
       download them.

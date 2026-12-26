@@ -107,19 +107,24 @@ paused and resumes where it stopped, also after EMStudio has been closed. The
 window and its steps are described in :doc:`/how-to/archive/bucket-data`.
 
 Files can also be deposited in the room by hand, as one lot with its licence and
-its author: in the **Archive** workspace, switch the **Files** window to the mode
-**In the room**, fill in **Source of the files (DTC)**, sign the delivery and
-drop the files (see :doc:`/how-to/archive/storage`). No file enters the room's
-bucket without its record.
+its author: in the **Archive** workspace, click the tab **In the room** of the
+**Files** window and, under the list of the room's files, open
+**Bring files into the room…**; there, fill in **Source of the files (DTC)**,
+sign the delivery and drop the files (see :doc:`/how-to/archive/storage`). No
+file enters the room's bucket without its record. The same tab lists the files
+the room already holds, searched by their words (see
+:doc:`/how-to/archive/the-nodes-files`).
 
 Declare a derivation
 ^^^^^^^^^^^^^^^^^^^^
 
-In the same mode **In the room**, the form **Declare a derivation** records that
-a resource came out of others: an orthophoto out of a flight of photographs, a
-mesh out of a lot. Nothing is guessed from dates or names: the derivation is
-what you declare. The form appears once the study has documentation (lots or
-resources), also when you are not in a room.
+In the same panel **Bring files into the room…**, the form
+**Declare a derivation** records that a resource came out of others: an
+orthophoto out of a flight of photographs, a mesh out of a lot. Nothing is
+guessed from dates or names: the derivation is what you declare. The form
+appears once the study has documentation (lots or resources). The panel is
+offered inside a room: outside a room, the tab **In the room** asks you to
+enter one first.
 
 #. In **Output**, pick the resource that resulted.
 #. In **Inputs**, pick what it came from: the lots first (marked ▣), then single

@@ -52,14 +52,22 @@ Click the contour
 #. In the toolbar on the left of the 3D view (:kbd:`T`), choose **Annotate
    surface** (⬠), after *Seven-point box*.
 #. Click the contour on the model, point after point. While you click, the
-   contour is drawn **draped** on the model (dashed), and two elastic sides go
-   from the last point to the pointer and back to the first.
+   contour is drawn **draped** on the model (dashed). The side from the last
+   point to the pointer is drawn in full, and from the third point on a faint
+   side closes it back to the first.
 #. Close it with :kbd:`Enter` or a double click (three points at least). The
-   areal is cut, selected, and named *Areal.001*.
+   areal is cut, selected, and named *Areal.001*; the bar offers **Edit
+   «Areal.001»** to change it at once.
 
 The bar at the bottom of the view says how many points the contour has, what closes it, and
 the document and the model under the clicks. :kbd:`Backspace` takes the last
 point back, :kbd:`Esc` clears the contour.
+
+The preview follows the surface as the areal will: the sides are draped in the
+plane of the whole contour and of the model around the clicks, and the pointer
+sits on the model under it, so that the dashed line runs over the stones and
+the joints and does not stretch away from them, even when the last points are
+almost in line.
 
 .. image:: /_static/screens/space/surface-preview.png
    :alt: Three points clicked on the face of a wall, the contour draped on it and the elastic sides to the pointer
@@ -103,11 +111,22 @@ times), so that overlapping areals stay apart.
 Correct the areal
 -----------------
 
-Select the areal with **Select**: the points of its contour are handles. Drag a
-point on the model; click a **+** on a side to add a point there (it lands on
-the model under it); click a point and press :kbd:`X` to take it away (three
-stay). Each correction **cuts the areal again** from the model — on a tileset,
-from its finest tiles again — and is one step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`.
+A click on the areal with **Select** only selects it: its points do not
+appear, and no gizmo either. To change it, enter **Edit shape** — press
+:kbd:`Tab`, double click the areal (by finger, a double tap), or press **Edit
+shape** in the **Item** tab — and leave with :kbd:`Tab`, :kbd:`Esc` or
+**Done**. Inside, the bar offers **Points** or **Triangles**, **Box**
+(:kbd:`B`), **Lasso**, **All** (:kbd:`A`, and :kbd:`⌥A` for none), and then
+**Islands** (:kbd:`L`) and **Separate** (:kbd:`P`) for the triangles, or
+**Remove** (:kbd:`X`) for the points. Several areals join into one with
+:kbd:`⌘J` / :kbd:`Ctrl+J`. All of this, and the edit of an areal already
+associated with a unit, is in :ref:`how-to-space-edit-a-shape`.
+
+In **Points**, drag a point on the model; click a **+** on a side to add a
+point there (it lands on the model under it); choose a point and press
+:kbd:`X` to take it away (three stay). Each correction **cuts the areal again**
+from the model — on a tileset, from its finest tiles again — and is one step of
+:kbd:`⌘Z` / :kbd:`Ctrl+Z`.
 
 In the **Item** tab, section **The areal**: what the cut measured — the area on
 the model, the length of its border, the triangles of the model it has — where
@@ -147,7 +166,9 @@ EM Tools' Surface Areale writes it: **one extractor** of the whole surface,
 extracted from the document, purpose *3D drawing on surface*, with the model it
 was cut from (``source_rm``), the area, the border, the triangles and the offset;
 its place is the contour on the model — the form EM Tools reads to make the
-areal again in Blender.
+areal again in Blender. The contour is kept also when the points are not
+annotated, so that the areal can be opened again in **Edit shape** once it is a
+proxy (:ref:`how-to-space-edit-a-shape`).
 
 .. image:: /_static/screens/space/surface-associated.png
    :alt: The areal associated with a new unit
@@ -173,11 +194,15 @@ The unit has an areal as its proxy: the model's own surface inside the contour,
 set a few millimetres off it, so that it follows every stone and joint. In the
 mode **Proxy from a document** one extractor says that the whole surface was
 read on that document's model, with its annotation; EM Tools can make the areal
-again in Blender from the same contour.
+again in Blender from the same contour, and you can open it again in **Edit
+shape**: the proxy is replaced, and the unit, its extractor, its document and
+its notes stay the same.
 
 See also
 --------
 
+- :doc:`edit-a-shape`, to change the areal, separate it, join it to another,
+  also once it is a proxy.
 - :doc:`from-elevation`, for a face to be drawn as a solid, or on a splat.
 - :doc:`wall-from-plan` and :doc:`seven-point-box`, the other tools that draw a
   proxy.

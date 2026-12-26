@@ -14,4 +14,5 @@ Opening, saving and keeping the files of a study and of a project folder in orde
    integrate-another-file
    find-missing-files
    clean-the-file
+   repair-a-file
    pin-a-version

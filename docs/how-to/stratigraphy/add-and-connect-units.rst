@@ -9,7 +9,7 @@ and remove what is wrong.*
 :doc:`/tutorial/first-study` adds one unit with :kbd:`⇧A` and draws one relation
 with the handle. This page goes through the whole of the **Add** menu, the
 relations the Extended Matrix allows or refuses, the connections already drawn,
-and deletion. The examples use Templu Mare, in the **Stratigraphy** workspace.
+the relations that would close a cycle in time, and deletion. The examples use Templu Mare, in the **Stratigraphy** workspace.
 
 Before you start
 ----------------
@@ -171,6 +171,69 @@ that can sit there, grouped as **Documents**, **Units**, **Properties**,
 **Extractors** and **Combiners**. The first six of each group are shown; type in
 the search field (**Search a node or type a kind…**) to reach the others.
 
+When a relation would close a cycle
+-----------------------------------
+
+Time in the Matrix runs one way: no chain of relations can bring a unit after
+itself. EMStudio therefore refuses every gesture that would close a cycle in
+time, before anything is written. It reads the relations that order two units
+in time, **Is after**, **Cuts**, **Overlies**, **Fills**, **Abuts** and their
+inverses, and the relations that make two units contemporary, **Has same
+time**, **Bonded to** and **Equals**. **Changed from** orders nothing in time,
+and the relations with an epoch stay outside the check, since an epoch is a
+band of the Matrix.
+
+- While you drag the handle, a node that could receive only relations closing a
+  cycle shows **⊘** and the words **would close a cycle**, before you release.
+- Released on a node where some relations would close a cycle and others would
+  not, the handle offers only the others, and the message says why the first
+  ones are missing.
+- **Link to an existing one…**, and the **Link to an existing node** part of the
+  menu that opens on the empty canvas, do not list the nodes that the relation
+  would bring into a cycle.
+
+The message of a refusal names the two units and the reason, and it stays in
+the **Log**:
+
+- **SU050 cannot come after SU020: SU020 already comes after SU050**, when the
+  relation asked would put a unit after one that already comes after it. When
+  the chain passes through other units, the message adds its road, for example
+  ``SU020 → SU019 → SU001 → SU050``, with its key: **→** means *comes after*,
+  **=** means *contemporary with*;
+- **SU050 cannot be contemporary with SU020: SU050 already comes after SU020**,
+  when two units already ordered in time are declared of the same time;
+- **SU050 cannot be in a relation of time with itself**, when the two ends of the
+  relation are the same unit.
+
+The message carries two buttons:
+
+#. **Show the road** selects the units of the chain and frames them in the
+   Matrix. When the view does not draw them, the units are selected all the same
+   and the message says **The road is not drawn in this view: its units are
+   selected**.
+#. **Turn it round:** followed by the two units, for example **Turn it round:
+   SU020 after SU050**, appears when a single relation contradicts the gesture.
+   It takes that relation away and writes the one you asked, in one step of
+   ``Edit ▸ Undo``, and the message says **Turned round: SU020 now comes after
+   SU050**. When the relation taken away was of another type, for example
+   **Overlies**, it is not turned: it goes, and the relation you asked takes its
+   place.
+
+The same check guards every other way of writing a relation: the recording sheet
+(see :doc:`/how-to/sheets/fill-the-recording-sheet`), the repairs proposed by
+the warnings, the copy of nodes into another graph, a script or a plugin (see
+:doc:`/reference/api/em-python`). There a step that would close a cycle is taken
+back whole, and the message says why.
+
+What arrives from outside is never refused: a file you open, an import, the
+operations of a room. A study that already holds a cycle opens with it, the
+Matrix draws in red the relation that closes it, and the warnings of the study
+lead to its relations (see :doc:`check-the-chronology`). In such a study you
+keep working beside the cycle: a relation between two units already inside it
+adds no new cycle and is written, while one that would widen it, or close
+another, is refused. ``Edit ▸ Undo`` and ``Edit ▸ Redo`` are never refused, so
+an undo can bring back a cycle you had removed.
+
 Read and change a connection
 ----------------------------
 
@@ -204,7 +267,8 @@ What you get
 ------------
 
 Units, finds, series, paradata and context nodes placed in their epochs, each
-connected by a relation the Extended Matrix allows, and the wrong ones removed.
+connected by a relation the Extended Matrix allows, no new cycle in time, and
+the wrong ones removed.
 
 See also
 --------

@@ -13,7 +13,9 @@ you ask for it, and every layout is one step of ``Edit ▸ Undo``.
 
 When you open a study, EMStudio draws it from the arrangement stored in it and
 writes nothing. A study read from a GraphML, or a study whose graph carries no
-arrangement yet, is laid out once on opening.
+arrangement yet, is laid out once on opening. The Matrix frames the graph once,
+when its arrangement is ready, and the names of the phases in the bands are
+placed so that they never cover one another.
 
 The Matrix is drawn in black and white by default, because the shape of a unit
 already says how certain its existence is; **Certainty colours** in its header

@@ -106,8 +106,13 @@ Correct the wall
 ----------------
 
 A wall keeps the points it was made from — also once closed, also after the
-file is saved and opened again. Select it with **Select**: its **handles**
-appear in the view.
+file is saved and opened again. Select it with **Select**, then enter **Edit
+shape** — :kbd:`Tab`, a double click on the wall, or the button in the **Item**
+tab — and its **handles** appear in the view; :kbd:`Tab` or :kbd:`Esc` leaves
+(:ref:`how-to-space-edit-a-shape`). Correct the wall before associating it: a
+wall from plan already associated with a unit cannot be reopened yet, because
+the graph keeps its points but not its height, its thickness, how its head was
+read or its pivot.
 
 - Drag a corner, or a point of the head: the see-through solid follows, and on
   release the wall is made again. While you drag, the point stays on the surface
@@ -115,8 +120,7 @@ appear in the view.
   takes that model's document.
 - A **+** in the middle of each side inserts a corner: click it, or drag it where
   the corner goes.
-- Click a point, then :kbd:`X` (or :kbd:`Delete`) takes it away; :kbd:`Esc` lets
-  it go.
+- Click a point, then :kbd:`X` (or :kbd:`Delete`) takes it away.
 - :kbd:`⌘Z` / :kbd:`Ctrl+Z` undoes each correction, :kbd:`⇧⌘Z` redoes it, as
   every other step of the Space.
 
@@ -191,8 +195,8 @@ What you get
 The unit has a proxy that follows the wall as you clicked it: one closed mesh
 with the fewest polygons, its file beside the em.json. In the mode **Proxy from
 a document**, the paradata says which document each point was read from; the
-wall keeps its points, so you can correct it later and EM Tools can refine it
-in Blender.
+wall keeps its points in the file's layout until it is associated, and EM
+Tools can refine it in Blender.
 
 See also
 --------

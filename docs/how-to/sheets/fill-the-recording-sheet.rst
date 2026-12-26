@@ -125,6 +125,19 @@ Boxes of places and activities
    its name: EMStudio finds the node with that name, or creates it, and a
    message says that it was created.
 
+The reference place
+   **IDENTIFIER OF THE REFERENCE TRENCH / BUILDING / STRUCTURE / BURIAL** ties
+   the unit to a place, and a menu beside the box (**Which kind of place the
+   reference is**) says which kind: **trench**, **building**, **structure**,
+   **burial**, or **a place with a function, which one not said**. The kinds
+   are those that the label of the box names, with the words of the vocabulary
+   of place levels. Choose the kind before or after writing the name: on a box
+   already filled, a new choice changes the kind of the place at once, in one
+   step of ``Edit ▸ Undo``. When you do not choose, the place is written as
+   *a place with a function, which one not said*: EMStudio does not decide for
+   you whether it is a building, a structure or a burial. A name that already
+   belongs to a place of the same kind points to that place.
+
 Persons
    The boxes of persons, such as **FIELD RECORDER**, take the name of a person
    already in the graph, and point to that node.
@@ -154,9 +167,13 @@ Matrix.
 The sheet checks a relation as the Matrix does. It writes only relations that
 the datamodel admits between the two types of unit, and it creates no unit: a
 name that matches no unit, or a number that could be several units, is refused
-with a message that says why. A relation that closes a cycle is written, and the
-message names the cycle, which the Matrix draws in red (see
-:doc:`/how-to/stratigraphy/check-the-chronology`).
+with a message that says why. A relation that would close a cycle in time is
+refused too, before anything is written: the message names the two units and
+the reason, for example **SU050 cannot come after SU020: SU020 already comes
+after SU050**, with the road of the chain when it passes through other units.
+**Show the road** selects those units and frames them in the Matrix, and
+**Turn it round:** appears when a single relation contradicts the one you wrote
+(see :doc:`/how-to/stratigraphy/add-and-connect-units`).
 
 What stays read only
 --------------------

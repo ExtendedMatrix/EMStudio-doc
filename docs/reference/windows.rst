@@ -163,13 +163,19 @@ Viewer & card
    shows the photographs and documents of the unit.
 
 Files
-   *Which files do I have?* Where the bytes live. Modes: **Disk** (a folder of this
-   computer), **Bucket** (the configured object store, read as the disk),
-   **Graph's files** (the files the active graph cites), **In the room** (the
-   room's store), **Assets** (the study's assets, with their versions),
-   **Documents** (the tree of the document sets) and **Queue** (the jobs of
-   the processing queue). It is the main
-   window of Archive, and carries the card of the document picked in the chain.
+   *Which files do I have?* Where the bytes live. Its first three modes are
+   also tabs at the top of the window: **Disk** (a folder of this computer),
+   **In the room** (the files the room you are in cites, read from the node
+   and searched by their words, with the panel **Bring files into the room…**
+   under the list) and **All mine** (every file of the node you may read,
+   whatever its room). The other modes are **Graph's files** (the files the
+   active graph cites), **Assets** (the study's assets, with their versions),
+   **Documents** (the tree of the document sets), **Queue** (the jobs of the
+   processing queue) and, only when its switch is on in the tab **Advanced**
+   of **Settings…**, **Old view** (the object store read by its folders, as
+   before the node listed the files). It is the main window of Archive, and
+   carries the card of the document picked in the chain (see
+   :doc:`/how-to/archive/storage` and :doc:`/how-to/archive/the-nodes-files`).
 
 Shelf
    *What does the study work from?* The curated list of resources a study draws
@@ -228,7 +234,9 @@ Study
    metadata that its nodes inherit, the site position, the study and its
    cultural context. It is the main window of Study setup, and any window can
    become one by changing its type. Its sections are described in
-   :doc:`study-window`.
+   :doc:`study-window`. A file repaired by EMStudio carries the note
+   **Repairs** among the graph's properties (see
+   :doc:`/how-to/files/repair-a-file`).
 
 EMtree
    *Which graphs are open, with which sources?* The files and graphs open
@@ -255,3 +263,11 @@ Plugin panel
 
 The **Log**, what happened, is a drawer of the status bar at the bottom of the
 screen rather than a window.
+
+Some windows open for one task and close when it is done. Among them are the
+window of ``File ▸ Check and repair…``, which shows the faults of a file and
+writes the repaired file beside it (:doc:`/how-to/files/repair-a-file`); the
+card **Identity card of the model**, asked when a model is brought in
+(:doc:`/how-to/space/fill-in-the-identity-card-of-a-model`); and the question
+**EMStudio's errors to the register of {node}?**, asked at the first login to a
+node (:doc:`/how-to/rooms/report-errors-to-the-node`).

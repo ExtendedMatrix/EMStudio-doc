@@ -155,8 +155,17 @@ Two warnings concern the relations themselves. **A cycle of** relations means
 that a chain of relations comes back to where it started: one of them is wrong,
 and the Matrix draws in red the one that closes the cycle upwards. A unit
 declared **the same time as** another, while a chain of relations puts one after
-the other, also signals a wrong statement. Correct the relation (see
-:doc:`add-and-connect-units`).
+the other, also signals a wrong statement. EMStudio refuses every gesture that
+would make such a contradiction (see :doc:`add-and-connect-units`), so these
+warnings concern what came from outside: a file, an import, the operations of a
+room. The study opens with its cycle all the same, and nothing is lost.
+
+To correct it, open the warning in the **Warnings** sheet of the **Tabular**
+window. **Take away one relation of the cycle…** lists the relations of the
+chain, each as its two units and its type. Choose the wrong one: it is removed
+in one step of ``Edit ▸ Undo``, and the message says **Taken away:** followed by
+the relation. When the wrong statement is another one, draw the right relation
+afterwards (see :doc:`add-and-connect-units`).
 
 A third warning concerns **Changed from**, the relation that follows one object
 across its positions, for example a capital walled up elsewhere. It runs from

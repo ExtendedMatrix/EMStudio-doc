@@ -51,6 +51,12 @@ Bring a model into an epoch
 A model can also arrive from Blender, when EMStudio works live with EM Tools (see
 :doc:`/how-to/extensions/live-sync-with-em-tools`).
 
+A model brought in as a file of a document, with no epoch to represent, is
+placed afterwards with **Place in the Space** (see
+:ref:`how-to-space-place-a-model`). Who made a model, how, and what is known of
+its placement are written on its identity card (see
+:doc:`fill-in-the-identity-card-of-a-model`).
+
 Bring a tileset in
 ------------------
 
@@ -314,7 +320,8 @@ See also
 
 - :doc:`/how-to/bring-in/porta-dentro`, for the window that brings files in.
 - :doc:`containers-and-epochs`, for a survey made of many models.
-- :doc:`place-objects`, to move a model in the scene.
+- :doc:`place-objects`, to move a model in the scene, or to place it again.
+- :doc:`fill-in-the-identity-card-of-a-model`, for the identity card of a model.
 - :doc:`keep-a-large-scene-fluid`, for a heavy survey.
 - :doc:`/reference/settings`, section *Viewers*, for the limits of the 3D viewer.
 - :doc:`/reference/desktop-and-web`, for the other differences between the two versions.

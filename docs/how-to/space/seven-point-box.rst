@@ -121,9 +121,16 @@ The box follows EM Tools' rules, and two of them are said when they matter:
 Correct the box
 ---------------
 
-Select the box with **Select**: its seven points are handles — drag them, they
-stay on the model under the pointer. Each correction is one step of
-:kbd:`⌘Z` / :kbd:`Ctrl+Z`.
+Select the box with **Select**, then enter **Edit shape** (:kbd:`Tab`, a double
+click on it, or the button in the **Item** tab): its seven points are handles —
+drag them, they stay on the model under the pointer. Each correction is one
+step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`; :kbd:`Tab` or :kbd:`Esc` leaves.
+
+A box already associated with a unit opens in the same way: it is rebuilt from
+its seven point extractors, **Done — replace the proxy** writes the moved
+points back into them, and :kbd:`Esc` renounces
+(:ref:`how-to-space-edit-a-shape`). This needs the seven points in the graph:
+a box drawn without annotating the points as extractors cannot be rebuilt.
 
 In the **Item** tab, section **The seven points**: each point with its X, Y, Z
 (Blender's frame, as EM Tools), its **Document** and its **Note**, and ⟲ to

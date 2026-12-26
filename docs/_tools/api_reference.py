@@ -538,7 +538,7 @@ GROUPS = [
                          '/propose-reading', '/propose-translation', '/stratiminer-', '/place-reading']),
     ('The graph: reading and checking', ['/validate', '/chronology', '/narrative-report', '/obliteration',
                                          '/visibility', '/proxy-status', '/geometry-', '/property-source',
-                                         '/graph/publishable']),
+                                         '/graph/publishable', '/repair/']),
     ('The graph: writing (answered as a delta)', ['/graph/']),
     ('Importing and exporting', ['/import-', '/graphml', '/export-', '/mapping-', '/room-import',
                                  '/scan-resources', '/list-resources', '/resolve-resource', '/resource-preview',

@@ -172,6 +172,11 @@ If the node knows you by another name than the author of this computer, the
 panel says so in one line: in a room, what you do is signed by the node's
 person.
 
+At the first login to a node that receives the errors of the tools, EMStudio asks
+whether its errors may go to that register: **EMStudio's errors to the register
+of …?**. Nothing is sent until you answer, and the answer holds for that node
+only (see :doc:`report-errors-to-the-node`).
+
 Log out
 -------
 
@@ -200,6 +205,7 @@ See also
 --------
 
 - :doc:`create-a-room` and :doc:`enter-and-share-a-room`, the next steps.
+- :doc:`report-errors-to-the-node`, the question about EMStudio's errors.
 - :doc:`/reference/settings`, the tabs **Identity** and **Connections**.
 - :doc:`/reference/desktop-and-web`, for the other differences between the
   desktop application and the web version.

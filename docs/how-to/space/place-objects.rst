@@ -78,6 +78,79 @@ an object can be brought to it.
 The section **Snap** of the same tab sets how :kbd:`Ctrl` rests an object on a
 face, with **Align to the normal** to turn it with the surface.
 
+.. _how-to-space-place-a-model:
+
+Place a model that is still a document
+--------------------------------------
+
+A 3D model brought in as a file of a document is not yet a model of the scene.
+To place it, open the document (or its resource) in the **Inspector** and press
+**Place in the Space**, or drag that button, or the model's thumbnail, onto the
+**3D scene**. The Space shows the model with a bar over the scene, **Place
+«name»**, and four steps: **1 · Scale**, **2 · Level**, **3 · Position** and
+**4 · Epoch**. Nothing is written until you press **Place**: **Skip** passes to
+the next step, and **Cancel** leaves without writing anything.
+
+#. **Scale.** Press **Two points on the model**, click two points whose true
+   distance you know, type it in **true distance (m)** and press **Apply**. Or
+   type a **factor** and press **Apply**. When you do not know the scale of the
+   model, press **Scale not known**.
+#. **Level.** Press **Three points on a horizontal plane** and click three
+   points of a floor or of a level course: their plane becomes horizontal. Skip
+   the step to keep the model as it is.
+#. **Position.** Move and turn the model with :kbd:`G`, :kbd:`R` and :kbd:`S`,
+   or type ``x``, ``y``, ``z`` and the turn ``rz°`` and press **Apply**. With
+   **Pairs model → scene**, click a point on the model, then the same point in
+   the scene, or type its coordinates and press **Use these coordinates**: three
+   pairs or more place the model, and the bar gives their residual.
+#. **Epoch.** EMStudio proposes the epoch that covers the date of the shots, or
+   of the acquisition. **Confirm** it, choose another epoch, or **— no epoch
+   —**.
+#. Press **Place**. The model becomes a representation model of its epoch, in
+   one step of ``Edit ▸ Undo``: **«name» placed in the Space: a representation
+   model**.
+
+Declare only what you know
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A placement made by hand writes only what you declared. The head of the bar,
+and then the **Inspector** of the placed model, say what is known of its scale:
+
+- **scale measured**, when you gave it by two points or by a factor;
+- **placed on control points**, when three pairs or more placed the model;
+- **not to scale**, when you pressed **Scale not known**: you said that the
+  scale is arbitrary;
+- **scale not declared**, when you skipped the step: nobody said what the scale
+  is, and the model is not read as metric.
+
+The levelling, the orientation and the position given by hand are never written
+as measured: they stay not known. In the **Inspector**, the four components of
+the placement are shown one by one, for example **Scale: not known**,
+**Levelling: not known**, and the model says **placed**, **not placed** or
+**to be placed**. A model is **placed** when one placement has its four
+components measured, by control points or by a sensor; placed is not
+georeferenced (see :doc:`georeference-a-study`). **Control points…**, in the
+same section, opens the desk of the ground control points.
+
+Place a model again
+^^^^^^^^^^^^^^^^^^^
+
+#. Select the placed model and press **Place again** in its **Inspector**.
+#. Go through the same steps, and press **Place again** at the foot of the bar.
+
+The new placement starts from what you declare now. The scale of the earlier
+placement is not carried over: if you skip the scale again, the Inspector says
+**scale not declared**, because the scale of the new placement is not known.
+The earlier placements are kept under **Earlier placements**, each with **Go
+back to this one**, which writes a new placement equal to that one; the others
+stay in the history. **Back to a document** removes the representation model
+and the placements written by hand; the document, the file, and the placements
+made by control points or from StratiField stay.
+
+The identity card of the model says what is known of its placement too, and a
+correction of the card can withdraw a placement that measured nothing: see
+:doc:`fill-in-the-identity-card-of-a-model`.
+
 .. _space-sidebar-toolbar:
 
 The sidebar and the toolbar
@@ -221,6 +294,8 @@ See also
 - :doc:`/reference/shortcuts`, section *In the Space*, for every key of the scene.
 - :ref:`reference-inspector`, for the section *Transform* of an object.
 - :doc:`load-models-and-tilesets`, to bring the models in first.
+- :doc:`fill-in-the-identity-card-of-a-model`, for what is known of a model and
+  of its placement.
 - :doc:`wall-from-plan`, :doc:`from-elevation`, :doc:`seven-point-box`,
   :doc:`annotate-surface` and :doc:`alignment`, the tools of the toolbar.
 - :doc:`measure-on-a-model`, the measures read in the Viewer.

@@ -80,11 +80,16 @@ The **Files** window
    and :kbd:`Shift`-click) and open the **Info** tab: the button **Bring in…**
    (**Bring in 3 files…** for three files) brings in the selection.
 
-The **Files** window in **Bucket** mode
-   Choose the files in the bucket and press **Bring in…** at the foot of
-   the list. The files stay in the bucket, and the graph cites them by their
-   address; the window marks each of them **in the bucket: it stays there, the
-   graph cites its address**.
+The **Files** window in **Old view** mode
+   The mode appears only when the switch of the old view of the object store
+   is on, in the tab **Advanced** of **Settings…** (see
+   :doc:`/how-to/archive/storage`); it is off by default. Choose the
+   files in the object store and press **Bring in…** at the foot of the list.
+   The files stay in the store, and the graph cites them by their address;
+   the window marks each of them **in the bucket: it stays there, the graph
+   cites its address**. The files of a room are found more simply in the tabs
+   **In the room** and **All mine**, and enter the study from the shelf (see
+   :doc:`/how-to/archive/the-nodes-files`).
 
 The first gesture of a door
    On the screen of the doors, *What do you have already?* lists the materials

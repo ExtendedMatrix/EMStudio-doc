@@ -4,7 +4,7 @@ Changelog
 =========
 
 This manual follows the **1.6** line of EMStudio, and this version of the manual
-describes EMStudio 1.6.0-dev.220. The page tells what the 1.6 line has brought,
+describes EMStudio 1.6.0-dev.222. The page tells what the 1.6 line has brought,
 grouped by theme rather than release by release. The complete list of changes,
 with the date and the reason of each one, is kept in the CHANGELOG file of the
 EMStudio repository. That file starts on 16 October 2026; the earlier work of the
@@ -126,6 +126,15 @@ explanation of the three verbs is in :doc:`/explanation/open-enter-create`.
   is kept.
 - The date of a document lives in its own dating property, and the **Warnings**
   sheet offers to move an older copy of the date there.
+- ``File ▸ Check and repair…`` reads any em.json with the repairer of the
+  s3Dgraphy library: it lists the faults with the cure of each, says what is
+  saved and what is lost, and writes the result as a new file beside the
+  original, which stays as it is. A file that does not open offers
+  **Repair the file…**, and a repaired file keeps a note under **Repairs** in the
+  properties of the graph.
+- In the desktop application, before a save writes over a file, EMStudio keeps
+  the version that was on the disk; ``Settings… ▸ General ▸ Copies kept at each
+  save`` shows these copies and deletes them.
 
 Bringing data in: lists of sources and mappings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -202,6 +211,16 @@ Stratigraphy: the Matrix and the Graph
   its name and text.
 - The **horizons** of a periodization follow their dates, the most recent on
   top; overlaps and gaps are said on the rows, and nothing is corrected for you.
+- A relation of time that would close a cycle is refused, wherever it is drawn:
+  the message says which relation already stands in the way, **Show the road**
+  shows it, and **Turn it round** proposes the relation the other way. A cycle
+  that arrives with a file, an import or a room opens all the same, and its
+  warning leads to the relation to take away.
+- The **Matrix** keeps one framing for each graph, and the labels of the phases
+  never cover one another.
+- In the recording sheet the reference place is chosen as a building, a
+  structure or a burial; when none is chosen, the sheet says that it is a place
+  with a function, without saying which.
 
 Sources: documents, images and readings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -258,6 +277,21 @@ The **Space** has become a place to work in, with the gestures of Blender.
 - **Annotate surface** cuts out the area of a model under a contour, and
   **Alignment** records a line across the models of one document as an
   extractor of its own.
+- The preview of **Annotate surface** follows the surface of the model. A drawn
+  shape is selected with a click and changed in **Edit shape** (:kbd:`Tab`, a
+  double click or the button of the **Item** tab), by points or by triangles,
+  with box, lasso, islands, **Separate** and **Join**; the same mode reopens a
+  shape already associated with a unit and replaces its proxy in one step of
+  undo. A wall from a plan and a shape from an elevation cannot be reopened yet.
+- When a model is brought in, its **Identity card of the model** says who made
+  it, when, how and with which device, the unit of the file, what it represents
+  and the four components of its placement. What the file says of itself is
+  already written, the rest stays to be asked, and **Correct the card…** in the
+  **Inspector** corrects it later as a new signed act.
+- A model placed again without a scale has a scale that is not known, and the
+  **Inspector** says *scale not declared*. When a correction leaves nothing
+  measured, the placement in force is withdrawn, the earlier one stays in the
+  history, and the model is to be placed again.
 - Gaussian splats can serve as representation models.
 - **Smooth surfaces** smooths the shading of tilesets and models without
   changing their files.
@@ -299,6 +333,12 @@ Archive: files, stamps and optimisation
 - ``File ▸ Room ▸ Upload the cited files to the room's bucket…`` sends the files
   that the em.json cites, each with its record.
 - A stamp is bound to the file it describes, and its history can be read back.
+- The **Files** window has three tabs, **Disk**, **In the room** and
+  **All mine**: the files you have on the node can be searched, put on the
+  shelf and brought into the scene, and a file of another room is moved here
+  with **Move here**. A model that comes from another site says so. The former
+  view of the object store is called **Old view** and is shown only when
+  ``Settings… ▸ Advanced`` turns it on.
 
 Tables and warnings
 ~~~~~~~~~~~~~~~~~~~
@@ -353,6 +393,13 @@ Rooms, identity and the node
 - The **Settings** are arranged by topic in nine pages: General, Identity,
   Viewers, Connections, Colours, Vocabularies, Extensions, Third-party tools and
   Advanced (see :doc:`/reference/settings`).
+- A room that does not open says so with **The room does not open**, and a
+  room repaired on the node says **The room has been repaired**: the changes that
+  had not arrived are saved apart and read in words.
+- EMStudio sends its errors to the register of a node only if you agree. The
+  question comes at the first login to the node, and
+  ``Settings… ▸ Connections`` changes the answer; **See what is sent** shows the
+  message before it leaves.
 
 Language models and third-party services
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -132,6 +132,34 @@ The cache of the map's tiles keeps the least used tiles out under a ceiling, 512
 at first. EMStudio shows its size and its limit beside the territory's layers,
 with **Empty the cache**.
 
+The desktop application's own folder
+------------------------------------
+
+The desktop application keeps two folders of its own, in its data folder:
+``~/Library/Application Support/org.extendedmatrix.emstudio`` on macOS,
+``%APPDATA%\org.extendedmatrix.emstudio`` on Windows,
+``~/.local/share/org.extendedmatrix.emstudio`` on Linux. They are never beside
+the study, so that a OneDrive folder does not synchronise them.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - What
+     - Where
+   * - The **copies kept at each save**: one per file, the version that was on
+       the disk before the last save, with an index of the files they belong
+       to. They are listed and deleted in ``Settings… ▸ General``
+     - ``save-keep``
+   * - The changes **set aside** when a room you were in was repaired: a copy of
+       the room as the window showed it, and the list of the changes that had
+       not reached it
+     - ``set-aside``
+
+The web version has neither of them: there a save is a download, and the changes set aside are
+downloaded too (see :doc:`/how-to/files/repair-a-file` and
+:doc:`/how-to/rooms/enter-and-share-a-room`).
+
 Beside the study
 ----------------
 

@@ -9,6 +9,7 @@ Recipes for the Archive workspace: which files you have and what has become a do
    :maxdepth: 1
 
    storage
+   the-nodes-files
    documents-and-files
    the-shelf
    versions-for-each-use

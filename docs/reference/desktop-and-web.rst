@@ -16,7 +16,7 @@ both. They differ where a browser and a desktop program are different by nature:
 a page in a browser receives the content of a file but never learns where the file
 lives on the disk, it cannot choose a folder through the system's dialog, and it
 saves by downloading. The table below lists every difference of version
-1.6.0-dev.220, grouped by theme.
+1.6.0-dev.222, grouped by theme.
 
 .. list-table::
    :header-rows: 1
@@ -44,6 +44,18 @@ saves by downloading. The table below lists every difference of version
        point at the same files.
      - The em.json is downloaded under a new name. A dialog reminds you that its
        resource paths are relative to the folder where you keep it.
+   * - **Copies kept at each save**
+     - Before a save writes over a file, EMStudio keeps the version that was on
+       the disk, one for each file, in a folder of its own.
+       ``Settings… ▸ General`` lists the copies and deletes them, and
+       **Repair the file…** proposes the copy first.
+     - A save is a download, so the earlier versions stay in the downloads
+       folder of the browser; EMStudio keeps no copies of its own.
+   * - ``File ▸ Check and repair…``
+     - The repairer of s3Dgraphy runs in the bridge that the desktop
+       application carries.
+     - The repairer needs a bridge beside the page. Without one, open the file
+       in the desktop application; a node repairs only its own rooms.
    * - **Open Recent ▸**
      - A recent file reopens from its path. A file that has disappeared is said
        so, and you can remove it from the list.

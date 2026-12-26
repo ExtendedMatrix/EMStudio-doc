@@ -15,6 +15,7 @@ Put the study on the Earth, bring its models in, and read the scene epoch by epo
 
    georeference-a-study
    load-models-and-tilesets
+   fill-in-the-identity-card-of-a-model
    colours-and-legend
    containers-and-epochs
    gaussian-splats
@@ -33,5 +34,6 @@ Give the units their shape in 3D, and measure on the models.
    from-elevation
    seven-point-box
    annotate-surface
+   edit-a-shape
    alignment
    measure-on-a-model

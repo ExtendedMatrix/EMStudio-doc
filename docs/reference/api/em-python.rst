@@ -99,6 +99,15 @@ the Extended Matrix refuse raises ``em.Refused`` and applies nothing; a
 function the application lacks raises ``em.NotAvailable``; a node not found
 raises ``em.NodeNotFound``.
 
+The page also guards time. When the change of an ``em.write``, or an act of a
+plugin or of the s3Dgraphy library, would close a cycle in time, for example a
+unit made to come after a unit that already comes after it, the page takes the
+whole step back and applies nothing of it. The message names the units and the
+reason, as for a gesture (see
+:doc:`/how-to/stratigraphy/add-and-connect-units`), and stays in the **Log**.
+The page then sends the study again to the session, so the script goes on
+reading the study as it is, without the refused change.
+
 Reference
 ---------
 

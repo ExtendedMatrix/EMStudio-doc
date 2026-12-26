@@ -36,6 +36,10 @@ Open a file
    new file beside it. The graph with the unsaved changes stays open in the
    Outliner.
 
+When a file does not open, EMStudio says what happened in one sentence and
+offers **Repair the file…**, which writes a repaired copy beside it and leaves
+the original as it is (see :doc:`repair-a-file`).
+
 The file opens beside the files that are already open. A file ending in
 ``.graphml`` given to ``File ▸ Open…`` is read as a GraphML matrix, as described
 in :doc:`/how-to/bring-in/import-graphml`.
@@ -97,6 +101,15 @@ how many such graphs remain: give each one a file with **Save as…**.
 
 A study that lives in a room has nothing to save: every change is already in the
 room. **Save as…** writes a copy of it on this computer.
+
+On the desktop, before a save writes over a file, EMStudio puts away the version
+that was on the disk, one copy per file, in a folder of its own. If that copy
+cannot be made, the window **The copy before saving** asks whether to **Save
+without the copy** or **Do not save**. The copies are listed, and deleted, in
+``Settings… ▸ General`` under **Copies kept at each save**, and **Repair the
+file…** proposes them first (see :ref:`how-to-files-repair-kept-copy`). In the
+browser a save is a download, and the earlier versions stay in the downloads
+folder.
 
 Save under another name or in another folder
 --------------------------------------------
@@ -184,6 +197,7 @@ see :doc:`project-folder`.
 See also
 --------
 
+* :doc:`repair-a-file`, when a file does not open.
 * :doc:`/reference/desktop-and-web`, every difference between the two platforms.
 * :doc:`/reference/menus`, the File menu with its keys.
 * :doc:`/reference/emjson`, what an ``.em.json`` holds.

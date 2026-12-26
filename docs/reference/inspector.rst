@@ -245,6 +245,13 @@ it) and the steps of the transformation chain that made it or used it, the
 question to ask before replacing a file; and
 **Acquisition lot** lists the files that came in together.
 
+A resource that the node holds for another site says **Of another site:**
+followed by the site's name. A resource cited by the graph whose bytes the node
+does not hold says **Cited by the graph, not on this node**. In a room, a
+resource whose address still points at an object store offers
+**Replace the address with the node's**, one step of undo that is never applied
+by itself (see :doc:`/how-to/archive/the-nodes-files`).
+
 Sections of an object in the Space
 ----------------------------------
 
@@ -253,6 +260,17 @@ A model, a tileset, a container or a proxy shows the sections of the Space:
 **Position** (the system it lives in and how its file is written: see
 *Position* below), **Local transform**, **In the Space**, **Versions** and
 **Alternative**. **Acquired** and **Valid until** open its **Time**.
+
+A model that has been brought in carries its **Identity card of the model**:
+who made it, when, how and with which device, what it represents and the four
+components of its placement, each with where its value comes from (**read from
+the file**, **declared**, **to be asked**). **Placements (newest first)** lists
+every placement with its state, **in force**, **withdrawn** or **earlier**, and
+**Correct the card…** writes a correction as a new signed act (see
+:doc:`/how-to/space/fill-in-the-identity-card-of-a-model`). The placement
+section shows the four components; a model placed without a scale says
+**scale not declared**, and **Place again**, **Back to a document** and
+**Earlier placements** stand under it (see :ref:`how-to-space-place-a-model`).
 
 A model opens with **File**: its address, whether it is a tileset, the
 **Publishable** box and its media. The address is its resource's: a model has
@@ -309,6 +327,11 @@ The density of a master follows one rule: 10,000 polygons per m² up to
 polygons (2,000 m², 5,000 per m²; 10,000 m², 1,000 per m²), down to 500 per m²
 at 20,000 m²; beyond that the survey is divided into tiles, each with its
 master within the cap.
+
+A drawn shape and a proxy are changed in **Edit shape**, from the **Item** tab
+of the sidebar of the Space; a proxy associated before its contour was kept
+offers **Derive the contour from the shape**, and with two areals or more
+selected the tab offers **Join (⌘J)** (see :doc:`/how-to/space/edit-a-shape`).
 
 **In the Space** with no Space open in the workspace says what the Space draws
 of the object when it is open (a tileset, a level), not that it is missing.

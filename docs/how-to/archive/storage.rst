@@ -9,7 +9,9 @@ The files of a study live in several places at once: in the folders of this
 computer, in the object store of a room on a StratiGraph node, sometimes in a
 bucket that a project keeps on a server. The **Files** window of the **Archive**
 workspace shows each of these places as one of its modes, and from each mode the
-files can be moved where they belong. The window keeps your place for each
+files can be moved where they belong. Its three tabs, at the top of the window,
+are the places you look in most: **Disk**, **In the room** and **All mine**; the
+other modes are in the window's mode menu. The window keeps your place for each
 project: when you open the study again, it goes back to the folder where you were.
 
 Before you start
@@ -32,7 +34,7 @@ Walk the folders
 .. image:: /_static/screens/windows/files.png
    :alt: The Files window in the mode Disk on the folder DosCo of Templu Mare: the places on the left (Project, Favourites, Recent, Allowed folders), the list of the files in the middle, and the tab Info on the right with the gestures of this folder.
 
-#. In the mode menu of the **Files** window, choose **Disk**.
+#. At the top of the **Files** window, click the tab **Disk**.
 #. On the left, the **Places**: **Project** (the folders of the EM standard
    tree of the open project, see :doc:`/how-to/files/project-folder`),
    **Favourites**, **Recent** and **Allowed folders**. A click on a place opens
@@ -138,7 +140,8 @@ of **Settings…** (see :doc:`/how-to/rooms/sign-in`).
    stamped.
 #. Click **Upload 1 file to the room** (or **Upload** followed by the number of
    files). The files join the room's delivery.
-#. In the mode menu, choose **In the room**. Under
+#. Click the tab **In the room**. Under the list of the room's files, open
+   **Bring files into the room…**. Under
    **The delivery — signed before dragging**, check the delivery: the
    **Depositor** is you, taken from your login; write the
    **Author (who made it)**, or press **It was me**; choose the **Licence**
@@ -235,11 +238,19 @@ section **Copy on the server**.
    you tick them. By default the files go to a ``.em_freed`` folder, from which
    you can take them back.
 
-To read the bucket itself, choose the mode **Bucket**: its folders and files are
-listed as on the disk. Typing in the search field filters what is listed;
-:kbd:`Enter` searches the names in the whole bucket under the folder. Chosen
-files enter the study through **Bring in…** and stay in the bucket, cited by
-their address (see :doc:`/how-to/bring-in/porta-dentro`).
+The files of the rooms are found by their words in the tabs **In the room** and
+**All mine** (see :doc:`the-nodes-files`). The earlier way, which read the
+object store directly by its folders, is kept for a while as the mode
+**Old view**, and it is off. To use it, tick
+**The old view of the object store (Archive ▸ Files ▸ Old view, and the signed
+links of «s3://» addresses) — off by default** in the tab **Advanced** of
+**Settings…**: the mode **Old view** then appears last in the mode menu of the
+**Files** window, and the addresses ``s3://`` are signed again when a page asks
+for them. In the **Old view**, the folders and files of the store are listed as
+on the disk. Typing in the search field filters what is listed; :kbd:`Enter`
+searches the names in the whole store under the folder. Chosen files enter the
+study through **Bring in…** and stay in the store, cited by their address (see
+:doc:`/how-to/bring-in/porta-dentro`).
 
 What you get
 ------------
@@ -259,6 +270,8 @@ See also
 --------
 
 - :doc:`/reference/windows`, for the **Files** window and its modes.
+- :doc:`the-nodes-files`, to search the files of the node in the tabs
+  **In the room** and **All mine**.
 - :doc:`the-shelf`, for the resources a study works from.
 - :doc:`/how-to/files/project-folder`, for the folders of an EM project.
 - :doc:`/how-to/rooms/bring-a-file-into-a-room`, to put a whole study in a room.

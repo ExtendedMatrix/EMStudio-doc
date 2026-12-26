@@ -35,6 +35,13 @@ The same key can mean different things in different places: :kbd:`⇧A` adds a
 node to the graph when the pointer is on the matrix, and a shape to the scene
 when the 3D has the focus.
 
+While a drawn shape is in **Edit shape**, its bar names the keys of its own
+gestures beside each button: :kbd:`B` chooses with a box, :kbd:`A` chooses all
+and :kbd:`⌥A` none, :kbd:`L` takes in whole islands, :kbd:`P` separates the
+triangles chosen, :kbd:`X` removes the points chosen, and :kbd:`Tab` or Esc
+leave the mode (see :doc:`/how-to/space/annotate-surface`). The table *In the
+Space* lists the keys that the mode shares with the rest of the scene.
+
 Keys and gestures
 -----------------
 

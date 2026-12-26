@@ -110,6 +110,8 @@ With some pictures picked in the viewer, the bar above the grid offers:
    under **RMDoc**. Its **Inspector** has **Epochs it is used in**: it starts
    from its document's epoch, and you can add the other epochs where the
    document serves as a reference.
+   A 3D model is placed in four steps, scale, level, position and epoch, in
+   which you declare only what you know (see :ref:`how-to-space-place-a-model`).
 
 Each of these commands is one step of the history: ``Edit ▸ Undo`` takes it
 back.
