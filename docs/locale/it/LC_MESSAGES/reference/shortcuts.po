@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.136\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -106,6 +106,23 @@ msgstr ""
 "Lo stesso tasto può voler dire cose diverse in punti diversi: :kbd:`⇧A` "
 "aggiunge un nodo al grafo quando il puntatore è sulla matrix, e una forma"
 " alla scena quando il 3D ha il focus."
+
+msgid ""
+"While a drawn shape is in **Edit shape**, its bar names the keys of its "
+"own gestures beside each button: :kbd:`B` chooses with a box, :kbd:`A` "
+"chooses all and :kbd:`⌥A` none, :kbd:`L` takes in whole islands, :kbd:`P`"
+" separates the triangles chosen, :kbd:`X` removes the points chosen, and "
+":kbd:`Tab` or Esc leave the mode (see :doc:`/how-to/space/annotate-"
+"surface`). The table *In the Space* lists the keys that the mode shares "
+"with the rest of the scene."
+msgstr ""
+"Mentre una forma disegnata è in **Modifica forma**, la sua barra nomina "
+"accanto a ogni pulsante il tasto del suo gesto: :kbd:`B` sceglie con un "
+"riquadro, :kbd:`A` sceglie tutto e :kbd:`⌥A` niente, :kbd:`L` prende "
+"isole intere, :kbd:`P` separa i triangoli scelti, :kbd:`X` toglie i punti"
+" scelti, e :kbd:`Tab` o Esc escono dalla modalità (vedi :doc:`/how-"
+"to/space/annotate-surface`). La tabella *Nello Spazio* elenca i tasti che"
+" la modalità condivide con il resto della scena."
 
 msgid "Keys and gestures"
 msgstr "Tasti e gesti"
@@ -755,6 +772,39 @@ msgstr ":kbd:`Shift+H`"
 msgid "Hide the unselected"
 msgstr "Nascondi i non selezionati"
 
+msgid ":kbd:`Tab`"
+msgstr ":kbd:`Tab`"
+
+msgid ""
+"Edit shape: enter / leave the edit mode of the drawn shape selected (also"
+" a double click on it)"
+msgstr ""
+"Modifica forma: entra / esci dalla modalità modifica della forma "
+"disegnata selezionata (anche il doppio clic su di essa)"
+
+msgid ":kbd:`P`"
+msgstr ":kbd:`P`"
+
+msgid ""
+"Edit shape · Triangles: separate the triangles chosen into a shape of "
+"their own"
+msgstr "Modifica forma · Triangoli: separa i triangoli scelti in una forma a sé"
+
+msgid ":kbd:`L`"
+msgstr ":kbd:`L`"
+
+msgid "Edit shape · Triangles: take in the whole islands of the triangles chosen"
+msgstr "Modifica forma · Triangoli: prendi le isole intere dei triangoli scelti"
+
+msgid ":kbd:`⌘J`"
+msgstr ":kbd:`⌘J`"
+
+msgid ":kbd:`Ctrl+J`"
+msgstr ":kbd:`Ctrl+J`"
+
+msgid "Join the areals selected into one"
+msgstr "Unisci in una le areali selezionate"
+
 msgid "Tracing in the document"
 msgstr "Tracciare nel documento"
 
@@ -832,9 +882,6 @@ msgstr ":kbd:`Enter`"
 
 msgid "Commit the field"
 msgstr "Conferma il campo"
-
-msgid ":kbd:`Tab`"
-msgstr ":kbd:`Tab`"
 
 msgid "Commit and go to the next field"
 msgstr "Conferma e vai al campo successivo"

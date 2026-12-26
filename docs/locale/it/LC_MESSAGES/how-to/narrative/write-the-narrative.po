@@ -371,7 +371,7 @@ msgstr ""
 "Una trasformazione che non si può fare è grigia, e dice perché. Un blocco"
 " incorporato mostra un nodo e non ha parole che diventino un titolo. Ogni"
 " trasformazione è un passo della cronologia: ``Modifica ▸ Annulla`` la "
-"ritira, e ``Modifica ▸ Ripeti`` la rifà."
+"ritira, e ``Modifica ▸ Ripristina`` la rifà."
 
 msgid "Paragraphs written as titles"
 msgstr "Paragrafi scritti come titoli"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EMStudio 1.6.0-dev.219\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:50+0100\n"
+"POT-Creation-Date: 2026-12-26 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -270,6 +270,12 @@ msgstr "``/v1/join``"
 msgid "``members.ts``"
 msgstr "``members.ts``"
 
+msgid "``/v1/me/files``"
+msgstr "``/v1/me/files``"
+
+msgid "``node-files.ts``"
+msgstr "``node-files.ts``"
+
 msgid "``/v1/models``"
 msgstr "``/v1/models``"
 
@@ -278,6 +284,12 @@ msgstr "``/v1/node``"
 
 msgid "``/v1/photogrammetry``"
 msgstr "``/v1/photogrammetry``"
+
+msgid "``/v1/problems/report``"
+msgstr "``/v1/problems/report``"
+
+msgid "``error-report.ts``"
+msgstr "``error-report.ts``"
 
 msgid "``/v1/rooms``"
 msgstr "``/v1/rooms``"
@@ -289,8 +301,8 @@ msgstr "``GET`` ``POST``"
 msgid "``/v1/rooms/{room}``"
 msgstr "``/v1/rooms/{room}``"
 
-msgid "``DELETE``"
-msgstr "``DELETE``"
+msgid "``GET`` ``DELETE``"
+msgstr "``GET`` ``DELETE``"
 
 msgid "``main.ts``, ``stamp-ingest.ts``"
 msgstr "``main.ts``, ``stamp-ingest.ts``"
@@ -320,12 +332,24 @@ msgstr "``HEAD``"
 msgid "page and bridge"
 msgstr "pagina e bridge"
 
-msgid "``bucket-ingest.ts``, ``em_bridge.py``"
-msgstr "``bucket-ingest.ts``, ``em_bridge.py``"
+msgid "``bucket-ingest.ts``, ``em_bridge.py``, ``node-files.ts``"
+msgstr "``bucket-ingest.ts``, ``em_bridge.py``, ``node-files.ts``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/asset/{sum}``"
+msgstr "``/v1/rooms/{room}/asset/{sum}``"
 
 #, python-brace-format
 msgid "``/v1/rooms/{room}/document``"
 msgstr "``/v1/rooms/{room}/document``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/files``"
+msgstr "``/v1/rooms/{room}/files``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/files/{sha}/readers``"
+msgstr "``/v1/rooms/{room}/files/{sha}/readers``"
 
 #, python-brace-format
 msgid "``/v1/rooms/{room}/groups/{gid}``"
@@ -339,8 +363,16 @@ msgid "``bucket-door.ts``, ``llm_provider.py``"
 msgstr "``bucket-door.ts``, ``llm_provider.py``"
 
 #, python-brace-format
+msgid "``/v1/rooms/{room}/objects/{digest}/hints``"
+msgstr "``/v1/rooms/{room}/objects/{digest}/hints``"
+
+#, python-brace-format
 msgid "``/v1/rooms/{room}/objects/{sha}/stamp``"
 msgstr "``/v1/rooms/{room}/objects/{sha}/stamp``"
+
+#, python-brace-format
+msgid "``/v1/rooms/{room}/objects/{sum}/dtc``"
+msgstr "``/v1/rooms/{room}/objects/{sum}/dtc``"
 
 #, python-brace-format
 msgid "``/v1/rooms/{room}/open``"
@@ -404,4 +436,7 @@ msgstr ":doc:`em-ai`, i modelli da uno script."
 
 msgid ":doc:`/how-to/rooms/index`, the rooms step by step."
 msgstr ":doc:`/how-to/rooms/index`, le stanze passo per passo."
+
+#~ msgid "``DELETE``"
+#~ msgstr "``DELETE``"
 
