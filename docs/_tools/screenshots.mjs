@@ -58,6 +58,14 @@ const EXAMPLE_ORCID = "0000-0002-9999-0678";   // checksum-valid, nobody's
 // ---------------------------------------------------------------- helpers
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// a window still reading from the bridge is not a picture: wait until no visible
+// text of the page says «Reading…», «Asking the bridge…», «running…» (en, it); a
+// shot that never settles is taken all the same and said (⚠), for a look by eye
+const BUSY = /^(Asking|Reading|Computing|Looking|Loading|Checking|asking|reading|computing|checking|looking|running|Chiedo|chiedo|Leggo|leggo|Lettura|lettura|Calcolo|calcolo|Cerco|cerco|Guardo|Carico|Controllo|Sto |sto |in esecuzione).{0,64}…$/.source;
+const settled = async (page) => page.waitForFunction((src) => { const re = new RegExp(src);
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const t = w.currentNode.textContent.trim(); if (re.test(t) && w.currentNode.parentElement?.checkVisibility({ visibilityProperty: true })) return false; }
+  return true; }, BUSY, { timeout: 40000, polling: 400 }).then(() => sleep(600)).then(() => true, () => false);
 
 /** click through the page, so that an element covered or re-rendered is still reached */
 const click = (page, sel) => page.evaluate((s) => {
@@ -359,7 +367,8 @@ const SHOTS = [
     prep: async (p) => {
       await p.addStyleTag({ content: ".ext-scroll > * { flex-shrink: 0; }" });
       await tool("btn-tool-extensions")(p); await sleep(2500); await click(p, "[data-ext-toggle='dev']"); await sleep(800);
-      await p.evaluate(() => document.querySelector("[data-ext-dev]").scrollIntoView({ block: "center" })); },
+      // the lists above it fill in later and push it down: scrolled twice
+      for (let i = 0; i < 2; i++) { await p.evaluate(() => document.querySelector("[data-ext-dev]").scrollIntoView({ block: "center" })); await sleep(2500); } },
   },
   { name: "windows/chronology", wait: 3000, prep: tool("btn-tool-chronology") },
   {
@@ -1119,6 +1128,14 @@ for (const shot of SHOTS) {
     // carries no tilesets) is not part of what a page shows
     // …and the web page's row «This file cannot be written again by the page» neither
     if (!shot.toast) await page.addStyleTag({ content: "#toast,#wf-unsaved{display:none!important}" });
+    if (!(await settled(page))) console.log(`⚠ ${shot.name}: something was still being read`);
+    // the person's home folder is not shown: its path reads /Users/Shared, in the page only
+    const named = await page.evaluate((home) => { let n = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) if (w.currentNode.textContent.includes(home)) { w.currentNode.textContent = w.currentNode.textContent.replaceAll(home, "/Users/Shared"); n++; }
+      for (const e of document.querySelectorAll("input,textarea")) if (e.value.includes(home)) { e.value = e.value.replaceAll(home, "/Users/Shared"); n++; }
+      return n; }, process.env.HOME);
+    if (named) console.log(`· ${shot.name}: the home folder in ${named} texts, shown as /Users/Shared`);
     // the thumbnails and the pictures asked of the bridge
     await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     await sleep(300);

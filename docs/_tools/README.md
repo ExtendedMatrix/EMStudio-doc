@@ -105,6 +105,8 @@ theme the default one, the profile clean. `--list` prints the shots (88 at
 Nothing of EMStudio's repository is written, and the development stack is not
 used: the bench is a build of the tag in a folder of its own. Every path the
 pictures may show is a neutral one: no `/tmp`, no person's name.
+The script shows the home folder as `/Users/Shared` in every picture, and waits
+until no window says it is still reading (a ⚠ names a shot that never settled).
 
 ```sh
 # the web build of the version the manual describes (the community build:
@@ -215,7 +217,9 @@ MICRO-MAN08 and MICRO-MUP06 for a person to take by hand.
 Eleven pictures of the Space, of the window Where the files are and of the
 entrance of an asset need the graphics card: on the software renderer the cut of
 an areal on the survey's tileset runs out of time. Run them with `EM_GPU=1` (macOS,
-Metal), two groups at a time at most, because the bridge answers every page at once:
+Metal). To run groups in parallel, start **one bridge for each**, on a port of its
+own: a single bridge serving several pages falls behind, and the windows are taken
+while they still read:
 
 ```sh
 EM_GPU=1 EM_BRIDGE=http://127.0.0.1:8937 node docs/_tools/screenshots.mjs --lang en \
