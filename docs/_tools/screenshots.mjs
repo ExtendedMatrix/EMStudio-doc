@@ -23,6 +23,8 @@
 //   EM_SHOTS_FAILED  a folder: the whole window of a shot that fails is kept there
 //   PLAYWRIGHT_CORE  playwright-core's index.js (default: the one of EMStudio's audit)
 //   CHR              the Chromium headless shell
+//   EM_GPU           "1": the graphics card (macOS, Metal) instead of the software
+//                    renderer, for the shots that draw on the models (MICRO-MUP10)
 //
 // --lang is the language of the interface (one of i18n.ts LOCALES). English
 // pictures are the source and go to <section>/<name>; another language goes to
@@ -174,6 +176,85 @@ const MODAL = ".modal:not(.hidden) .modal-card";
 const FILES = '.tile-area[data-surface-type="storage"]';
 const tool = (id) => async (p) => { await click(p, `#${id}`); await sleep(1500); };
 
+/** MICRO-MUP10 · in memory only: SU051, a stretch of the outer foundation with its
+ *  height and its thickness read on D.11, and D.90, a scan of the same foundation
+ *  still a document (its file is a version of the survey the copy carries) */
+const study = (d, photos = true) => {
+  const g = d.graphs[d.active_graph_id];
+  const by = (name, type) => g.nodes.find((n) => n.name === name && n.node_type === type)?.id;
+  const it = LANG === "it";
+  const N = (...x) => g.nodes.push(...x), E = (s, t, ty) => g.edges.push({ id: `man_${s}_${ty}_${t}`, source: s, target: t, edge_type: ty });
+  const prop = (id, q, value) => ({ id, node_type: "property", name: q, description: String(value), data: { property_type: q, value, unit: "m" } });
+  N({ id: "man-us", node_type: "US", name: "SU051", description: it ? "Tratto della fondazione esterna" : "Stretch of the outer foundation" },
+    prop("man-h", "height", 0.85), prop("man-t", "thickness", 0.6),
+    { id: "man-x1", node_type: "extractor", name: "D.11.70", description: "" }, { id: "man-x2", node_type: "extractor", name: "D.11.71", description: "" },
+    { id: "man-doc", node_type: "document", name: "D.90", description: it ? "Rilievo della fondazione esterna" : "Survey of the outer foundation", data: { acquired: "2026-06-12" } },
+    { id: "man-res", node_type: "resource", name: "Foundation_scan.glb", description: "", data: { url: "../RM/Survey2015/ME_EST_L_LOD1@lod1-realtime-web.glb", media_type: "model/gltf-binary", resource_type: "3d_model", acquired: "2026-06-12" } });
+  E("man-us", by("XX sec", "EpochNode"), "has_first_epoch");
+  E("man-us", "man-h", "has_property"); E("man-us", "man-t", "has_property");
+  E("man-h", "man-x1", "has_data_provenance"); E("man-t", "man-x2", "has_data_provenance");
+  for (const x of ["man-x1", "man-x2"]) E(x, by("D.11", "document"), "extracted_from");
+  E("man-doc", "man-res", "has_linked_resource"); E("man-us", "man-res", "has_linked_resource");
+  for (const n of ["Link to D.11", "Link to D.11.02"]) if (photos) { const r = g.nodes.find((x) => x.name === n); if (r) E("man-us", r.id, "has_linked_resource"); }
+  return d;
+};
+const SCENE = '.tile-area[data-surface-type="scene"]';
+const drag = (p, fn, ...a) => p.evaluate(([f, args]) => window.__EM_DRAG__[f](...args), [fn, a]);
+/** the Space magnified on the outer foundation, seen from outside and above */
+const foundation = async (p, big = true) => {
+  await ws(p, "space"); await sleep(4000);
+  await max(p, "scene");
+  await p.evaluate(() => { const b = [...document.querySelectorAll('.tile-area[data-surface-type="scene"] button')].find((x) => /^(Visibility|Visibilità)/.test(x.textContent.trim())); b.click(); });
+  await sleep(600);
+  for (const k of ["s3_proxies", "s3_x3d", "s3_tiles"]) { await click(p, `input[data-vis-cb="${k}"]`); await sleep(250); }
+  await p.keyboard.press("Escape"); await sleep(1500);
+  if (!big) { await p.evaluate(() => [...document.querySelectorAll('.tile-area[data-surface-type="scene"] button')].find((x) => /Restore|Ripristina/.test(x.textContent + x.title))?.click()); await sleep(1500); }
+  await p.waitForFunction(() => !!window.__EM_DRAG__.pt137Box("rm:SM_OB_EST_L_LOD1_model"), null, { timeout: 60000 });
+  await look(p);
+};
+/** the camera on the middle of the outer foundation, from outside and above */
+const look = async (p) => {
+  const b = await drag(p, "pt137Box", "rm:SM_OB_EST_L_LOD1_model");
+  const c = b[0].map((v, i) => (v + b[1][i]) / 2);
+  await drag(p, "pt109Cam", { pos: [c[0] + 5, c[1] + 4, c[2] + 6], target: c });
+  await sleep(3500);
+};
+/** D.90 being placed, laid where the survey has the same foundation; → the shift from the file's frame */
+const placing = async (p) => {
+  await drag(p, "select", "man-doc"); await sleep(500);
+  await drag(p, "pmStart", "man-res");
+  await p.waitForFunction(() => window.__EM_DRAG__.pmState()?.drawn, null, { timeout: 60000 }); await sleep(800);
+  const r = await p.evaluate(() => { const D = window.__EM_DRAG__, s = D.pmState(), a = s.box, b = D.pt137Box("rm:SM_OB_EST_L_LOD1_model");
+    const d = [0, 1, 2].map((i) => (b[0][i] + b[1][i] - a[0][i] - a[1][i]) / 2);   // three: x, z up, −y
+    const t = [s.placement.t[0] + d[0], s.placement.t[1] - d[2], s.placement.t[2] + d[1]];
+    D.pmPose({ position: t, rotation: [0, 0, 0], scale: [1, 1, 1] });
+    return t; });
+  await sleep(1000); await look(p);
+  return r;
+};
+const noteAway = async (p) => { if (await p.locator(".px-note:not(.hidden), .px-note-field").count()) { await p.keyboard.press("Escape"); await sleep(150); } };
+const scenePoint = async (p, [x, y]) => { await p.mouse.move(x - 4, y - 4); await p.mouse.move(x, y); await p.mouse.click(x, y); await sleep(450); await noteAway(p); };
+const sidebar = async (p, id) => {
+  if (!(await p.locator(`.scn-npanel:not(.hidden) [data-np-tab=${id}]`).count())) { await p.mouse.move(700, 300); await p.keyboard.press("n"); await sleep(500); }
+  await p.locator(`.scn-npanel:not(.hidden) [data-np-tab=${id}]`).first().click(); await sleep(500);
+};
+/** the last sketch of a shape, alone selected, in its edit mode */
+const editLast = async (p, shape) => {
+  await p.waitForFunction((s) => window.__EM_DRAG__.pt129().sketches.some((x) => x.shape === s), shape, { timeout: 30000 });
+  await drag(p, "pt126Tool", "select");
+  const id = await p.evaluate((s) => window.__EM_DRAG__.pt129().sketches.filter((x) => x.shape === s).pop().id, shape);
+  await drag(p, "pt126Select", [id]); await sleep(400);
+  await p.mouse.move(1150, 800); await p.keyboard.press("Tab");
+  await p.waitForFunction(() => !!window.__EM_DRAG__.pt126().edit, null, { timeout: 10000 });
+  await sleep(800);
+};
+const areal = async (p) => {
+  await foundation(p); await drag(p, "pt126Tool", "surface");
+  for (const q of [[655, 755], [770, 640], [900, 505], [902, 445], [780, 530], [662, 660]]) await scenePoint(p, q);
+  await p.keyboard.press("Enter"); await sleep(1500);
+  await editLast(p, "surface");
+};
+
 const SHOTS = [
   // the six workspaces, Templu Mare open
   { name: "workspaces/stratigraphy", prep: async (p) => { await ws(p, "canvas"); await pick(p, "SU001"); } },
@@ -315,7 +396,9 @@ const SHOTS = [
     },
   },
   { name: "dialogs/print-sheets", png: true, clip: "#skp .skp-box", prep: tool("btn-print-sheets") },
-  { name: "dialogs/collect-resources", png: true, clip: MODAL, prep: tool("btn-collect-files") },
+  // MICRO-MUP10 · dev.223: the command of the menu opens «Where the files are»; the window
+  // of before is behind «All the files, one by one»
+  { name: "dialogs/collect-resources", png: true, clip: MODAL, prep: async (p) => { await p.evaluate(() => { void window.__EM_DRAG__.collect(); }); await p.waitForSelector(MODAL, { timeout: 30000 }); await sleep(2000); } },
   {
     // MICRO-SEG05 · seven rows: the card made wide and tall enough to show them all, no scroll
     name: "dialogs/workspaces", png: true, clip: MODAL,
@@ -825,6 +908,144 @@ const SHOTS = [
       await p.waitForSelector(".rip-card[data-rip=file][data-rip-state=ready]", { timeout: 30000 });
     },
   },
+
+  // ---------------------------------------------------------- MICRO-MUP10 (dev.223)
+  // the Space on the outer foundation of Templu Mare (SM_OB_EST_L), the proxies, the
+  // tilesets and the extractors off; `doc: study` adds in memory a unit with two
+  // measures (SU051) and a scan still to place (D.90). A graphics card helps
+  // (EM_GPU=1): the software renderer takes minutes on the tilesets
+  {
+    // the bar of the placement below the scene: the scale given by two points, the
+    // levelling by three, the orientation resting on a survey, the position asked
+    name: "space/place-bar", doc: study, clip: SCENE, pad: 0, wait: 2500,
+    prep: async (p) => {
+      await foundation(p);
+      await placing(p);
+      await p.evaluate(() => { const D = window.__EM_DRAG__; const s = D.pmState();
+        const h = { en: ["two points on the model, 4.20 m apart", "three points of a horizontal plane on the model", "along the outer face on the excavation plan"],
+          it: ["due punti sul modello, a 4,20 m", "tre punti di un piano orizzontale sul modello", "lungo la faccia esterna, sulla pianta di scavo"] }[document.documentElement.lang === "it" ? "it" : "en"];
+        D.pt136.declare({ scale: { origin: "prior", how: h[0] }, levelling: { origin: "prior", how: h[1] }, orientation: { origin: "prior", rests: "known", how: h[2] }, position: { origin: null } }); });
+      await sleep(600);
+      await click(p, '.scn-placebar:not(.vw-placebar) [data-pm="step-position"]'); await sleep(1500);
+    },
+  },
+  {
+    // the desk of the control points on the same scan: five points of a survey, the
+    // clicks on the model, the photographs of the unit, the registration
+    name: "space/control-points", doc: study, rect: { x: 624, y: 48, width: 976, height: 1042 }, wait: 1500,
+    prep: async (p) => {
+      await p.setViewportSize({ width: W, height: 1120 }); await sleep(500);   // the desk whole, down to the registration
+      await foundation(p, false);
+      const off = await placing(p);
+      const geo = doc.graphs[doc.active_graph_id].nodes.find((n) => n.node_type === "geo_position").data;
+      for (const [i, k] of ["shift_x", "shift_y", "shift_z"].entries()) off[i] += Number(geo[k]) || 0;   // the survey's coordinates, in the study's CRS
+      const locals = await p.evaluate(() => { const D = window.__EM_DRAG__; const s = D.pmState(); return { b: s.box, t: s.placement.t }; });
+      await p.evaluate(() => window.__EM_DRAG__.pt114.open("man-doc")); await sleep(1500);
+      const L = { GCP1: [0.9, 13.0, 0.4], GCP2: [2.6, 4.0, 0.5], GCP3: [4.1, -5.0, 0.4], GCP4: [5.3, -13.0, 0.5], GCP5: [-0.6, 21.5, 0.6] };
+      const N = { GCP1: [0.008, -0.006, 0.004], GCP2: [-0.005, 0.009, -0.006], GCP3: [0.004, 0.005, 0.008], GCP4: [-0.009, -0.004, 0.003], GCP5: [0.003, -0.005, -0.007] };
+      const box = locals.b, t = locals.t;   // three's frame (Y up): the model's own point = scene − t
+      const own = (q) => [(box[0][0] + box[1][0]) / 2 + q[0] - 2.1 - t[0], -((box[0][2] + box[1][2]) / 2) + q[1] - 5 - t[1], box[0][1] + 1.2 + q[2] - t[2]];
+      const rows = Object.keys(L).map((k) => { const o = own(L[k]); return `${k} ${o.map((v, i) => (v + off[i] + N[k][i]).toFixed(3)).join(" ")}`; });
+      await click(p, "[data-gcp=paste]"); await sleep(300);
+      await p.locator("[data-gcp=pasteText]").fill(rows.join("\n"));
+      await click(p, "[data-gcp=read]"); await sleep(1200);
+      for (const k of Object.keys(L)) {
+        await p.locator(`tr[data-point=${k}] [data-gcp=pick], tr[data-point=${k}] button`).first().click(); await sleep(250);
+        await p.evaluate((l) => window.__EM_DRAG__.pt114.clickModel(l), own(L[k])); await sleep(350);
+      }
+      // three of them on the zenithal view too
+      for (const [k, q] of [["GCP2", [0.62, 0.5]], ["GCP1", [0.64, 0.3]], ["GCP3", [0.6, 0.7]]]) {
+        await p.locator(`tr[data-point=${k}] td:nth-child(2)`).click(); await sleep(200);
+        await p.locator("[data-gcp=canvas]").scrollIntoViewIfNeeded();
+        const c = await p.locator("[data-gcp=canvas]").boundingBox();
+        await p.mouse.click(c.x + c.width * q[0], c.y + c.height * q[1]); await sleep(300);
+      }
+      await p.mouse.move(800, 990);
+      await p.evaluate(() => { for (const e of [document.querySelector(".gcp-desk"), ...document.querySelectorAll(".gcp-desk *")]) if (e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop = 0; });
+      await sleep(1200);
+    },
+  },
+  {
+    // a unit selected, the measures it has, where each number comes from
+    name: "space/wall-measures", png: true, doc: study, wait: 800,
+    box: async (p) => { const b = await boxOf(p, ".scn-npanel", 0); return { ...b, height: 620 }; },
+    seed: { "emstudio.space.wall": JSON.stringify({ mode: "axis" }), "emstudio.space3d": JSON.stringify({ "-": { nShown: true, nWidth: 400 } }) },
+    prep: async (p) => {
+      await foundation(p);
+      await drag(p, "select", "man-us"); await sleep(500);
+      await drag(p, "pt126Tool", "wall"); await sidebar(p, "tool");
+      await p.locator("[data-pm-unit=wall-tool] [data-pm-use=height]").click(); await sleep(500);
+    },
+  },
+  {
+    // a wall in Edit shape: the corners, the points of the head, a + on each side
+    name: "space/wall-handles", png: true, doc: study, clip: SCENE, pad: 0, wait: 1500,
+    prep: async (p) => {
+      await foundation(p); await drag(p, "pt126Tool", "wall");
+      for (const q of [[790, 735], [1010, 492], [812, 392], [560, 590]]) await scenePoint(p, q);
+      await p.keyboard.press("Enter"); await sleep(600);
+      for (const q of [[700, 610], [950, 390]]) await scenePoint(p, q);
+      await p.keyboard.press("Enter"); await sleep(1500);
+      await editLast(p, "wall");
+    },
+  },
+  {
+    // a solid from an elevation in Edit shape: its points and ↕ for the depth
+    name: "space/elevation-solid", png: true, doc: study, clip: SCENE, pad: 0, wait: 1500,
+    prep: async (p) => {
+      await foundation(p); await drag(p, "pt126Tool", "fromElevation");
+      for (const q of [[742, 768], [985, 512], [905, 440], [668, 655]]) await scenePoint(p, q);
+      await p.keyboard.press("Enter"); await sleep(800);
+      await p.keyboard.press("Enter"); await sleep(1500);
+      await editLast(p, "elevation");
+    },
+  },
+  {
+    // an areal in Edit shape: the points of its contour on the model, the bar
+    name: "space/shape-edit", png: true, doc: study, clip: SCENE, pad: 0, wait: 1500,
+    prep: async (p) => { await areal(p); },
+  },
+  {
+    // …the same, closer, for its handles
+    name: "space/surface-handles", png: true, doc: study, rect: { x: 420, y: 330, width: 720, height: 500 }, wait: 1500,
+    prep: async (p) => { await areal(p); },
+  },
+  {
+    // Archive ▸ Files ▸ Where the files are, the places checked
+    name: "windows/where-the-files-are", png: true, clip: FILES, pad: 0, wait: 1500,
+    prep: async (p) => {
+      await ws(p, "assets"); await max(p, "storage");
+      await p.evaluate(() => window.__EM_DRAG__.openWhere("find_missing"));
+      await p.waitForFunction(() => { const s = window.__EM_DRAG__.whereState(); return s.phase === "" && !!s.check; }, null, { timeout: 90000 });
+      await sleep(1500);
+      if (!(await p.locator(`${FILES} .wf-view`).count())) throw new Error("no window");
+    },
+  },
+  {
+    // Bring an asset in, three pieces of one survey, the first step
+    name: "dialogs/bring-an-asset-in", png: true, clip: "[data-ingress=open] [data-step]", identity: true, wait: 1500,
+    prep: async (p) => {
+      const dir = dirname(dirname(DOC)) + "/RM/Survey2015/";
+      await p.evaluate((l) => { void window.__EM_DRAG__.ingress(l); }, ["ME_EST_L_LOD1", "ME_EST_R_LOD1", "ME_EST_bk_LOD1"].map((n) => `${dir}${n}@lod1-realtime-web.glb`));
+      await p.waitForSelector("[data-ingress=open] tr[data-asset]", { timeout: 60000 }); await sleep(2500);
+      // the empty part under the table left out
+      await p.addStyleTag({ content: "[data-ingress=open] [data-step]{height:440px!important}" }); await sleep(400);
+    },
+  },
+  {
+    // the identity card corrected, on the scan still to place
+    name: "dialogs/model-card", png: true, doc: study, clip: ".modal[data-card-correction] .modal-card", wait: 1500,
+    prep: async (p) => {
+      await p.evaluate(() => window.__EM_DRAG__.select("man-res")); await sleep(2000);
+      await p.locator("[data-card-correct=man-res]").first().evaluate((b) => b.click()); await sleep(2000);
+      await p.addStyleTag({ content: ".modal[data-card-correction] .modal-card{max-height:none!important;overflow:visible!important}" });
+    },
+  },
+  {
+    // a unit, and the models where it is visible
+    name: "inspector/visible-in", png: true, doc: (d) => study(d, false), clip: '.tile-area[data-surface-type="inspector"]', wait: 1500,
+    prep: async (p) => { await p.evaluate(() => { window.__EM_DRAG__.select("man-us"); }); },
+  },
 ];
 
 // ---------------------------------------------------------------- run
@@ -835,7 +1056,7 @@ if (!DOC || !existsSync(DOC)) { console.error("EM_DOC: the path of a copy of Tem
 const pw = await import(PW).then((m) => (m.chromium ? m : m.default));
 const browser = await pw.chromium.launch({
   executablePath: existsSync(CHR) ? CHR : undefined,
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  args: process.env.EM_GPU === "1" ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
 });
 const doc = JSON.parse(readFileSync(DOC, "utf8"));
 
@@ -881,7 +1102,7 @@ async function fresh(shot) {
   }, [seed, process.env.EM_BRIDGE_TOKEN ?? null]);
   await page.goto(URL_ + (BRIDGE !== "none" ? `?bridge=${encodeURIComponent(BRIDGE)}` : ""));
   await page.waitForFunction(() => !!window.__EM_DRAG__?.openAt, null, { timeout: 90000 });
-  await page.evaluate(([d, path]) => window.__EM_DRAG__.openAt(d, path), [doc, DOC]);
+  await page.evaluate(([d, path]) => window.__EM_DRAG__.openAt(d, path), [shot.doc ? shot.doc(structuredClone(doc)) : doc, DOC]);
   await page.waitForFunction(() => (window.__EM_SCENE__?.()?.nodes?.length ?? 0) > 50, null, { timeout: 90000 });
   await sleep(2500);
   return { ctx, page };
@@ -896,7 +1117,8 @@ for (const shot of SHOTS) {
     await sleep(shot.wait ?? 600);
     // the transient message at the bottom («N file(s) not found»: the copy
     // carries no tilesets) is not part of what a page shows
-    if (!shot.toast) await page.addStyleTag({ content: "#toast{display:none!important}" });
+    // …and the web page's row «This file cannot be written again by the page» neither
+    if (!shot.toast) await page.addStyleTag({ content: "#toast,#wf-unsaved{display:none!important}" });
     // the thumbnails and the pictures asked of the bridge
     await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     await sleep(300);

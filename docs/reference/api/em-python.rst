@@ -104,7 +104,9 @@ plugin or of the s3Dgraphy library, would close a cycle in time, for example a
 unit made to come after a unit that already comes after it, the page takes the
 whole step back and applies nothing of it. The message names the units and the
 reason, as for a gesture (see
-:doc:`/how-to/stratigraphy/add-and-connect-units`), and stays in the **Log**.
+:doc:`/how-to/stratigraphy/add-and-connect-units`), and stays in the **Log**,
+where the step reads **refused, nothing written**. A step of which only a part
+could be written reads **applied in part**.
 The page then sends the study again to the session, so the script goes on
 reading the study as it is, without the refused change.
 

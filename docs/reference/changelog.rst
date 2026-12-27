@@ -4,7 +4,7 @@ Changelog
 =========
 
 This manual follows the **1.6** line of EMStudio, and this version of the manual
-describes EMStudio 1.6.0-dev.222. The page tells what the 1.6 line has brought,
+describes EMStudio 1.6.0-dev.223. The page tells what the 1.6 line has brought,
 grouped by theme rather than release by release. The complete list of changes,
 with the date and the reason of each one, is kept in the CHANGELOG file of the
 EMStudio repository. That file starts on 16 October 2026; the earlier work of the
@@ -108,6 +108,11 @@ explanation of the three verbs is in :doc:`/explanation/open-enter-create`.
 - ``File ▸ Bring in…`` is one window with four choices: **Files…**,
   **A folder…**, **A folder read as DosCo…** and
   **A folder of unstructured sources, with StratiMiner…**.
+- The window **Where the files are** says in how many places each file of the
+  study is and what each one asks for. **Find missing files…**,
+  **Collect the files from outside…** and the sending of the files to the room
+  open it. **Fix a version** keeps the list of the files with their fingerprints,
+  and **Export to a folder** writes a second copy of the whole study.
 - ``File ▸ External data`` gathers **Find missing files…**,
   **Collect the files from outside…**, which copies files into the project, and
   **Arrange the project's folders by the standard…**, which moves the files
@@ -282,16 +287,30 @@ The **Space** has become a place to work in, with the gestures of Blender.
   double click or the button of the **Item** tab), by points or by triangles,
   with box, lasso, islands, **Separate** and **Join**; the same mode reopens a
   shape already associated with a unit and replaces its proxy in one step of
-  undo. A wall from a plan and a shape from an elevation cannot be reopened yet.
+  undo, whether it is an areal, a wall, a solid from an elevation or a box.
 - When a model is brought in, its **Identity card of the model** says who made
-  it, when, how and with which device, the unit of the file, what it represents
-  and the four components of its placement. What the file says of itself is
+  it, when, how and with which device, the unit of the file, the units visible
+  in it and the four components of its placement. What the file says of itself is
   already written, the rest stays to be asked, and **Correct the card…** in the
   **Inspector** corrects it later as a new signed act.
-- A model placed again without a scale has a scale that is not known, and the
-  **Inspector** says *scale not declared*. When a correction leaves nothing
-  measured, the placement in force is withdrawn, the earlier one stays in the
-  history, and the model is to be placed again.
+- A model enters the scene when its scale, its levelling, its orientation and its
+  position are known, each with where it comes from. Until then it is **to be
+  completed**, and **Take up the placement** goes on from where you left it. The
+  bar opens below the scene, in the Space and in the Viewer of a 3D document, and
+  a study without georeferencing places its models in its local system.
+- A representation model is the model of an epoch, and the units are visible in
+  it: the **Inspector** says **Model of the epoch**, **Shows** and **Visible
+  in**.
+- The desk of the **Control points** reads the points of a survey, finds them on
+  the model and on the photographs, and computes the registration with its
+  residuals.
+- **Wall from plan**, **From elevation** and **Seven-point box** propose the
+  measures the unit already has, say where each number comes from, and ask when
+  the points and the unit disagree. **Redo the shape** draws again a shape whose
+  unit has changed its measure.
+- When a correction of the card leaves nothing measured, the placement in force is
+  withdrawn, the earlier one stays in the history, and the model is to be placed
+  again.
 - Gaussian splats can serve as representation models.
 - **Smooth surfaces** smooths the shading of tilesets and models without
   changing their files.
@@ -330,7 +349,7 @@ Archive: files, stamps and optimisation
 - Every deposit into the bucket of a room asks for the
   **Source of the files (DTC)**, with its **Kind of act** and the day it was
   **Made on**, and writes it.
-- ``File ▸ Room ▸ Upload the cited files to the room's bucket…`` sends the files
+- From the window **Where the files are**, **Bring into the room** sends the files
   that the em.json cites, each with its record.
 - A stamp is bound to the file it describes, and its history can be read back.
 - The **Files** window has three tabs, **Disk**, **In the room** and
@@ -388,6 +407,10 @@ Rooms, identity and the node
 - ``File ▸ Room ▸ Bring this into a new room…`` uses the same engine as the s3Dgraphy library. It
   creates the room, sends each file once, hosts the resources at their own path,
   and seats the graph only at the end.
+- When another person removes what you had just worked on, a notice offers **Put
+  it back**.
+- In a room shared by two nodes, a file that has not arrived yet says from which
+  node it is on its way.
 - The owner of a room and the operator of a node can delete a room, and the
   operator can review the files that no room uses any more.
 - The **Settings** are arranged by topic in nine pages: General, Identity,

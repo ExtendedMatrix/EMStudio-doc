@@ -8,7 +8,7 @@ Load models and tilesets
 The **3D scene** of the Space shows, for the epoch you choose, the
 **representation models** (RM) of that epoch and the **proxies** of the units
 alive in it. A model enters the scene when the graph knows it as the
-representation of a place in an epoch; a file that is only on the disk is not
+representation of a place in an epoch and knows where it stands; a file that is only on the disk is not
 yet in the Space. This page shows how a model or a tileset becomes part of an
 epoch, how a tileset folder becomes a single ``.3tz`` package, and how to choose
 what the scene loads.
@@ -53,7 +53,9 @@ A model can also arrive from Blender, when EMStudio works live with EM Tools (se
 
 A model brought in as a file of a document, with no epoch to represent, is
 placed afterwards with **Place in the Space** (see
-:ref:`how-to-space-place-a-model`). Who made a model, how, and what is known of
+:ref:`how-to-space-place-a-model`). A survey that needs its frame, its stamp and
+its identity card at the entrance comes in through **Bring an asset in** (see
+:doc:`bring-an-asset-in`). Who made a model, how, and what is known of
 its placement are written on its identity card (see
 :doc:`fill-in-the-identity-card-of-a-model`).
 
@@ -319,6 +321,7 @@ See also
 --------
 
 - :doc:`/how-to/bring-in/porta-dentro`, for the window that brings files in.
+- :doc:`bring-an-asset-in`, for a model that enters with its frame and its stamp.
 - :doc:`containers-and-epochs`, for a survey made of many models.
 - :doc:`place-objects`, to move a model in the scene, or to place it again.
 - :doc:`fill-in-the-identity-card-of-a-model`, for the identity card of a model.

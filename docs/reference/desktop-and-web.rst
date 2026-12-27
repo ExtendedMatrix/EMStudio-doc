@@ -16,7 +16,7 @@ both. They differ where a browser and a desktop program are different by nature:
 a page in a browser receives the content of a file but never learns where the file
 lives on the disk, it cannot choose a folder through the system's dialog, and it
 saves by downloading. The table below lists every difference of version
-1.6.0-dev.222, grouped by theme.
+1.6.0-dev.223, grouped by theme.
 
 .. list-table::
    :header-rows: 1
@@ -76,6 +76,17 @@ saves by downloading. The table below lists every difference of version
    * - Choosing a folder in the **Files** window, and **another folder…**
      - The system's folder dialog.
      - EMStudio's own folder selector, or a path that you type.
+   * - **Where the files are**, in the **Files** window
+     - The application checks the folders of this computer by itself. **Fix a
+       version** can write into another folder or make a package with the files,
+       and **Export to a folder** copies the whole study.
+     - **Link the project folder…** shows the page the folder of the project;
+       where the browser allows writing, **Save** writes there. A version is
+       fixed beside the study or in the room. On an iPad the way is a room.
+   * - The photographs in the desk of the control points
+     - Read from the disk or from the room.
+     - Read from the room; a photograph on the disk needs a bridge beside the
+       page.
    * - ``External data ▸ Find missing files…``
      - You can add one more folder to the search through the system's dialog,
        and point a missing file at its new place by choosing it.

@@ -64,7 +64,7 @@ Update the catalogues after the English has changed
 
    .. code-block:: bash
 
-      .venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
+      .venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.223
 
    Give the tag of the version that the manual describes, the same as ``version``
    in ``docs/conf.py``.

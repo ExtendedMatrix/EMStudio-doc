@@ -109,10 +109,8 @@ A wall keeps the points it was made from — also once closed, also after the
 file is saved and opened again. Select it with **Select**, then enter **Edit
 shape** — :kbd:`Tab`, a double click on the wall, or the button in the **Item**
 tab — and its **handles** appear in the view; :kbd:`Tab` or :kbd:`Esc` leaves
-(:ref:`how-to-space-edit-a-shape`). Correct the wall before associating it: a
-wall from plan already associated with a unit cannot be reopened yet, because
-the graph keeps its points but not its height, its thickness, how its head was
-read or its pivot.
+(:ref:`how-to-space-edit-a-shape`). A wall already associated with a unit
+reopens in the same way, from its points and from the measures of its unit.
 
 - Drag a corner, or a point of the head: the see-through solid follows, and on
   release the wall is made again. While you drag, the point stays on the surface
@@ -156,11 +154,72 @@ and the wall stays selected.
 .. image:: /_static/screens/space/wall-inner-point.png
    :alt: A point clicked on the top inside the outline, a point of the head's surface (a diamond)
 
+.. _how-to-space-unit-measures:
+
+Draw with the unit's own measures
+---------------------------------
+
+A wall often has its measures already in the study: a height read in the
+excavation diary, a thickness taken with the tape. The tool proposes them, so
+that the shape and the unit say the same thing.
+
+#. Select the unit in the graph, then choose the tool. The **Tool** tab lists
+   **The measures US1 has:**, each with its value and where it comes from, for
+   example a document, a set of points or the person who declared it.
+#. Press **Use** on a measure to draw with it. Beside each number the tab says
+   what it is: **the measure of US1**, **read from a point**, **declared by
+   you**, or **initial value**, the number the tool starts from.
+
+.. image:: /_static/screens/space/wall-measures.png
+   :alt: The Tool tab of Wall from plan with a unit selected: the measures the unit has, each with its value, its source and the button Use, and beside the height the badge that says where the number comes from.
+
+**Wall from plan** reads the height, and the thickness in the mode *Axis +
+thickness*; **From elevation** reads the thickness and the depth; **Seven-point
+box** the length, the thickness and the height. When no unit is selected, the
+measures appear when you choose the unit at the association.
+
+What is written on the unit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When you associate the shape, the confirmation lists what **will be written** on
+the unit, with a box on each row. A measure you declared, or that the points
+gave, becomes a measure of the unit with its source. The unit's own measure is
+only read. An **initial value** of the tool stays a choice of the drawing and
+never becomes a measure. When the head of the wall is irregular there is no
+single height: the points of the head count, and no height is written. A
+semantic shape, which has no document, writes no measure.
+
+When the unit already has a different measure, EMStudio asks once and nothing is
+overwritten without your answer. For each measure you choose to:
+
+- use the unit's, and the shape is drawn with it;
+- correct the unit's measure to the one of the drawing. The earlier source stays
+  in the graph, detached; when nobody else uses it, a message offers to remove it
+  or keep it;
+- keep the number of the drawing for the drawing alone, and the unit keeps its
+  own.
+
+**Associate** writes, and **Cancel** gives up the whole association.
+
+A declaration has an author. When nobody has signed yet, EMStudio asks **Who
+signs?**: **Sign…** opens the tab where you say it, and **Go on unsigned («Person
+not identified»)** writes the measure without a name.
+
+When a measure changes later
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If the measure of the unit changes after the shape was made, the **Item** tab and
+the checks of the study say it, for example **This shape uses a height of 2 m;
+today the unit says 2.1 m**. Press **Redo the shape**: **Edit shape** opens with
+the measures of today, and **Done** writes the new shape in one step of
+``Edit ▸ Undo``. No shape is redone by itself.
+
 Associate it with a unit
 ------------------------
 
 #. In the **Inspector**, section **Associate with a unit**, choose a unit or
-   create a new one from this shape, and confirm.
+   create a new one from this shape, and confirm the measures it will write
+   (:ref:`how-to-space-unit-measures`).
 #. The glb of the wall is written in ``proxies/<code>/`` beside the em.json
    (:ref:`how-to-space-proxy-files`), and the unit has its proxy.
 
@@ -194,9 +253,9 @@ What you get
 
 The unit has a proxy that follows the wall as you clicked it: one closed mesh
 with the fewest polygons, its file beside the em.json. In the mode **Proxy from
-a document**, the paradata says which document each point was read from; the
-wall keeps its points in the file's layout until it is associated, and EM
-Tools can refine it in Blender.
+a document**, the paradata says which document each point was read from, and the
+measures of the unit and of the shape agree, or say where they differ. The wall
+can be opened again in **Edit shape**, and EM Tools can refine it in Blender.
 
 See also
 --------

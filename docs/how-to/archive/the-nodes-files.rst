@@ -115,9 +115,9 @@ Bring a file into the scene
    shelf first, then into the scene.
 #. A 3D model becomes a resource of the graph, cited by the node's address, in
    one step of the history; when the graph already has a resource for the same
-   bytes, that one is used. The window **Place** followed by the model's name
-   then asks for its **Scale**, **Level**, **Position** and **Epoch**, starting
-   from the point where you dropped it (see
+   bytes, that one is used. The bar **Place** followed by the model's name then
+   opens below the scene and asks for its scale, its levelling, its orientation,
+   its position and its epoch, starting from the point where you dropped it (see
    :doc:`/how-to/space/place-objects`).
 #. Any other file opens the window **Bring in…** with its address, as described
    in :doc:`/how-to/bring-in/porta-dentro`.

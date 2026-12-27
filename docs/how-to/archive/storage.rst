@@ -107,12 +107,17 @@ chosen in the centre; you can also drag the files onto a tab.
   file chosen, it shows the gestures of the folder, such as the reading of a
   DosCo folder (see :doc:`/how-to/bring-in/check-a-dosco-folder`).
 
-See where the graph's files are
--------------------------------
+See where the files of the study are
+------------------------------------
 
-#. In the mode menu of the **Files** window, choose **Graph's files**. The window
-   lists the files that the active graph cites: as a list with a card for each
-   file when the window is narrow, as a table when it is wide.
+The mode **Where the files are**, in the mode menu of the **Files** window, says
+in how many places each file of the study is, whether it is safe, and what to do
+when it is not. It has a page of its own: :doc:`where-the-files-are`.
+
+At its bottom, **All the files, one by one** opens the list of the files that the
+active graph cites: a card for each file when the window is narrow, a table when
+it is wide.
+
 #. Click **Check the files of** followed by the name of the graph. EMStudio
    says for each file whether it is **on this computer**, **in the room**,
    **here and in the room**, **reference only** or **missing**, and spots an
@@ -204,10 +209,10 @@ of **Settings…** (see :doc:`/how-to/rooms/sign-in`).
    StratiGraph Server 1.6.0-dev.95 keeps the stamp as a file of its own, not
    bound to the file it speaks for, and the log says so once.
 
-In the mode **Graph's files**, the files that are only on this computer have
-**Upload to the room**, and the files that are only in the room have
-**Keep on the disk too**, which copies them into the folders of the project so
-that you can work offline.
+In the window **Where the files are**, the files that are only on this computer
+have **Bring into the room**, and the files that are only in the room have **Keep
+here too**, which copies them into the folders of the project so that you can
+work offline (see :doc:`where-the-files-are`).
 
 Declare a derivation
 ~~~~~~~~~~~~~~~~~~~~
@@ -217,14 +222,16 @@ lots of the room. **See the DAG** draws them as acquisitions, transformations an
 outputs; **Read the register** adds what the room's server already holds about
 the files of the study. Under it, the form **Declare a derivation** says what
 came out of what, with its **Output**, its **Inputs** and the **Tool**; its steps
-are in :doc:`/how-to/rooms/bring-a-file-into-a-room`. For files on the disk, the
-same chain is written by stamping (see :doc:`/how-to/sources/declare-provenance`).
+are in :ref:`how-to-rooms-declare-a-derivation`. The button **Declare a
+derivation…**, at the foot of the window **Where the files are**, opens the same
+form inside a room and outside one. For files on the disk, the same chain is written by stamping (see :doc:`/how-to/sources/declare-provenance`).
 
 Keep a copy in the bucket
 -------------------------
 
-When a bucket is configured for the bridge, the mode **Graph's files** shows the
-section **Copy on the server**.
+When a bucket is configured for the bridge, the list **All the files, one by
+one** of the window **Where the files are** shows the section **Copy on the
+server**.
 
 #. Click **Check** to see, for each file, whether its copy on the server exists
    with the same size, or **Verify bytes** to compare the fingerprints, which is
@@ -255,8 +262,8 @@ study through **Bring in…** and stay in the store, cited by their address (see
 What you get
 ------------
 
-- One window that answers, for each file of the study, where its bytes are: on
-  this computer, in the room, in the bucket, or nowhere.
+- The files of the study in the places where they belong: on this computer, in
+  the room, in the bucket.
 - Files in the room with their author, licence, embargo, source and the person
   who answers for publishing said once for the whole delivery, stored by the
   room's server together with that record and written into each file's stamp,
@@ -269,6 +276,7 @@ tree of their sets of files, with role, number of files, size and state.
 See also
 --------
 
+- :doc:`where-the-files-are`, to know which files are safe and which are not.
 - :doc:`/reference/windows`, for the **Files** window and its modes.
 - :doc:`the-nodes-files`, to search the files of the node in the tabs
   **In the room** and **All mine**.

@@ -7,8 +7,7 @@ Send the bucket data to the node
 
 Once a study is in a room, its em.json lives on the node, but the files it cites
 are still on your computer: the documents, the models and their versions, the
-proxies, the tilesets. ``File ▸ Room ▸ Upload the cited files to the room's bucket…`` sends them
-into the room's bucket. Every file goes with its record (a DTC: who made it,
+proxies, the tilesets. This window sends them into the room's bucket. Every file goes with its record (a DTC: who made it,
 how it came here, under which licence), and a file without a record does not
 go. The sending runs in the background, can be paused, and resumes where it
 stopped, also after EMStudio has been closed.
@@ -18,11 +17,21 @@ Before you start
 
 - Bring the study into a room (``File ▸ Room ▸ Bring this into a new room…``)
   and stay in that room. The bucket belongs to a room: outside a room the
-  command says so and offers to bring the study into one.
+  window offers **Bring into a room…**, which brings the study into one.
 - Log in to the node. You need to be an editor of the room.
 - The files are read on this computer, through the bridge. A
   file only in the cloud (OneDrive «online only») or missing is listed and
   left as it is.
+
+Open the window
+---------------
+
+#. Choose ``File ▸ Room ▸ Upload the cited files to the room's bucket…``. The
+   window **Where the files are** opens on the files that are only on this
+   computer (see :doc:`where-the-files-are`).
+#. Press **Bring into the room**, on that group, to send those files. To send
+   every file the study cites, open **All the files, one by one** and press
+   **Upload the cited files to the room…**.
 
 What you see: the inventory
 ---------------------------
@@ -117,6 +126,7 @@ What you get
 See also
 --------
 
-- :doc:`storage`, for where the files of a study are kept.
+- :doc:`where-the-files-are`, for which files are in one place only.
+- :doc:`storage`, for the files on disk and in the room.
 - :doc:`/how-to/rooms/bring-a-file-into-a-room`, to bring a file into a room.
 - :doc:`consolidate-for-a-target`, to prepare the files for a destination.

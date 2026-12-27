@@ -233,8 +233,10 @@ operations of a room. A study that already holds a cycle opens with it, the
 Matrix draws in red the relation that closes it, and the warnings of the study
 lead to its relations (see :doc:`check-the-chronology`). In such a study you
 keep working beside the cycle: a relation between two units already inside it
-adds no new cycle and is written, while one that would widen it, or close
-another, is refused. ``Edit ▸ Undo`` and ``Edit ▸ Redo`` are never refused, so
+adds no new cycle and is written, and the message says **these two units are
+already in a cycle**, with **Show the road**; one that would widen it, or close
+another, is refused. The same fact said from its two ends, A after B and B before
+A, is one fact and no cycle. ``Edit ▸ Undo`` and ``Edit ▸ Redo`` are never refused, so
 an undo can bring back a cycle you had removed.
 
 Read and change a connection

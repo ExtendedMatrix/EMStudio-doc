@@ -46,9 +46,9 @@ A file that goes up to the bucket of a room enters with its chain too. The
 deposit asks for the **Source of the files (DTC)**: the **Kind of act**, the
 date it was **Made on**, the address it was **Retrieved from** when it was
 downloaded. What you declare there becomes the first statement of the file's
-chain, so nothing reaches the store of a room without its record. ``File ▸
-Room ▸ Upload the cited files to the room's bucket…`` sends every file the study
-cites in the same way, each with its record.
+chain, so nothing reaches the store of a room without its record. The files the
+study cites go to the room in the same way, each with its record, from the window
+**Where the files are** (see :doc:`/how-to/archive/where-the-files-are`).
 
 The EM plane: the interpretation
 --------------------------------

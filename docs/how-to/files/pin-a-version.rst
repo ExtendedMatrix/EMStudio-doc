@@ -82,6 +82,9 @@ See also
 
 * :doc:`/reference/emjson`, the version numbers of an ``.em.json`` and the
   version of the work.
+* :doc:`/how-to/archive/where-the-files-are`, section *Fix a version*, to keep
+  with the version the list of its files and their fingerprints, or the files
+  themselves.
 * :doc:`/how-to/archive/versions-for-each-use`, the versions of the models for
   each use, a different thing from the version of the study.
 * :doc:`project-folder`, where to keep the study and its files.

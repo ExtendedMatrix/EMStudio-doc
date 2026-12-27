@@ -144,7 +144,9 @@ What you get
 
 A study kept in a folder that every EM tool reads in the same way, with the
 files it cites around it. To bring into the folder the files that a study names
-elsewhere, see :doc:`find-missing-files`.
+elsewhere, see :doc:`find-missing-files`; to have a second copy of the whole
+project in another folder, see **Export to a folder** in
+:doc:`/how-to/archive/where-the-files-are`.
 
 See also
 --------

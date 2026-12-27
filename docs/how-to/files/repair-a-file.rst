@@ -134,6 +134,10 @@ the damaged file wins. The window proposes:
   **Another room on the node…**, when you are logged in to a node;
 - **Choose a file…**, to point at a copy yourself.
 
+When EMStudio finds no copy, the window says so. In the browser a save is a
+download, so the earlier versions of the file are in your downloads folder:
+choose one from there.
+
 When a copy is chosen, the window says how many pieces come from it, and
 compares how many nodes and relations the copy holds with how many the repaired
 file holds.

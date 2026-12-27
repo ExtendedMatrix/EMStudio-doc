@@ -99,9 +99,9 @@ appear under **Already in the room's storage**, and the others can be sent as
 above.
 
 For a study with many files, or large ones, ``File ▸ Room ▸ Upload the cited
-files to the room's bucket…`` sends every file the study cites to the room's
-bucket, each one with its record (a DTC: who made it, how it came here, under
-which licence), which you confirm once before anything goes. It measures the
+files to the room's bucket…`` opens the window **Where the files are**, from which
+the files the study cites go to the room's bucket, each one with its record (a DTC: who made it, how it came here, under
+which licence), which you confirm once before anything goes. EMStudio measures the
 time the sending takes, sends the masters first, and keeps a queue that can be
 paused and resumes where it stopped, also after EMStudio has been closed. The
 window and its steps are described in :doc:`/how-to/archive/bucket-data`.
@@ -115,23 +115,32 @@ file enters the room's bucket without its record. The same tab lists the files
 the room already holds, searched by their words (see
 :doc:`/how-to/archive/the-nodes-files`).
 
+Files on their way from another node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When a room is shared by two nodes, a file that has not arrived yet says **On its
+way from** the other node: it arrives with the next full delivery. See
+:doc:`/how-to/archive/where-the-files-are`.
+
+.. _how-to-rooms-declare-a-derivation:
+
 Declare a derivation
 ^^^^^^^^^^^^^^^^^^^^
 
-In the same panel **Bring files into the room…**, the form
-**Declare a derivation** records that a resource came out of others: an
+The form **Declare a derivation** records that a resource came out of others: an
 orthophoto out of a flight of photographs, a mesh out of a lot. Nothing is
-guessed from dates or names: the derivation is what you declare. The form
-appears once the study has documentation (lots or resources). The panel is
-offered inside a room: outside a room, the tab **In the room** asks you to
-enter one first.
+guessed from dates or names: the derivation is what you declare. The form is in
+two places: at the foot of the window **Where the files are**, behind the button
+**Declare a derivation…**, for any study, in a room or not; and, inside a room, in
+the panel **Bring files into the room…**. It appears once the study has
+documentation (lots or resources).
 
 #. In **Output**, pick the resource that resulted.
 #. In **Inputs**, pick what it came from: the lots first (marked ▣), then single
    resources. Several can be picked together.
 #. In **Tool**, write the name of the program, for example Metashape, Blender or
    QGIS. The name is enough.
-#. Press **Declare**. The panel's trail says that the output is declared as
+#. Press **Declare**. A line says that the output is declared as
    derived from its inputs.
 
 See also

@@ -543,7 +543,7 @@ GROUPS = [
     ('Importing and exporting', ['/import-', '/graphml', '/export-', '/mapping-', '/room-import',
                                  '/scan-resources', '/list-resources', '/resolve-resource', '/resource-preview',
                                  '/training/', '/sheet/']),
-    ('Files on this computer', ['/fs/', '/file-', '/files-', '/project-', '/master/']),
+    ('Files on this computer', ['/fs/', '/file-', '/files-', '/project-', '/master/', '/places/']),
     ('Stamps and provenance', ['/stamp/', '/bake-dtc', '/detach-dtc', '/inject-dtc']),
     ('Archive, versions and models', ['/assets/', '/consolidate', '/optimize/', '/addons', '/jobs', '/blender',
                                       '/blend/', '/shelf-', '/web-meta', '/bucket', '/ingest-s3', '/presign']),

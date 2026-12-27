@@ -3,12 +3,12 @@
 Fill in the identity card of a model
 ====================================
 
-*Say who made a 3D model, when, how and with what, what it represents, and what
-is known of its placement.*
+*Say who made a 3D model, when, how and with what, which units are visible in it,
+and what is known of its placement.*
 
 A 3D model that enters a study carries an **identity card**: who made it, when,
 by which method, with which device and which programs, which units of the study
-it represents, and the four components of its placement, that is its scale, its
+are visible in it, and the four components of its placement, that is its scale, its
 levelling, its orientation and its position. EMStudio fills in what the file
 says of itself, and leaves the rest **to be asked**. What is not known stays
 said as not known: the card never fills a field for the sake of completeness.
@@ -25,7 +25,8 @@ Before you start
   and a GNSS position when the app wrote them). A file in another format can
   be brought in as well, but its card starts empty.
 - The card is asked in the window **Bring an asset in**, which opens from the
-  **Files** window of the **Archive** workspace. It is not asked in the window
+  **Files** window of the **Archive** workspace and is described as a whole in
+  :doc:`bring-an-asset-in`. It is not asked in the window
   **Bring in…** described in :doc:`/how-to/bring-in/porta-dentro`; a model
   brought in that way can receive its card afterwards, from the **Inspector**.
 
@@ -60,9 +61,14 @@ Fill in the card when the model enters
      **LiDAR scan**, **photogrammetry**, **pre-existing model** and **other**;
    - **Device**: its **make**, its **model** and its **serial number**;
    - **Capture app** and **Processing software**, each with its **version**;
-   - **What it represents**: type the name of **a unit of the study…** and
-     choose it; the × on a unit removes it (**It does not represent this
-     unit**).
+   - **Unit of the file**: the unit its numbers are written in, **metres (m)**,
+     **centimetres (cm)** or **millimetres (mm)**, or **I don't know**. For a
+     ``.glb`` the card answers by itself: **A glb is in metres by norm (glTF
+     2.0)**;
+   - **Units visible in it**: type the name of **a unit of the study…** and
+     choose it; the × on a unit removes it. A model shows the site at a
+     moment, so it is always the model of an epoch; here you say which units
+     can be seen in it.
 
 #. Under **The four components of the placement**, each of **Scale**,
    **Levelling**, **Orientation** and **Position** has a choice: **I don't
@@ -111,14 +117,17 @@ Read and correct the card
 #. Select the model, its resource or its document, and open the **Inspector**.
    The section **Identity card of the model** reads back each field with where
    it comes from (**read from the file**, **declared**, **in the graph**); a
-   field with no value says **to be asked**. The line **Read from the file**
-   gives the unit of the file and, when the file says them, its north (**north
-   12°**), its position (**lat … · lon …**) and its altitude.
+   field with no value says **to be asked**. The unit of the file has a row of
+   its own. The line **Read from the file** gives, when the file says them, its
+   north (**north 12°**), its position (**lat … · lon …**) and its altitude.
 #. Press **Correct the card…**. The window **Identity card of TempluMare.glb**
    opens with the same fields as at the entry, filled in with what the graph
    holds.
 #. Change what was wrong or missing, and press **Save** (**Cancel** leaves
    everything as it was).
+
+.. image:: /_static/screens/dialogs/model-card.png
+   :alt: The window Identity card of a model, opened with Correct the card: who made it, when, how, device, programs, the unit of the file, the units visible in it and the four components of its placement, each with where its value comes from.
 
 A correction is a new act, signed by you and dated: the acquisition and the
 processing take the new values; a device or an author that the card no longer
@@ -144,7 +153,10 @@ any more (all **arbitrary**, or all **I don't know**), the placement in force is
 withdrawn:
 
 #. In **Correct the card…**, set the four components to **arbitrary** or to
-   **I don't know**, and press **Save**.
+   **I don't know**. The field **Why the placement is withdrawn** appears:
+   write the reason in your own words, or leave it empty to keep the sentence
+   shown in grey, **the identity card was corrected: nothing is measured**.
+#. Press **Save**.
 #. The line of the undo says: **TempluMare.glb: nothing is measured any more,
    so the placement in force is withdrawn — a new act, signed and dated; the
    withdrawn one stays in the history. The model is to be placed.**
@@ -182,6 +194,7 @@ See also
 
 - :doc:`place-objects`, section :ref:`how-to-space-place-a-model`, to place a
   model in the Space, and to place it again.
+- :doc:`bring-an-asset-in`, the window where the card is first filled in.
 - :doc:`load-models-and-tilesets`, for the models in the scene.
 - :doc:`/how-to/bring-in/porta-dentro`, the other window that brings files in.
 - :doc:`/explanation/dtc-and-em`, the chain of provenance the card is written

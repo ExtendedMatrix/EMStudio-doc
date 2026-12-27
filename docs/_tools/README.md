@@ -20,11 +20,11 @@ the English dictionary of `i18n.ts`, and the reStructuredText helpers.
 From the root of EMStudio-doc, with the repository's virtual environment:
 
 ```sh
-.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
-.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
-.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222 \
+.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.223
+.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.223
+.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.223 \
     --s3dgraphy ~/Documents/GitHub/s3Dgraphy
-.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev245
+.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev248
 .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -35,7 +35,7 @@ From the root of EMStudio-doc, with the repository's virtual environment:
 * The generated files are committed: Read the Docs builds them as they are, without
   EMStudio.
 * `api_reference.py` reads s3Dgraphy at the release EMStudio pins in
-  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev245`), unless
+  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev248`), unless
   `--s3dgraphy-ref` names another; `extending.py` takes the same tag with `--ref`.
   The docstrings and the notes of the code are taken as they are, without the ids of
   the MICRO that wrote them; a route of the bridge is described by the first sentence
@@ -84,7 +84,7 @@ labels of each language's block of `i18n.ts`, so that the reader finds the words
 on the screen:
 
 ```sh
-.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
+.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.223
 ```
 
 It fills only empty strings and marks *fuzzy* those whose context is uncertain.
@@ -97,8 +97,8 @@ it opens EMStudio in a headless Chromium, loads a copy of Templu Mare, brings ea
 workspace, menu, window and dialog to the state its page describes, and saves it
 under `docs/_static/screens/<section>/<name>` (JPEG q85 for whole windows, PNG for
 menus and dialogs, where the text must stay sharp). The window is 1600×1000, the
-theme the default one, the profile clean. `--list` prints the shots (77 at
-1.6.0-dev.222), `--only name,section` takes some of them.
+theme the default one, the profile clean. `--list` prints the shots (88 at
+1.6.0-dev.223), `--only name,section` takes some of them.
 
 ## The bench
 
@@ -109,10 +109,10 @@ pictures may show is a neutral one: no `/tmp`, no person's name.
 ```sh
 # the web build of the version the manual describes (the community build:
 # `npm run build`, not build:lab), and s3Dgraphy at the release the tag pins
-T=v1.6.0-dev.222
+T=v1.6.0-dev.223
 mkdir -p /tmp/emstudio-bench /tmp/s3d-bench
 git -C ~/Documents/GitHub/EMStudio archive $T | tar -x -C /tmp/emstudio-bench
-git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev245 src | tar -x -C /tmp/s3d-bench
+git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev248 src | tar -x -C /tmp/s3d-bench
 cd /tmp/emstudio-bench/frontend && npm ci && npm run build
 npx vite preview --port 5336 --strictPort --host localhost &   # localhost:5336/em/studio/
 
@@ -212,15 +212,22 @@ build in a browser. A room on a node (it needs a sign-in) and the live sync with
 Blender are not taken either. They are listed in the reports of MICRO-MAN06,
 MICRO-MAN08 and MICRO-MUP06 for a person to take by hand.
 
-The pictures of the drawing tools of the Space (`space/wall-*`, `space/elevation-*`,
-`space/box-*`, `space/surface-*`, `space/align-*`, `space/splat-*`,
-`space/sidebar-*`), of Geofisica (`geophysics/*`) and three of `extending/`
-were taken by the benches of the MICROs that built those functions, with their
-own data; this script does not take them yet.
+Eleven pictures of the Space, of the window Where the files are and of the
+entrance of an asset need the graphics card: on the software renderer the cut of
+an areal on the survey's tileset runs out of time. Run them with `EM_GPU=1` (macOS,
+Metal), two groups at a time at most, because the bridge answers every page at once:
 
-The pictures of **Edit shape** (MICRO-PT126/PT129: `space/shape-edit`,
-`space/surface-handles`, `space/wall-handles`, `space/elevation-solid`) are not
-taken by the script yet: on the bench's software renderer the cut of an areal on
-the survey's tileset runs out of time, and the models of Templu Mare are covered by
-the proxies. The identity card of a model at import (`dialogs/model-card`) is not
-taken either (the hooks are `__EM_DRAG__.ingress`, `ingressState`, `mcRedraw`).
+```sh
+EM_GPU=1 EM_BRIDGE=http://127.0.0.1:8937 node docs/_tools/screenshots.mjs --lang en \
+  --only space/place-bar,space/control-points,space/wall-measures,space/wall-handles,space/elevation-solid,space/shape-edit,space/surface-handles
+```
+
+They act on the copy in the page only, as the others do: a unit SU051 with its
+measures and a document D.90 with a small foundation scan are added in memory, so
+that there is a model still to be placed and a unit with measures of its own.
+
+The other pictures of the drawing tools (`space/box-*`, `space/align-*`,
+`space/splat-*`, `space/sidebar-*` and the first steps of `space/wall-*`,
+`space/elevation-*` and `space/surface-*`), of Geofisica (`geophysics/*`) and three
+of `extending/` were taken by the benches of the MICROs that built those functions,
+with their own data; this script does not take them yet.

@@ -15,7 +15,9 @@ Put the study on the Earth, bring its models in, and read the scene epoch by epo
 
    georeference-a-study
    load-models-and-tilesets
+   bring-an-asset-in
    fill-in-the-identity-card-of-a-model
+   control-points
    colours-and-legend
    containers-and-epochs
    gaussian-splats

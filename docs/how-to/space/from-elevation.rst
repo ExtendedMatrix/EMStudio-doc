@@ -58,7 +58,9 @@ says when a click was snapped. Leave it off on a face with no sharp edges.
 Decide the depth
 ----------------
 
-After :kbd:`Enter` the bar says **Depth**. Three ways:
+After :kbd:`Enter` the bar says **Depth**. When a unit is selected, the **Tool**
+tab lists the measures it has, and **Use** draws with its thickness
+(:ref:`how-to-space-unit-measures`). Otherwise there are three ways:
 
 - **A click** on a point of a model behind the face or beside it — the top of the
   wall near its inner side, the opposite face seen from another side: the depth
@@ -85,9 +87,10 @@ double click on it, or the button in the **Item** tab;
 (drag them: they stay on the model under the pointer), a **+** on each side to
 insert a point, and **↕** for the depth. Click a point, then :kbd:`X` takes it
 away. Each correction is one step of :kbd:`⌘Z` / :kbd:`Ctrl+Z`; :kbd:`Tab` or
-:kbd:`Esc` leaves. Correct the solid before associating it: once it is a unit's
-proxy it cannot be reopened yet, because the graph keeps its face points but
-not its depth nor the side it was seen from.
+:kbd:`Esc` leaves. A solid already associated with a unit reopens in the same
+way. A corner dragged where the face is seen edge-on, or where the point would
+fall far from the model, stays where it was, and a message says why: turn the
+view, or release it on the model.
 
 In the **Item** tab, section **From elevation**: the points with their X, Y, Z
 (Blender's frame), their **Document** and their **Note**, the depth, and the
@@ -153,7 +156,10 @@ Associate it with a unit
 ------------------------
 
 As for every sketch: in the **Inspector**, section **Associate with a unit**,
-choose a unit or create a new one from this shape. The glb goes in
+choose a unit or create a new one from this shape. The depth of a solid is not
+always the thickness of the wall, so it stays a choice of the drawing unless you
+tick **It is the unit's thickness** in the confirmation
+(:ref:`how-to-space-unit-measures`). The glb goes in
 ``proxies/<code>/`` (:ref:`how-to-space-proxy-files`) and, in the mode *Proxy
 from a document*, the chain is written by s3Dgraphy — the same as the wall's: the extractors of the points (``point_type`` *face*, and
 *depth* for the point that gave the depth), joined by a combiner under the unit's

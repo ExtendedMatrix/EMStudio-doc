@@ -64,6 +64,19 @@ If the network drops, you stay in the room: the status bar reads **no network**
 with the number of changes waiting, and they are sent when the room can be
 reached again.
 
+Put back what another person removed
+------------------------------------
+
+People who work in the same room can cross each other: you have just drawn a
+shape or written a unit, and somebody removes it. When that happens within half a
+minute of your last touch, a notice says who removed what, **which you had just
+worked on**, with the button **Put it back**. Press it, and the thing returns as
+it was, under the name of whoever made it, in one step of ``Edit ▸ Undo``. The
+notice stays for about twelve seconds.
+
+In a room, today, the undo of the person who deleted something does not bring it
+back. Another person of the room can put it back from this notice.
+
 Invite people
 -------------
 

@@ -158,7 +158,15 @@ Associate it with a unit
 ------------------------
 
 As for every sketch: in the **Inspector**, section **Associate with a unit**,
-choose a unit or create a new one from this shape. The glb goes in
+choose a unit or create a new one from this shape. The seven points measure the
+length, the thickness and the height of the structure, to the millimetre, and the
+confirmation proposes to write them on the unit
+(:ref:`how-to-space-unit-measures`). When you keep a measure of the unit that
+differs from the points, the box stays as its points draw it, and the **Item** tab
+and the checks say it, for example **Length: the points measure 1.00 m; the unit
+says 1.20 m**.
+
+The glb goes in
 ``proxies/<code>/`` (:ref:`how-to-space-proxy-files`) and, in the mode *Proxy from a document*, the chain is written by s3Dgraphy as
 EM Tools writes it: one extractor per point, with EM Tools' ``point_type``
 (*Alignment Start*, *Alignment End*, *Thickness*, *Quota Min*, *Quota Max*,
@@ -172,7 +180,7 @@ What you get
 ------------
 
 The unit has a horizontal box as its proxy, vertex by vertex the box EM Tools
-makes from the same points. The seven points travel in the graph as EM Tools
+makes from the same points, and the measures those points gave it. The seven points travel in the graph as EM Tools
 writes them, so the box can be refined in Blender, and corrected here.
 
 See also

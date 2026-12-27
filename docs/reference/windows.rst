@@ -168,8 +168,9 @@ Files
    **In the room** (the files the room you are in cites, read from the node
    and searched by their words, with the panel **Bring files into the room…**
    under the list) and **All mine** (every file of the node you may read,
-   whatever its room). The other modes are **Graph's files** (the files the
-   active graph cites), **Assets** (the study's assets, with their versions),
+   whatever its room). The other modes are **Where the files are** (in how many
+   places each file of the study is, and what each one asks for: see
+   :doc:`/how-to/archive/where-the-files-are`), **Assets** (the study's assets, with their versions),
    **Documents** (the tree of the document sets), **Queue** (the jobs of the
    processing queue) and, only when its switch is on in the tab **Advanced**
    of **Settings…**, **Old view** (the object store read by its folders, as
