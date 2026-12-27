@@ -20,11 +20,11 @@ the English dictionary of `i18n.ts`, and the reStructuredText helpers.
 From the root of EMStudio-doc, with the repository's virtual environment:
 
 ```sh
-.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
-.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
-.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220 \
+.venv/bin/python docs/_tools/menus.py     ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
+.venv/bin/python docs/_tools/shortcuts.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
+.venv/bin/python docs/_tools/api_reference.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222 \
     --s3dgraphy ~/Documents/GitHub/s3Dgraphy
-.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev241
+.venv/bin/python docs/_tools/extending.py ~/Documents/GitHub/s3Dgraphy --ref v1.6.0.dev245
 .venv/bin/sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
@@ -35,7 +35,7 @@ From the root of EMStudio-doc, with the repository's virtual environment:
 * The generated files are committed: Read the Docs builds them as they are, without
   EMStudio.
 * `api_reference.py` reads s3Dgraphy at the release EMStudio pins in
-  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev241`), unless
+  `tools/requirements.txt` (its tag `v<version>`, here `v1.6.0.dev245`), unless
   `--s3dgraphy-ref` names another; `extending.py` takes the same tag with `--ref`.
   The docstrings and the notes of the code are taken as they are, without the ids of
   the MICRO that wrote them; a route of the bridge is described by the first sentence
@@ -84,7 +84,7 @@ labels of each language's block of `i18n.ts`, so that the reader finds the words
 on the screen:
 
 ```sh
-.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.220
+.venv/bin/python docs/_tools/ui_terms.py ~/Documents/GitHub/EMStudio --ref v1.6.0-dev.222
 ```
 
 It fills only empty strings and marks *fuzzy* those whose context is uncertain.
@@ -97,8 +97,8 @@ it opens EMStudio in a headless Chromium, loads a copy of Templu Mare, brings ea
 workspace, menu, window and dialog to the state its page describes, and saves it
 under `docs/_static/screens/<section>/<name>` (JPEG q85 for whole windows, PNG for
 menus and dialogs, where the text must stay sharp). The window is 1600×1000, the
-theme the default one, the profile clean. `--list` prints the shots, `--only
-name,section` takes some of them.
+theme the default one, the profile clean. `--list` prints the shots (77 at
+1.6.0-dev.222), `--only name,section` takes some of them.
 
 ## The bench
 
@@ -109,10 +109,10 @@ pictures may show is a neutral one: no `/tmp`, no person's name.
 ```sh
 # the web build of the version the manual describes (the community build:
 # `npm run build`, not build:lab), and s3Dgraphy at the release the tag pins
-T=v1.6.0-dev.220
+T=v1.6.0-dev.222
 mkdir -p /tmp/emstudio-bench /tmp/s3d-bench
 git -C ~/Documents/GitHub/EMStudio archive $T | tar -x -C /tmp/emstudio-bench
-git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev241 src | tar -x -C /tmp/s3d-bench
+git -C ~/Documents/GitHub/s3Dgraphy archive v1.6.0.dev245 src | tar -x -C /tmp/s3d-bench
 cd /tmp/emstudio-bench/frontend && npm ci && npm run build
 npx vite preview --port 5336 --strictPort --host localhost &   # localhost:5336/em/studio/
 
@@ -128,8 +128,10 @@ cp ".../TempluMare_v2_for_3DR_2026-10-06/RB/cesium/Survey_2015_egm2008.3tz" "$D/
 # (TempluMare_sources.xlsx: the header of em_sourcelist_en, D.08 retold, D.11
 # with a note, D.44 and D.45 new), the pyArchInit fixture of s3Dgraphy's tests
 # (tests/sync/fixtures/mini_volterra.sqlite) with the shipped mapping
-# (mappings/pyarchinit/pyarchinit_us_mapping.json), and a training path
-# (em-academy training/dist/vr2dch-2027.emtraining)
+# (mappings/pyarchinit/pyarchinit_us_mapping.json), a training path
+# (em-academy training/dist/vr2dch-2027.emtraining), and a file cut in the
+# middle for File ▸ Check and repair… (s3Dgraphy's
+# tests/fixtures/repair/file-truncated.em.json, copied as Sacello.em.json)
 X=/Users/Shared/EMStudio-examples
 
 # a bridge of the same tag on the copy and on the inputs, with a HOME of its own
@@ -182,7 +184,9 @@ EM_BRIDGE=http://127.0.0.1:8938 node docs/_tools/screenshots.mjs --lang en \
 itself, as a node answers it: the chip's menu (`menus/who`) and the panel
 Publish to the node show a neutral name and no real node is asked. The list of
 the models of `settings/ai-provider-node` is answered by the script in the same
-way (an example node with two example models). `EM_SHOTS_FAILED=<folder>` keeps
+way (an example node with two example models), and so is the question of
+`dialogs/error-consent` (the node of example says it receives EMStudio's errors,
+and who is logged in). `EM_SHOTS_FAILED=<folder>` keeps
 the whole window of a shot that fails, for whoever mends it.
 
 Some shots act on the copy as a person would, in the page only: they put seven
@@ -213,3 +217,10 @@ The pictures of the drawing tools of the Space (`space/wall-*`, `space/elevation
 `space/sidebar-*`), of Geofisica (`geophysics/*`) and three of `extending/`
 were taken by the benches of the MICROs that built those functions, with their
 own data; this script does not take them yet.
+
+The pictures of **Edit shape** (MICRO-PT126/PT129: `space/shape-edit`,
+`space/surface-handles`, `space/wall-handles`, `space/elevation-solid`) are not
+taken by the script yet: on the bench's software renderer the cut of an areal on
+the survey's tileset runs out of time, and the models of Templu Mare are covered by
+the proxies. The identity card of a model at import (`dialogs/model-card`) is not
+taken either (the hooks are `__EM_DRAG__.ingress`, `ingressState`, `mcRedraw`).

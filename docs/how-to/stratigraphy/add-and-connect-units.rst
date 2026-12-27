@@ -183,6 +183,9 @@ time**, **Bonded to** and **Equals**. **Changed from** orders nothing in time,
 and the relations with an epoch stay outside the check, since an epoch is a
 band of the Matrix.
 
+.. image:: /_static/screens/dialogs/cycle-refused.png
+   :alt: The refusal of a relation: SU019 cannot come after SU020, because SU020 already comes after SU019, with the buttons Show the road and Turn it round.
+
 - While you drag the handle, a node that could receive only relations closing a
   cycle shows **⊘** and the words **would close a cycle**, before you release.
 - Released on a node where some relations would close a cycle and others would

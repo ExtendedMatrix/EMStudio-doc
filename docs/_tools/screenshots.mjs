@@ -216,6 +216,8 @@ const SHOTS = [
     prep: async (p) => {
       if (tab === "colours") await ws(p, "space");
       await click(p, "#btn-settings"); await sleep(800); await click(p, `#settings-tabs [data-tab-target="${tab}"]`); await sleep(800);
+      // MICRO-MUP09 · dev.222 (PT127): the row «Copies kept at each save» brought into sight
+      if (tab === "general") { await p.evaluate(() => document.querySelector("#settings-sect-keep")?.scrollIntoView({ block: "center" })); await sleep(600); }
     },
   })),
   {
@@ -764,6 +766,65 @@ const SHOTS = [
     // the panel as tall as what it holds (the empty part under the candidates left out)
     prep: async (p) => { await tool("btn-inspect")(p); await p.addStyleTag({ content: "#inspect-panel{height:auto!important;max-height:none!important;bottom:auto!important}" }); },
   },
+
+  // ---------------------------------------------------------- MICRO-MUP09 (dev.222)
+  {
+    // Archive ▸ Files: the three tabs Disk · In the room · All mine (PT123), on Disk
+    name: "windows/files-tabs", png: true, wait: 1500,
+    box: async (p) => {
+      const b = await boxOf(p, FILES, 0);
+      const t = await p.evaluate((f) => { const w = document.querySelector(f); const e = [...w.querySelectorAll("*")].find((x) => !x.children.length && /^(In the room|Nella stanza)$/.test(x.textContent.trim()) && x.getBoundingClientRect().height); const r = e?.getBoundingClientRect(); return r ? r.bottom : null; }, FILES);
+      if (!t) throw new Error("no tab In the room");
+      return { x: b.x, y: b.y, width: b.width, height: Math.min(H - b.y, Math.ceil(t - b.y) + 150) };
+    },
+    prep: async (p) => {
+      await ws(p, "assets"); await filesAt(p, "EM/DosCo");
+      await p.locator(`${FILES} .files-tab[data-tab="info"]`).first().click();
+    },
+  },
+  {
+    // a relation that would close a cycle in time (PT124): SU019 already comes
+    // after SU020; «SU019 after SU020» asked from the maniglia: refused, with
+    // «Show the road» and «Turn it round»
+    name: "dialogs/cycle-refused", png: true, clip: "#toast", toast: true, wait: 300,
+    prep: async (p) => {
+      await ws(p, "canvas");
+      const a = await idOf(p, "SU019"), b = await pick(p, "SU020");
+      await p.evaluate(([a, b]) => window.__EM_DRAG__.connectAt(a, b, "down", true), [a, b]);
+      await sleep(600);
+      await p.evaluate(() => { document.querySelectorAll(".edge-menu-cancel").forEach((x) => x.click()); });
+      await p.waitForSelector("#toast:not(.hidden) .toast-action", { timeout: 5000 });
+    },
+  },
+  {
+    // the question at the first access to a node (PT127): the node of example
+    // says it receives EMStudio's errors; the session's token handed to the page
+    name: "dialogs/error-consent", png: true, clip: ".errrep-card", node: true, wait: 600,
+    routes: async (ctx) => {
+      const node = (process.env.EM_NODE ?? "https://node.example.org/em").replace(/\/+$/, "");
+      const json = (b) => ({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }, body: JSON.stringify(b) });
+      await ctx.route(`${node}/v1/health`, (r) => r.fulfill(json({ service: "stratigraph-server", version: "1.6", auth: "password",
+        tool_errors: { receives: true, keep_days: 30, report: "/v1/problems/report", withdraw: "/v1/problems/consent",
+          fields: ["error", "trace", "version", "system", "gesture", "tool"], consent: "required", max_bytes: 65536 } })));
+      await ctx.route(`${node}/v1/whoami`, (r) => r.fulfill(json({ orcid: EXAMPLE_ORCID, name: "Example Author", enforcing: true })));
+    },
+    prep: async (p) => {
+      await p.evaluate(() => window.__EM_DRAG__.useToken("bench-token"));
+      await p.waitForSelector(".errrep-card[data-errrep=ask]", { timeout: 20000 });
+    },
+  },
+  {
+    // File ▸ Check and repair…: a copy of s3Dgraphy's fixture of a file cut in
+    // the middle (tests/fixtures/repair/file-truncated), named Sacello.em.json
+    // (README): the file does not open, «Repair the file…», the window
+    name: "dialogs/repair-file", png: true, clip: ".rip-card", node: true, wait: 800,
+    prep: async (p) => {
+      await p.setInputFiles("#file-input", join(EXAMPLES, "Sacello.em.json"));
+      await p.waitForSelector(".load-card.failed", { timeout: 20000 });
+      await click(p, ".load-card [data-a=repair]");
+      await p.waitForSelector(".rip-card[data-rip=file][data-rip-state=ready]", { timeout: 30000 });
+    },
+  },
 ];
 
 // ---------------------------------------------------------------- run
@@ -801,7 +862,6 @@ async function fresh(shot) {
   // MICRO-MUP06 · a neutral author who signs (the translator, the publisher)
   if (shot.identity) seed["emstudio.identities"] = JSON.stringify({ current: EXAMPLE_ORCID, known: [{ orcid: EXAMPLE_ORCID, name: "Example", surname: "Author", verified: true }] });
   if (shot.seed) Object.assign(seed, shot.seed);
-  if (shot.routes) await shot.routes(ctx);
   if (shot.node && process.env.EM_NODE) seed["emstudio.settings"] = JSON.stringify({ sync: { hubUrl: process.env.EM_NODE } });
   if (shot.node && process.env.EM_NODE && process.env.EM_NODE_STUB === "1") {
     await ctx.route(`${process.env.EM_NODE.replace(/\/+$/, "")}/v1/health`, (r) => r.fulfill({
@@ -809,6 +869,8 @@ async function fresh(shot) {
       body: JSON.stringify({ service: "stratigraph-server", version: "1.6", auth: "password" }),
     }));
   }
+  // after the node's stub: a shot's own answers win (Playwright takes the last route first)
+  if (shot.routes) await shot.routes(ctx);
   await page.addInitScript(([seed, token]) => {
     // the bridge's secret, as the desktop shell hands it to the page (the console)
     if (token) window.EM_BRIDGE_TOKEN = token;
@@ -834,7 +896,7 @@ for (const shot of SHOTS) {
     await sleep(shot.wait ?? 600);
     // the transient message at the bottom («N file(s) not found»: the copy
     // carries no tilesets) is not part of what a page shows
-    await page.addStyleTag({ content: "#toast{display:none!important}" });
+    if (!shot.toast) await page.addStyleTag({ content: "#toast{display:none!important}" });
     // the thumbnails and the pictures asked of the bridge
     await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     await sleep(300);
@@ -842,7 +904,7 @@ for (const shot of SHOTS) {
     const dir = LANG === "en" ? join(OUT, section) : join(OUT, section, LANG);
     mkdirSync(dir, { recursive: true });
     const path = join(dir, `${base}.${shot.png ? "png" : "jpg"}`);
-    const clip = shot.rect ?? (shot.clip ? await boxOf(page, shot.clip, shot.pad ?? 8) : undefined);
+    const clip = shot.rect ?? (shot.box ? await shot.box(page) : null) ?? (shot.clip ? await boxOf(page, shot.clip, shot.pad ?? 8) : undefined);
     await page.screenshot({ path, clip, timeout: 90000, ...(shot.png ? {} : { type: "jpeg", quality: 85 }) });
     console.log(`✓ ${shot.name}`);
     done++;

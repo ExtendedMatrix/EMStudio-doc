@@ -91,6 +91,9 @@ Check any file
 Read the window
 ---------------
 
+.. image:: /_static/screens/dialogs/repair-file.png
+   :alt: The repair window of a file cut in the middle: what is wrong, a good copy beside it, what is saved and what is lost, and the button that writes the repaired file.
+
 The window has four parts.
 
 **What is wrong, the worst first** lists the faults in order of gravity: **does

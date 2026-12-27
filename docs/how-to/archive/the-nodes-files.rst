@@ -16,6 +16,9 @@ computer, **In the room** is every file the room you are in cites, and
 No byte is copied when you look, search or choose: the files stay on the node
 until a study really uses them.
 
+.. image:: /_static/screens/windows/files-tabs.png
+   :alt: The Files window with its three tabs, Disk, In the room and All mine, open on a folder of the project.
+
 Before you start
 ----------------
 

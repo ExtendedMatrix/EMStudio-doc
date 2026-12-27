@@ -21,6 +21,9 @@ because the node takes a report only from a person who has logged in.
 Answer the question
 -------------------
 
+.. image:: /_static/screens/dialogs/error-consent.png
+   :alt: The question about EMStudio's errors to the register of a node: what is sent, what is never sent, to whom and for how long, with See what is sent, No and Yes.
+
 #. Log in to the node. The first time, the window **EMStudio's errors to the
    register of …?**, followed by the node's name, opens. It says why the node
    asks, and then:
