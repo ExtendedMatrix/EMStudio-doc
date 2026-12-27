@@ -1,0 +1,285 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Consiglio Nazionale delle Ricerche (CNR) — Istituto di
+# Scienze del Patrimonio Culturale
+# This file is distributed under the same license as the EMStudio package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EMStudio 1.6.0-dev.223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 18:41+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ro\n"
+"Language-Team: ro <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100"
+" < 20)) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Register a model on its control points"
+msgstr ""
+
+msgid ""
+"*Read the points of a survey, find them on the model and on its "
+"photographs, and place the model on them.*"
+msgstr ""
+
+msgid ""
+"**Control points** are what the surveyors leave on the site so that a "
+"model can be measured and put in its place: points cemented to stay, "
+"nails driven in for one campaign, targets laid down for a morning and "
+"taken away. Each has a name and three coordinates. They come from the "
+"work of the survey and not from antiquity, and the study keeps them as "
+"the help they are: a set of points, with its coordinates and with the "
+"places where each point was seen."
+msgstr ""
+
+msgid ""
+"The desk of the control points brings the three together, the list of the"
+" survey, the model in the Space and the photographs of the series, and "
+"computes how well they agree."
+msgstr ""
+
+msgid "Before you start"
+msgstr ""
+
+msgid ""
+"Open the **Space** workspace, and have the model in the study: a model "
+"already placed, or one that is still a document."
+msgstr ""
+
+msgid ""
+"Keep at hand the list of the points: the file of a total station, a CSV, "
+"or the lines of a table that you can copy. The page reads it by itself."
+msgstr ""
+
+msgid ""
+"To click the points on the photographs, the photographs of the series "
+"must be in the graph, as the images the model was made from or as "
+"photographs of the same units."
+msgstr ""
+
+msgid "Open the desk"
+msgstr ""
+
+msgid ""
+"Select the model, its resource or its document, and press **Control "
+"points…** in the **Inspector**. The desk opens beside the scene, under "
+"the title **Control points · «name»**, with the state of the four "
+"components of the placement on top (**Scale**, **Levelling**, "
+"**Orientation**, **Position**) and four sections below. A set of control "
+"points already in the graph opens in the same way, with its points "
+"already read."
+msgstr ""
+
+msgid ""
+"The desk of the control points beside the scene: the survey with its "
+"coordinate system, the table of the points with their coordinates and "
+"residuals, the photographs of the series and the registration with its "
+"RMS."
+msgstr ""
+
+msgid "The desk, from the list of the survey to the registration."
+msgstr ""
+
+msgid "Read the survey"
+msgstr ""
+
+msgid ""
+"In **1 · The survey**, press **Choose the survey's file…**. Or open "
+"**Paste the points**, paste one point per line as ``name x y z``, and "
+"press **Read**."
+msgstr ""
+
+msgid ""
+"Write the coordinate system in **CRS**, for example ``EPSG:32634``. Leave"
+" it empty when the points are in a local grid."
+msgstr ""
+
+msgid ""
+"The desk says how many points it read and which lines it skipped, each "
+"with the reason."
+msgstr ""
+
+msgid "Choose the points and click them on the model"
+msgstr ""
+
+msgid ""
+"In **2 · The GCPs**, tick **GCP** on the points you want to use. The "
+"others stay in the list of the survey."
+msgstr ""
+
+msgid ""
+"On a point, press **Click it** in the column **On the model**, then click"
+" the same point on the model in the Space. To correct it, press the "
+"button again and click elsewhere."
+msgstr ""
+
+msgid ""
+"Repeat for three points at least, not on one line. A fourth point, and "
+"more, let the residuals say something about the error."
+msgstr ""
+
+msgid ""
+"When the model is still a document, the first click opens its placement "
+"in the Space, with the bar below the scene (see :ref:`how-to-space-"
+"place-a-model`). The two then work together, and the points become the "
+"origin of the four components."
+msgstr ""
+
+msgid "Click the points on the photographs"
+msgstr ""
+
+msgid ""
+"The points seen on the photographs are for the engine that reconstructs "
+"the model: with them it can solve the whole series again."
+msgstr ""
+
+msgid ""
+"In **3 · On the photographs of the series**, choose a photograph in the "
+"strip. The number on each one says how many points you have already "
+"placed there."
+msgstr ""
+
+msgid ""
+"Choose a point in the table, then click where it is on the photograph. A "
+"lens enlarges what is under the pointer; with a finger, the point stands "
+"above the fingertip."
+msgstr ""
+
+msgid ""
+"Correct it with the arrow keys, one pixel at a time (ten with "
+":kbd:`Shift`), or take it away from that photograph with :kbd:`Delete`."
+msgstr ""
+
+msgid ""
+"The wheel or a pinch enlarges the photograph and a drag moves it. The "
+"column **Photos** counts the photographs on which each point was seen."
+msgstr ""
+
+msgid "Read the registration"
+msgstr ""
+
+msgid ""
+"**4 · The registration** is computed again at every click, from the "
+"points on the model:"
+msgstr ""
+
+msgid ""
+"**RMS**, **mean** and **max** say how far the points fall from their "
+"coordinates, in the unit of the survey, and the column **Residual** says "
+"it for each point;"
+msgstr ""
+
+msgid ""
+"**the scale too** solves the scale together with the position. Leave it "
+"off for a model already in scale, such as a LiDAR scan;"
+msgstr ""
+
+msgid ""
+"a point that disagrees with the others is marked as doubtful, with its "
+"distance. Untick **In the fit** to leave it out: it stays in the table, "
+"and its residual is still said."
+msgstr ""
+
+msgid ""
+"The desk warns when three points leave no redundancy, when the points lie"
+" on one line, and when the scale is far from 1, which is often a matter "
+"of units."
+msgstr ""
+
+#, fuzzy
+msgid "Save"
+msgstr "Salvează"
+
+msgid ""
+"Until you save, everything is a trial: the foot of the desk counts your "
+"gestures, and **Undo** and **Redo** go back and forth among them."
+msgstr ""
+
+msgid ""
+"Press **Save**. The set of points enters the graph and the model is "
+"registered on it, in one step of ``Edit ▸ Undo``. For a model still to be"
+" placed, the desk asks you to confirm the epoch and press **Place**: the "
+"points are written together with the model."
+msgstr ""
+
+msgid ""
+"**Cancel** and :kbd:`Esc` close the desk; when there are gestures not "
+"saved, they ask you to press again. When the points were seen only on the"
+" photographs, **Save** keeps them in the graph, ready for the engine."
+msgstr ""
+
+msgid ""
+"If you later move the model by hand, the registration by control points "
+"no longer describes where it is, and EMStudio says that it is dropped."
+msgstr ""
+
+msgid ""
+"When the survey and the study use two different coordinate systems, the "
+"registration is written in the system of the points, and the desk says "
+"so: the page does not convert one into the other."
+msgstr ""
+
+msgid "Ask the node to solve the model again"
+msgstr ""
+
+msgid ""
+"In a room whose node has a photogrammetric engine, the points seen on the"
+" photographs can go back to where the model was born. When three points "
+"at least were seen on the photographs and the **CRS** is a named one, "
+"press **Ask the node to solve again**. The node works on its own, and the"
+" new model appears in the room. When something is missing, the line under"
+" the button says what."
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "The photographs are read from the disk or from the room."
+msgstr ""
+
+msgid "Web"
+msgstr ""
+
+msgid ""
+"The photographs are read from the room. For photographs kept on your disk"
+" the page needs a bridge running beside it."
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid ""
+"A set of control points in the graph, with the coordinates of the survey,"
+" their coordinate system, and the places where each point was seen on the"
+" model and on the photographs."
+msgstr ""
+
+msgid ""
+"A model placed on those points, whose four components read **control "
+"points** in the **Inspector**, with the residual of the registration."
+msgstr ""
+
+msgid "See also"
+msgstr ""
+
+msgid ":doc:`place-objects`, for the other ways of placing a model."
+msgstr ""
+
+msgid ":doc:`bring-an-asset-in`, to place a model by points as it enters."
+msgstr ""
+
+msgid ":doc:`georeference-a-study`, for the coordinate system of the study."
+msgstr ""
+
+msgid ""
+":doc:`fill-in-the-identity-card-of-a-model`, for the history of the "
+"placements."
+msgstr ""
+
